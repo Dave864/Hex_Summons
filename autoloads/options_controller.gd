@@ -95,11 +95,6 @@ const NORMAL_TO_KEYPAD_KEYS: Dictionary[Key, Key] = {
 }
 ## Map to shorthand for various event key text.
 const INPUT_KEY_SHORTHAND := {
-	"Left Mouse Button": "Left Click",
-	"Right Mouse Button": "Right Click",
-	"Middle Mouse Button": "Middle Click",
-	"Mouse Wheel Up": "Scroll Up",
-	"Mouse Wheel Down": "Scroll Down",
 	"Left": "←",
 	"Right": "→",
 	"Up": "↑",
