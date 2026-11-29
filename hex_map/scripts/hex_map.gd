@@ -61,7 +61,7 @@ func get_z_count() -> int:
 ## Places the character at the tile at the given index.
 func place_character_at_tile(character: Character, tile_index: int) -> void:
 	var pos: Vector3 = get_tile_at(tile_index).get_character_position()
-	character.position = pos
+	character.global_position = pos
 	var direction_to_origin := pos.direction_to(Vector3.ZERO)
 	var hex_dir := HexUtil.get_hex_direction(
 			Vector2(direction_to_origin.x, direction_to_origin.z).normalized()

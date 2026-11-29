@@ -14,8 +14,8 @@ func enter(_msg := {}) -> void:
 	var starting_character := (
 			tutorial.ui.initiative_tracker.get_current_character()
 	)
-	await starting_character.start_set
 	tutorial.set_step(Tutorial.Step.INTRO)
+	await starting_character.start_set
 	tutorial.dialogue_panel.exhausted.connect(_on_dialogue_exhausted)
 	tutorial.dialogue_panel.display()
 

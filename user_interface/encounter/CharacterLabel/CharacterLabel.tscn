@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://c7wswkqcskjh8"]
+[gd_scene format=3 uid="uid://c7wswkqcskjh8"]
 
 [ext_resource type="Theme" uid="uid://dhnuwcf6tcapi" path="res://user_interface/themes/ThemeNumberLabel.tres" id="1"]
 [ext_resource type="Script" uid="uid://dw5x2dj2p5xjb" path="res://user_interface/encounter/CharacterLabel/character_label.gd" id="2"]
 
-[node name="CharacterLabel" type="Control"]
+[node name="CharacterLabel" type="Control" unique_id=669251669]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,22 +16,22 @@ mouse_filter = 2
 script = ExtResource("2")
 y_offset = -15.0
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1284101544]
 layer = -1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1351526571]
 offset_right = 40.0
 offset_bottom = 18.0
 mouse_filter = 2
 theme = ExtResource("1")
 alignment = 1
 
-[node name="InitiativeLabel" type="Label" parent="CanvasLayer/HBoxContainer"]
+[node name="InitiativeLabel" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=37541578]
 layout_mode = 2
 text = "0"
 vertical_alignment = 1
 
-[node name="HealthBar" type="ProgressBar" parent="CanvasLayer/HBoxContainer"]
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer/HBoxContainer" unique_id=2077157187]
 custom_minimum_size = Vector2(0, 6)
 layout_mode = 2
 size_flags_horizontal = 3

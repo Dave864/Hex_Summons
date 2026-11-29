@@ -131,6 +131,7 @@ func load_summon(summon_name: String, spawn_position: Vector3) -> void:
 ## Sets the summon to be inactive, placing them out of the map and resetting the
 ## specific summon details in preparation for the next summon.
 func dismiss_summon() -> void:
+	character_label.hide_all()
 	# If not active, it is considered dismissed.
 	if not _active:
 		return
@@ -142,7 +143,6 @@ func dismiss_summon() -> void:
 		summoner.stats.health_changed.disconnect(
 				character_label._on_CharacterStatModifiers_health_changed
 		)
-	character_label.hide_all()
 	for action: Action in turn_actions:
 		$Actions/TurnActions.remove_child(action)
 		action.queue_free()

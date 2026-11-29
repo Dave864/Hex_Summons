@@ -89,7 +89,7 @@ func _on_Character_area_entered(map_tile: Area3D) -> void:
 	map_coordinate.set_cube_coord(map_tile.map_coordinate.get_cube_coord())
 	if !_start_set:
 		_start_set = true
-		start_set.emit()
+	start_set.emit()
 
 
 ## Checks if the character has been defeated based on the health change.

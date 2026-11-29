@@ -39,20 +39,18 @@ process_mode = 1
 script = ExtResource("1_auo41")
 dialogue_intro = "Welcome to the combat tutorial.
 [b]
-The world of Hex Summons is full of threats so knowing how to fight is essential.
+While traveling through the world, enemies will spawn and wander around the map. If you make contact with them, a fight will beign. You cannot escape until one side wins.
 [b]
-Combat encounters begin when you collide with another creature while traveling. Once you start a fight, you are locked in the encounter until you either win or fail.
+To win you must deal damage to the opposing forces until their health reaches zero. If all of your warriors' health drop to zero, you lose.
 [b]
-To win you must simply lower the health of all opponents to zero. If all of your warriors' health drop to zero, you lose the fight and will be sent back to the title screen.
+All characters take turns executing their actions. The order of who goes next is indicated in the bar at the top of the screen."
+dialogue_move = "To begin you must learn how to walk.
 [b]
-Your warriors and the enemies take turns executing their actions. The order of who goes next is indicated in the bar at the top of the screen."
-dialogue_move = "Before we go over your arsenal, you must learn how to walk.
-[b]
-On your warrior's turn you can highlight where they will move to using {0}. Press {1} to select their destination. When one is selected, the path they will take will be displayed.
+On your warrior's turn you can highlight where they will move to using {0}. Press {1} to select their destination. When a tile is selected, the path they will take will be displayed.
 [b]
 A warrior moves to the target when their turn ends. This is done by either selecting WAIT or pressing its hotkey.
 [b]
-Practice taking your first steps. Move your warriors to the marked area."
+Move your warriors to the marked area."
 dialogue_technique = "One way of dispatching of your foes is through the use of martial skills, or TECHNIQUES.
 [b]
 All techniques have a cooldown, which is the number of turns that must pass before it can be used again.

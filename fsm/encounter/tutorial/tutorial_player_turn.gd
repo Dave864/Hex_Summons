@@ -87,7 +87,9 @@ func _on_PlayerCharacter_turn_ended() -> void:
 	if _reached_end():
 		return
 	if tutorial.players_in_transition_area():
-		tutorial.selection_tracker.notification_indexes.clear()
+		# Set to empty array so that we don't erase the array it was originally
+		# set to.
+		tutorial.selection_tracker.notification_indexes = []
 		state_machine.transition_to(INSTRUCTION)
 		return
 	var next_character: Character = tutorial.get_next_character()

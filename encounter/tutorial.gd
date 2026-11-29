@@ -172,7 +172,9 @@ func set_notification_area() -> void:
 		Step.SPELL:
 			selection_tracker.notification_indexes = transition_area_summon
 		_:
-			selection_tracker.notification_indexes.clear()
+			# Set to empty array so we don't erase the array it was originally
+			# set to.
+			selection_tracker.notification_indexes = []
 
 
 ## Checks if all the players are within an active transition zone.
