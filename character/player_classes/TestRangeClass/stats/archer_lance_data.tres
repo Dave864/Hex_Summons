@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TechniqueStats" format=3 uid="uid://3i03ogwneacg"]
+
+[ext_resource type="Resource" uid="uid://wopswsuno1ka" path="res://actions/action_nodes/ArcherLance/action_stats.tres" id="1_ro0sk"]
+[ext_resource type="Script" uid="uid://ci8l3katyguri" path="res://character/scripts/action_stats/technique_stats.gd" id="1_toyht"]
+
+[resource]
+script = ExtResource("1_toyht")
+action_stats = ExtResource("1_ro0sk")
+cooldown = 2
+metadata/_custom_type_script = "uid://ci8l3katyguri"

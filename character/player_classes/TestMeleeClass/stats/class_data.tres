@@ -8,10 +8,11 @@
 [ext_resource type="Resource" path="res://character/player_classes/TestMeleeClass/stats/sweep_data.tres" id="4"]
 [ext_resource type="Resource" uid="uid://8dol07paugjh" path="res://character/player_classes/TestMeleeClass/stats/lob_data.tres" id="4_si484"]
 [ext_resource type="Script" uid="uid://ci8l3katyguri" path="res://character/scripts/action_stats/technique_stats.gd" id="5_1i026"]
+[ext_resource type="Resource" uid="uid://bf1u6g8banr6m" path="res://character/player_classes/TestMeleeClass/stats/heavy_strike_data.tres" id="8_uuiqy"]
 
 [resource]
 script = ExtResource("1")
 name = "TestMelee"
 stats = ExtResource("2")
-techniques = Array[ExtResource("5_1i026")]([ExtResource("3"), ExtResource("4")])
-spells = Array[ExtResource("2_n1nb4")]([ExtResource("2_kye6u"), ExtResource("4_si484")])
+techniques = Array[ExtResource("5_1i026")]([ExtResource("3"), ExtResource("8_uuiqy"), ExtResource("4")])
+spells = Array[ExtResource("2_n1nb4")]([ExtResource("4_si484"), ExtResource("2_kye6u")])

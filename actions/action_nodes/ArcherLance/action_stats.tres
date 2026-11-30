@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ActionStats" format=3 uid="uid://wopswsuno1ka"]
+
+[ext_resource type="Resource" uid="uid://4a58t5adakfm" path="res://actions/range_types/common_ranges/empty_area.tres" id="1_c3v52"]
+[ext_resource type="Script" uid="uid://c8sjpgjuipyej" path="res://actions/range_types/scripts/line_area.gd" id="2_c3v52"]
+[ext_resource type="Resource" uid="uid://bj27m2yi6qbtk" path="res://actions/action_nodes/ArcherLance/potency.tres" id="3_04mkx"]
+[ext_resource type="Script" uid="uid://u40d4erg4smm" path="res://actions/action_stats.gd" id="4_e1ubs"]
+[ext_resource type="Resource" uid="uid://crfk6o8o32dhp" path="res://actions/action_nodes/ArcherLance/source_range.tres" id="5_n3f82"]
+
+[sub_resource type="Resource" id="Resource_idfs3"]
+script = ExtResource("2_c3v52")
+length = 4
+metadata/_custom_type_script = "uid://c8sjpgjuipyej"
+
+[resource]
+script = ExtResource("4_e1ubs")
+name = "Action"
+potency = ExtResource("3_04mkx")
+source_range = ExtResource("5_n3f82")
+dead_range = ExtResource("1_c3v52")
+effect_range = SubResource("Resource_idfs3")

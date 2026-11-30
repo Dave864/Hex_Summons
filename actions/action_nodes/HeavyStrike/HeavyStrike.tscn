@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://cr6i5ggr8xhla"]
+
+[ext_resource type="Script" uid="uid://b4nchvbsc7a5a" path="res://actions/action.gd" id="1_r4b7v"]
+[ext_resource type="Resource" uid="uid://dqd6mxbtjdwvr" path="res://actions/action_nodes/HeavyStrike/action_stats.tres" id="2_f63dx"]
+[ext_resource type="Script" uid="uid://bmwncc537t588" path="res://actions/action_hit_box.gd" id="3_4aboi"]
+[ext_resource type="Script" uid="uid://bigg48w851oea" path="res://actions/effects/effects_list.gd" id="4_ltn6l"]
+[ext_resource type="Material" path="res://actions/test_shader_material.tres" id="4_nls5q"]
+[ext_resource type="Script" uid="uid://c3neh3ael3g72" path="res://actions/effects/action_effect.gd" id="5_xxl4j"]
+[ext_resource type="AudioStream" uid="uid://c215cnsrbe2ic" path="res://audio/effects/AW_Sword_HIT_heavy_02.wav" id="7_qnvs8"]
+
+[sub_resource type="SphereShape3D" id="1"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_qnvs8"]
+material = ExtResource("4_nls5q")
+
+[sub_resource type="Animation" id="Animation_nls5q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ActionHitBox/MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, -1.73)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ActionHitBox/CollisionShape3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, -1.73)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sound:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ActionHitBox/MeshInstance3D:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="2"]
+resource_name = "execute"
+length = 0.2666700139079243
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ActionHitBox/MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(3.3635879, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -1.73)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ActionHitBox/CollisionShape3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(3.3635848, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -1.73)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sound:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ActionHitBox/MeshInstance3D:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3jj0b"]
+_data = {
+&"RESET": SubResource("Animation_nls5q"),
+&"execute": SubResource("2")
+}
+
+[node name="HeavyStrike" type="Node" unique_id=1505580623]
+script = ExtResource("1_r4b7v")
+stats = ExtResource("2_f63dx")
+
+[node name="ActionHitBox" type="Area3D" parent="." unique_id=539389772 node_paths=PackedStringArray("effects_list")]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("3_4aboi")
+effects_list = NodePath("../EffectsList")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ActionHitBox" unique_id=750943304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.73)
+shape = SubResource("1")
+disabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ActionHitBox" unique_id=346764301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.73)
+visible = false
+mesh = SubResource("SphereMesh_qnvs8")
+
+[node name="CameraFocusPoint" type="Marker3D" parent="ActionHitBox" unique_id=1892624461]
+
+[node name="EffectsList" type="Node" parent="." unique_id=582402278]
+script = ExtResource("4_ltn6l")
+metadata/_custom_type_script = "uid://bigg48w851oea"
+
+[node name="Damage" type="Node" parent="EffectsList" unique_id=1048501511]
+script = ExtResource("5_xxl4j")
+target = 2
+operation = 1
+resistance_effect = 1
+metadata/_custom_type_script = "uid://c3neh3ael3g72"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1536948391]
+libraries/ = SubResource("AnimationLibrary_3jj0b")
+
+[node name="Sound" type="AudioStreamPlayer" parent="." unique_id=1196651157]
+process_mode = 3
+stream = ExtResource("7_qnvs8")
+bus = &"Effects"

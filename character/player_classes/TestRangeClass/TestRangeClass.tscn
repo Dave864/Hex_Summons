@@ -1,43 +1,44 @@
-[gd_scene load_steps=9 format=3 uid="uid://cgvtv4dsocdqr"]
+[gd_scene format=3 uid="uid://cgvtv4dsocdqr"]
 
 [ext_resource type="Script" uid="uid://bqwgtiquxgb0a" path="res://character/player_classes/player_class.gd" id="1_5fwoa"]
 [ext_resource type="Script" uid="uid://hdd3dsvn6r7c" path="res://character/scripts/character_stats/character_stat_modifiers.gd" id="2"]
 [ext_resource type="Resource" uid="uid://cy5vgr1dvp0ss" path="res://character/player_classes/TestRangeClass/stats/stat_values.tres" id="3"]
 [ext_resource type="PackedScene" uid="uid://cp6hc4c3kwymm" path="res://actions/action_nodes/Shot/Shot.tscn" id="4"]
 [ext_resource type="PackedScene" uid="uid://b63u8x16ow4ir" path="res://actions/action_nodes/Beam/Beam.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://fgbiehmsk0th" path="res://actions/action_nodes/ArcherLance/ArcherLance.tscn" id="6_ofbth"]
 [ext_resource type="PackedScene" uid="uid://6pb0gwn4gr8t" path="res://actions/action_nodes/Blast/Blast.tscn" id="7"]
 [ext_resource type="Script" uid="uid://mxpbc437xmjm" path="res://character_ai/action_conditions/cooldown.gd" id="8"]
 [ext_resource type="Script" uid="uid://cylb1ft2glyfa" path="res://character_ai/action_conditions/wisp_cost.gd" id="9"]
 
-
-
-
-[node name="TestRangeClass" type="Node"]
+[node name="TestRangeClass" type="Node" unique_id=1397348651]
 script = ExtResource("1_5fwoa")
 
-[node name="Stats" type="Node" parent="."]
+[node name="Stats" type="Node" parent="." unique_id=196216026]
 script = ExtResource("2")
 base_stat_values = ExtResource("3")
 
-[node name="Techniques" type="Node" parent="."]
+[node name="Techniques" type="Node" parent="." unique_id=330181233]
 
-[node name="Shot" parent="Techniques" instance=ExtResource("4")]
+[node name="Shot" parent="Techniques" unique_id=903622377 instance=ExtResource("4")]
 
-[node name="Cooldown" type="Node" parent="Techniques/Shot"]
+[node name="Cooldown" type="Node" parent="Techniques/Shot" unique_id=292427197]
 script = ExtResource("8")
 
-[node name="Spells" type="Node" parent="."]
+[node name="ArcherLance" parent="Techniques" unique_id=1552573837 instance=ExtResource("6_ofbth")]
 
-[node name="Blast" parent="Spells" instance=ExtResource("7")]
+[node name="Cooldown" type="Node" parent="Techniques/ArcherLance" unique_id=1728607888]
+script = ExtResource("8")
+turn_count = 2
+metadata/_custom_type_script = "uid://mxpbc437xmjm"
 
-[node name="WispCost" type="Node" parent="Spells/Blast"]
+[node name="Spells" type="Node" parent="." unique_id=1235807411]
+
+[node name="Blast" parent="Spells" unique_id=1585378033 instance=ExtResource("7")]
+
+[node name="WispCost" type="Node" parent="Spells/Blast" unique_id=1197391247]
 script = ExtResource("9")
-fire_req = 1
-fire_cost = 1
 
-[node name="Beam" parent="Spells" instance=ExtResource("5")]
+[node name="Beam" parent="Spells" unique_id=1536246810 instance=ExtResource("5")]
 
-[node name="WispCost" type="Node" parent="Spells/Beam"]
+[node name="WispCost" type="Node" parent="Spells/Beam" unique_id=1677250995]
 script = ExtResource("9")
-fire_req = 2
-fire_cost = 1
