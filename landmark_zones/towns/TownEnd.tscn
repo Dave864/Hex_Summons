@@ -157,6 +157,34 @@ horizontal_alignment = 1
 script = ExtResource("4_tfbqa")
 tracked_enemy = "ElderStumbleTree"
 
+[node name="PauseLabel" parent="MainViewport/SubViewport" unique_id=146627917 instance=ExtResource("8_83bg0")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = -22.0
+offset_right = 47.0
+offset_bottom = -4.0
+grow_horizontal = 1
+grow_vertical = 0
+input_event = "options_menu"
+
+[node name="Label" type="Label" parent="MainViewport/SubViewport/PauseLabel" unique_id=606515141]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 6.0
+offset_top = -7.0
+offset_right = 56.0
+offset_bottom = 5.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "Pause"
+
 [node name="DarkBackground" type="Panel" parent="MainViewport/SubViewport" unique_id=786172481]
 visible = false
 anchors_preset = 15
@@ -165,6 +193,29 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_q08l8")
+
+[node name="PopupWindowEnd" type="Window" parent="MainViewport/SubViewport" unique_id=863635008]
+transparent_bg = true
+oversampling_override = 1.0
+initial_position = 1
+size = Vector2i(186, 100)
+visible = false
+borderless = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainViewport/SubViewport/PopupWindowEnd" unique_id=756554846]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 182.0
+offset_bottom = 96.0
+alignment = 1
+
+[node name="ButtonTitle" type="Button" parent="MainViewport/SubViewport/PopupWindowEnd/VBoxContainer" unique_id=479462235]
+layout_mode = 2
+text = "Return to Title"
+
+[node name="ButtonClose" type="Button" parent="MainViewport/SubViewport/PopupWindowEnd/VBoxContainer" unique_id=1917029320]
+layout_mode = 2
+text = "Close Game"
 
 [node name="PanelDialogue" type="Panel" parent="MainViewport/SubViewport" unique_id=280887934]
 visible = false
@@ -218,57 +269,6 @@ stream = ExtResource("12_pq55l")
 volume_db = -15.0
 pitch_scale = 0.9
 bus = &"Interface"
-
-[node name="PopupWindowEnd" type="Window" parent="MainViewport/SubViewport" unique_id=863635008]
-transparent_bg = true
-oversampling_override = 1.0
-initial_position = 1
-size = Vector2i(186, 100)
-visible = false
-borderless = true
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MainViewport/SubViewport/PopupWindowEnd" unique_id=756554846]
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 182.0
-offset_bottom = 96.0
-alignment = 1
-
-[node name="ButtonTitle" type="Button" parent="MainViewport/SubViewport/PopupWindowEnd/VBoxContainer" unique_id=479462235]
-layout_mode = 2
-text = "Return to Title"
-
-[node name="ButtonClose" type="Button" parent="MainViewport/SubViewport/PopupWindowEnd/VBoxContainer" unique_id=1917029320]
-layout_mode = 2
-text = "Close Game"
-
-[node name="PauseLabel" parent="MainViewport/SubViewport" unique_id=146627917 instance=ExtResource("8_83bg0")]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_right = 0.0
-anchor_bottom = 1.0
-offset_left = 5.0
-offset_top = -21.0
-offset_right = 47.0
-offset_bottom = -3.0
-grow_horizontal = 1
-grow_vertical = 0
-input_event = "options_menu"
-
-[node name="Label" type="Label" parent="MainViewport/SubViewport/PauseLabel" unique_id=606515141]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = 6.0
-offset_top = -7.0
-offset_right = 56.0
-offset_bottom = 5.0
-grow_horizontal = 0
-grow_vertical = 2
-text = "Pause"
 
 [node name="PauseViewport" type="SubViewportContainer" parent="." unique_id=1070171831]
 process_mode = 3
