@@ -94,21 +94,13 @@ func pay_cost_from_active_summon(
 ## Moves all wisps in standby and summon pools back to the player wisp pools.
 func recall_all_to_players(summon_pool: SummonWispPool) -> void:
 	var party_details := PartyController.get_active_party_data().values()
-	var wisps_in_standby: PackedStringArray = []
-	var wisps_in_summon: PackedStringArray = []
 	for player: PartyController.PlayerDetails in party_details:
 		var bonded_wisps: Dictionary[Element.Core, PackedStringArray] = (
 				WispTracker.get_bonded_wisps(player.name)
 		)
 		for wisp_names: PackedStringArray in bonded_wisps.values():
 			for wisp: String in wisp_names:
-				if WispTracker.is_standby_set(wisp):
-					wisps_in_standby.append(wisp)
-				elif WispTracker.is_summon_set(wisp):
-					wisps_in_summon.append(wisp)
-				else:
-					continue
 				player.wisp_pool.set_active(wisp)
 			WispTracker.set_state_to_player(wisp_names)
-	standby_pool.remove_wisps(wisps_in_standby)
-	summon_pool.remove_wisps(wisps_in_summon)
+	standby_pool.remove_all()
+	summon_pool.remove_all()

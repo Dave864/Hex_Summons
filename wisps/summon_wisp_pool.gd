@@ -54,6 +54,13 @@ func remove_wisps(wisp_names: PackedStringArray) -> void:
 				element_wisps.erase(wisp)
 
 
+## Removes all wisps from all element pools.
+func remove_all() -> void:
+	for element: Element.Core in pool.keys():
+		pool[element] = []
+		_active_count[element] = 0
+
+
 ## Gets the keys for the wisps that are used to pay for the specified element.
 ## These wisps are also removed from this pool. Returns an empty array if no
 ## wisps are available for the given element.

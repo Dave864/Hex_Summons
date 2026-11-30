@@ -16,7 +16,7 @@ var wind: Dictionary[String, bool] = {}
 
 ## Called when the node enters the scene tree for the first time.
 func _ready():
-	_set_active_count()
+	set_active_count()
 
 
 ## Called when creating a new node.
@@ -29,7 +29,6 @@ func _init(new_player_name: String = "") -> void:
 	for element_wisps: PackedStringArray in bonded_wisps.values():
 		for wisp: String in element_wisps:
 			add_new_wisp(wisp)
-	_set_active_count()
 
 
 ## Adds wisp to the appropriate pool. Updates WispTracker.
@@ -55,20 +54,12 @@ func add_new_wisp(wisp: String) -> void:
 ## Removes the wisp from the pool. Updates WispTracker.
 func remove_wisp(wisp: String) -> void:
 	if earth.has(wisp):
-		if earth[wisp]:
-			_active_count[Element.Core.EARTH] -= 1
 		earth.erase(wisp)
 	elif fire.has(wisp):
-		if fire[wisp]:
-			_active_count[Element.Core.FIRE] -= 1
 		fire.erase(wisp)
 	elif water.has(wisp):
-		if water[wisp]:
-			_active_count[Element.Core.WATER] -= 1
 		water.erase(wisp)
 	elif wind.has(wisp):
-		if wind[wisp]:
-			_active_count[Element.Core.WIND] -= 1
 		wind.erase(wisp)
 	else:
 		return
@@ -93,7 +84,6 @@ func set_active(wisp: String) -> void:
 		wind[wisp] = true
 	else:
 		return
-	_active_count[element] += 1
 	emit_signal("active_count_changed", element)
 
 
@@ -115,7 +105,7 @@ func pay_for_element(element: Element.Type, count: int) -> PackedStringArray:
 			var elems: Array[Element.Core] = (
 				ElementalAlignment.get_light_elements()
 			)
-			wisps = _deactivate_polar_active(
+			wisps = _deactivate_alignment_active(
 					elems[0] as Element.Type,
 					elems[1] as Element.Type,
 					count
@@ -125,7 +115,7 @@ func pay_for_element(element: Element.Type, count: int) -> PackedStringArray:
 			var elems: Array[Element.Core] = (
 				ElementalAlignment.get_dark_elements()
 			)
-			wisps = _deactivate_polar_active(
+			wisps = _deactivate_alignment_active(
 					elems[0] as Element.Type,
 					elems[1] as Element.Type,
 					count
@@ -135,7 +125,7 @@ func pay_for_element(element: Element.Type, count: int) -> PackedStringArray:
 
 
 ## Gets the active count for each element pool.
-func _set_active_count() -> void:
+func set_active_count() -> void:
 	# Reset count to prevent overcounting during initialization.
 	_active_count[Element.Core.EARTH] = 0
 	_active_count[Element.Core.FIRE] = 0
@@ -173,9 +163,9 @@ func _deactivate_active_count(
 
 
 ## Helper function for pay_for_element. Deactivates the first active wisps for the
-## relevant polar elements. Return an empty array if not enough elements are
+## relevant alignment elements. Return an empty array if not enough elements are
 ## active.
-func _deactivate_polar_active(
+func _deactivate_alignment_active(
 	elem_1: Element.Type,
 	elem_2: Element.Type,
 	count: int

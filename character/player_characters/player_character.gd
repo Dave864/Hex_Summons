@@ -39,6 +39,7 @@ func _ready() -> void:
 func update_player_details(player_details: PartyController.PlayerDetails) -> void:
 	name = player_details.name
 	wisp_pool = player_details.wisp_pool
+	wisp_pool.set_active_count()
 	_update_sprites(name)
 	_assign_class(player_details.class_data)
 
