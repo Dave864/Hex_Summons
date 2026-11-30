@@ -39,13 +39,13 @@ var _updating_bind := false
 ## Displays if the input bind is different from InputMap.
 var _input_changed_icon: ActiveIcon = null
 ## Displays the texture icon for gamepad input.
-var _gamepad_icon: GamepadIcon = null
+var _button_input_icon: ButtonInputIcon = null
 
 
 ## Sets the display to match the current settings.
 func _ready() -> void:
 	super._ready()
-	_create_gamepad_icon()
+	_create_button_input_icon()
 	_create_input_changed_icon()
 	if not pressed.is_connected(_on_pressed):
 		pressed.connect(_on_pressed)
@@ -199,15 +199,15 @@ func matches_InputMap_bind() -> bool:
 	)
 
 
-## Creates a GamepadIcon to display gamepad input.
-func _create_gamepad_icon() -> void:
-	_gamepad_icon = GamepadIcon.new()
-	add_child(_gamepad_icon)
-	_gamepad_icon.set_anchors_preset(Control.PRESET_FULL_RECT, true)
-	_gamepad_icon.offset_left = 5.0
-	_gamepad_icon.offset_right = -5.0
-	_gamepad_icon.offset_top = 4.0
-	_gamepad_icon.offset_bottom = -4.0
+## Creates a ButtonInputIcon to display gamepad or mouse button input.
+func _create_button_input_icon() -> void:
+	_button_input_icon = ButtonInputIcon.new()
+	add_child(_button_input_icon)
+	_button_input_icon.set_anchors_preset(Control.PRESET_FULL_RECT, true)
+	_button_input_icon.offset_left = 5.0
+	_button_input_icon.offset_right = -5.0
+	_button_input_icon.offset_top = 4.0
+	_button_input_icon.offset_bottom = -4.0
 
 
 ## Creates an ActiveIcon to indicate if this input has changed from its
@@ -227,16 +227,19 @@ func _create_input_changed_icon() -> void:
 
 ## Updates the display to reflect the current keybind.
 func _update_display() -> void:
-	if input_source == SOURCE_GAMEPAD:
-		_gamepad_icon.show()
-		_gamepad_icon.update_for_event(_key_binds[SOURCE_GAMEPAD])
-		text = UNASSIGNED if _gamepad_icon.texture == null else ""
-	else:
+	if (
+			input_source == SOURCE_KEYMOUSE
+			and not _key_binds[input_source] is InputEventMouseButton
+	):
 		text = OptionsController.get_input_key_shorthand(
 				UNASSIGNED if _key_binds[input_source] == null
 				else _key_binds[input_source].as_text()
 		)
-		_gamepad_icon.hide()
+		_button_input_icon.hide()
+	else:
+		_button_input_icon.show()
+		_button_input_icon.update_for_event(_key_binds[input_source])
+		text = UNASSIGNED if _button_input_icon.texture == null else ""
 
 
 ## Sets the disabled and updating_bind flags. This is to allow these operations
