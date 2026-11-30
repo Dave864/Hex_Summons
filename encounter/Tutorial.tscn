@@ -160,6 +160,7 @@ bus = &"Interface"
 [node name="PauseViewport" type="SubViewportContainer" parent="." unique_id=2116458112]
 process_mode = 3
 visible = false
+z_index = 1
 offset_right = 640.0
 offset_bottom = 360.0
 

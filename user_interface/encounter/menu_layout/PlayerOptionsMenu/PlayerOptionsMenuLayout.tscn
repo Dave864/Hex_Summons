@@ -214,7 +214,7 @@ alignment = 1
 
 [node name="ContainerMovement" type="HBoxContainer" parent="PlayerActions/VBoxContainer" unique_id=782435848]
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 6
 
 [node name="InputLabel" parent="PlayerActions/VBoxContainer/ContainerMovement" unique_id=1208325133 instance=ExtResource("3_slwd1")]
 z_index = 1
@@ -258,7 +258,7 @@ metadata/_custom_type_script = "uid://da6sq681nnb6a"
 
 [node name="ContainerTechnique" type="HBoxContainer" parent="PlayerActions/VBoxContainer" unique_id=1875284437]
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 6
 
 [node name="InputLabel" parent="PlayerActions/VBoxContainer/ContainerTechnique" unique_id=1206488423 instance=ExtResource("3_slwd1")]
 z_index = 1
@@ -304,7 +304,7 @@ metadata/_custom_type_script = "uid://da6sq681nnb6a"
 
 [node name="ContainerSpell" type="HBoxContainer" parent="PlayerActions/VBoxContainer" unique_id=785840271]
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 6
 
 [node name="InputLabel" parent="PlayerActions/VBoxContainer/ContainerSpell" unique_id=1142235051 instance=ExtResource("3_slwd1")]
 z_index = 1
@@ -349,7 +349,7 @@ metadata/_custom_type_script = "uid://da6sq681nnb6a"
 
 [node name="ContainerSummon" type="HBoxContainer" parent="PlayerActions/VBoxContainer" unique_id=1312012640]
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 6
 
 [node name="InputLabel" parent="PlayerActions/VBoxContainer/ContainerSummon" unique_id=739821674 instance=ExtResource("3_slwd1")]
 z_index = 1
@@ -394,7 +394,7 @@ metadata/_custom_type_script = "uid://da6sq681nnb6a"
 
 [node name="ContainerItem" type="HBoxContainer" parent="PlayerActions/VBoxContainer" unique_id=58777796]
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 6
 
 [node name="InputLabel" parent="PlayerActions/VBoxContainer/ContainerItem" unique_id=1880356118 instance=ExtResource("3_slwd1")]
 z_index = 1
@@ -439,7 +439,7 @@ metadata/_custom_type_script = "uid://da6sq681nnb6a"
 
 [node name="ContainerWait" type="HBoxContainer" parent="PlayerActions/VBoxContainer" unique_id=728918137]
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 6
 
 [node name="InputLabel" parent="PlayerActions/VBoxContainer/ContainerWait" unique_id=120420826 instance=ExtResource("3_slwd1")]
 z_index = 1
