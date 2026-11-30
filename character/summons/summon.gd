@@ -132,6 +132,7 @@ func load_summon(summon_name: String, spawn_position: Vector3) -> void:
 ## specific summon details in preparation for the next summon.
 func dismiss_summon() -> void:
 	character_label.hide_all()
+	global_position = Vector3(0.0, -5.0, 0.0)
 	# If not active, it is considered dismissed.
 	if not _active:
 		return
