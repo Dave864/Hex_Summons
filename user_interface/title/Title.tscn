@@ -11,6 +11,9 @@
 [ext_resource type="AudioStream" uid="uid://chtyidgqblhxn" path="res://audio/interface/UIClick_Accept Button 04_KRST_NONE.wav" id="8_4rnq4"]
 [ext_resource type="AudioStream" uid="uid://cvk3dpfnl77u7" path="res://audio/music/starting_journey.wav" id="9_onrvd"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vtpyv"]
+bg_color = Color(0, 0, 0.2509804, 1)
+
 [node name="Title" type="Control" unique_id=151861799 node_paths=PackedStringArray("start_button", "options_button", "credits_button", "options_viewport", "credits_viewport", "options_menu", "credits_page")]
 layout_mode = 3
 anchors_preset = 15
@@ -117,6 +120,79 @@ render_target_update_mode = 0
 
 [node name="Credits" parent="CreditsViewport/SubViewport" unique_id=1664361721 instance=ExtResource("6_i7mkt")]
 
+[node name="TransitionPanel" type="Panel" parent="." unique_id=1825117868]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vtpyv")
+
+[node name="Label" type="Label" parent="TransitionPanel" unique_id=1557218230]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Would you like to play the tutorial?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TutorialYes" type="Button" parent="TransitionPanel" unique_id=1916504113 node_paths=PackedStringArray("asp_pressed", "asp_focus_entered", "asp_mouse_entered")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -111.0
+offset_top = 53.0
+offset_right = -16.0
+offset_bottom = 93.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("../TutorialNo")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../TutorialNo")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../TutorialNo")
+focus_previous = NodePath("../TutorialNo")
+text = "Yes"
+script = ExtResource("4_1ntpf")
+asp_pressed = NodePath("../../UIConfirm")
+asp_focus_entered = NodePath("../../UIMoveFocus")
+asp_mouse_entered = NodePath("../../UIMouseOver")
+metadata/_custom_type_script = "uid://da6sq681nnb6a"
+
+[node name="TutorialNo" type="Button" parent="TransitionPanel" unique_id=1762115391 node_paths=PackedStringArray("asp_pressed", "asp_focus_entered", "asp_mouse_entered")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 15.0
+offset_top = 53.0
+offset_right = 110.0
+offset_bottom = 93.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("../TutorialYes")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../TutorialYes")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../TutorialYes")
+focus_previous = NodePath("../TutorialYes")
+text = "No"
+script = ExtResource("4_1ntpf")
+asp_pressed = NodePath("../../UIConfirm")
+asp_focus_entered = NodePath("../../UIMoveFocus")
+asp_mouse_entered = NodePath("../../UIMouseOver")
+metadata/_custom_type_script = "uid://da6sq681nnb6a"
+
 [node name="UIMoveFocus" type="AudioStreamPlayer" parent="." unique_id=1429936041]
 stream = ExtResource("6_ic1t1")
 volume_db = -5.0
@@ -143,3 +219,5 @@ bus = &"Music"
 [connection signal="pressed" from="ButtonContainer/CloseGame" to="." method="_on_CloseGame_pressed"]
 [connection signal="closed" from="OptionsViewport/SubViewport/Options" to="." method="_on_OptionsMenu_closed"]
 [connection signal="closed" from="CreditsViewport/SubViewport/Credits" to="." method="_on_Credits_closed"]
+[connection signal="pressed" from="TransitionPanel/TutorialYes" to="." method="_on_TutorialYes_pressed"]
+[connection signal="pressed" from="TransitionPanel/TutorialNo" to="." method="_on_TutorialNo_pressed"]

@@ -21,6 +21,10 @@ extends Control
 ## The credits page.
 @export var credits_page: Credits = null
 
+## The panel that hides the options to confirm if the player wants to play the
+## tutorial.
+@onready var _transition_panel: Panel = $TransitionPanel
+
 
 ## Places focus on the start button.
 func _ready() -> void:
@@ -30,7 +34,8 @@ func _ready() -> void:
 
 ## Starts a new game.
 func _on_Start_pressed() -> void:
-	SceneController.change_scene_to_landmark_zone("TownStart")
+	_transition_panel.show()
+	_transition_panel.get_child(1).grab_focus.call_deferred()
 
 
 ## Opens the options menu viewport.
@@ -60,3 +65,13 @@ func _on_OptionsMenu_closed() -> void:
 func _on_Credits_closed() -> void:
 	credits_viewport.hide()
 	credits_button.grab_focus.call_deferred()
+
+
+## Loads the tutorial.
+func _on_TutorialYes_pressed() -> void:
+	SceneController.change_scene_to_tutorial()
+
+
+## Starts the game.
+func _on_TutorialNo_pressed() -> void:
+	SceneController.change_scene_to_landmark_zone("TownStart")

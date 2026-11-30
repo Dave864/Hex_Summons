@@ -6,6 +6,8 @@ extends Node
 const ENEMY_PATH_FORMAT := Constants.ENEMY_CHAR_FOLDER + "{0}.tscn"
 ## The path to the Title scene.
 const TITLE_SCENE_PATH := "res://user_interface/Title/Title.tscn"
+## The path to the Tutorial scene.
+const TUTORIAL_SCENE_PATH := "res://encounter/Tutorial.tscn"
 ## The path to the Encounter scene.
 const ENCOUNTER_SCENE_PATH := "res://encounter/Encounter.tscn"
 ## The path to the Overworld scene.
@@ -38,16 +40,6 @@ var _encounter_enemy_paths: PackedStringArray = []
 var _loading_screen: PackedScene = preload(
 		"res://user_interface/LoadingScreen/LoadingScreen.tscn"
 )
-
-
-## Obtains the current active scene.
-func _ready() -> void:
-	pass
-
-
-## Updates the last tracked position for the currently tracked OverworldAvatar.
-func _physics_process(_delta: float) -> void:
-	pass
 
 
 ## Returns the path to the currently set encounter map.
@@ -85,6 +77,11 @@ func reset_landmark() -> void:
 ## Triggers a scene change to the Title scene.
 func change_scene_to_title() -> void:
 	_load_scene.call_deferred(TITLE_SCENE_PATH)
+
+
+## Triggers a scene change to the Tutorial scene.
+func change_scene_to_tutorial() -> void:
+	_load_scene.call_deferred(TUTORIAL_SCENE_PATH)
 
 
 ## Triggers a scene change to the Encounter scene, passing along the map and
