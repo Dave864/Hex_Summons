@@ -1,15 +1,27 @@
 [gd_resource type="Resource" script_class="ActionStats" format=3 uid="uid://dqd6mxbtjdwvr"]
 
-[ext_resource type="Resource" uid="uid://4a58t5adakfm" path="res://actions/range_types/common_ranges/empty_area.tres" id="1_jm658"]
-[ext_resource type="Resource" uid="uid://bm4wdsdx4k56h" path="res://actions/range_types/common_ranges/point_area.tres" id="2_0qgdi"]
+[ext_resource type="Script" uid="uid://bmglf46b4csdw" path="res://actions/range_types/scripts/point_area.gd" id="1_jm658"]
+[ext_resource type="Script" uid="uid://dxbclqbr8qjo7" path="res://actions/range_types/scripts/adjacent_point_area.gd" id="2_jm658"]
 [ext_resource type="Resource" uid="uid://b0nrssgmdioqn" path="res://actions/action_nodes/HeavyStrike/potency.tres" id="3_k8qsm"]
 [ext_resource type="Script" uid="uid://u40d4erg4smm" path="res://actions/action_stats.gd" id="4_qhiem"]
-[ext_resource type="Resource" uid="uid://jdwg0jxwlln0" path="res://actions/action_nodes/HeavyStrike/source_range.tres" id="5_bcok1"]
+[ext_resource type="Script" uid="uid://c6euoctnu7oxi" path="res://actions/range_types/scripts/cardinal_area.gd" id="5_jm658"]
+
+[sub_resource type="Resource" id="Resource_jm658"]
+script = ExtResource("1_jm658")
+metadata/_custom_type_script = "uid://bmglf46b4csdw"
+
+[sub_resource type="Resource" id="Resource_0qgdi"]
+script = ExtResource("2_jm658")
+metadata/_custom_type_script = "uid://dxbclqbr8qjo7"
+
+[sub_resource type="Resource" id="Resource_n4y2n"]
+script = ExtResource("5_jm658")
+metadata/_custom_type_script = "uid://c6euoctnu7oxi"
 
 [resource]
 script = ExtResource("4_qhiem")
-name = "Action"
+name = "HeavyStrike"
 potency = ExtResource("3_k8qsm")
-source_range = ExtResource("5_bcok1")
-dead_range = ExtResource("1_jm658")
-effect_range = ExtResource("2_0qgdi")
+source_range = SubResource("Resource_n4y2n")
+dead_range = SubResource("Resource_jm658")
+effect_range = SubResource("Resource_0qgdi")

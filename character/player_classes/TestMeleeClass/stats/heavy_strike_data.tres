@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="TechniqueStats" format=3 uid="uid://bf1u6g8banr6m"]
 
-[ext_resource type="Script" uid="uid://ci8l3katyguri" path="res://character/scripts/action_stats/technique_stats.gd" id="1_dn14o"]
-[ext_resource type="Resource" uid="uid://dqd6mxbtjdwvr" path="res://actions/action_nodes/HeavyStrike/action_stats.tres" id="1_ry0rl"]
+[ext_resource type="Resource" uid="uid://dqd6mxbtjdwvr" path="res://actions/action_nodes/HeavyStrike/action_stats.tres" id="1_hikao"]
+[ext_resource type="Script" uid="uid://ci8l3katyguri" path="res://character/scripts/action_stats/technique_stats.gd" id="2_mim0n"]
 
 [resource]
-script = ExtResource("1_dn14o")
-action_stats = ExtResource("1_ry0rl")
+script = ExtResource("2_mim0n")
+action_stats = ExtResource("1_hikao")
 cooldown = 2
 metadata/_custom_type_script = "uid://ci8l3katyguri"

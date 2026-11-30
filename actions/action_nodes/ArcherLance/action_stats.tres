@@ -13,7 +13,7 @@ metadata/_custom_type_script = "uid://c8sjpgjuipyej"
 
 [resource]
 script = ExtResource("4_e1ubs")
-name = "Action"
+name = "ArcherLance"
 potency = ExtResource("3_04mkx")
 source_range = ExtResource("5_n3f82")
 dead_range = ExtResource("1_c3v52")

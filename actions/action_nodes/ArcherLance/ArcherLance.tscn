@@ -119,7 +119,7 @@ tracks/7/keys = {
 
 [sub_resource type="Animation" id="2"]
 resource_name = "execute"
-length = 0.66667003476955
+length = 0.9666700504157693
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -151,10 +151,10 @@ tracks/2/path = NodePath("ActionHitBox/MeshInstance3D:mesh:bottom_radius")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.46666667, 0.66494054),
-"transitions": PackedFloat32Array(0.46651655, 1, 1),
+"times": PackedFloat32Array(0, 0.46666667, 0.66494054, 0.96666664),
+"transitions": PackedFloat32Array(0.46651655, 1, 0.34151006, 1),
 "update": 0,
-"values": [1.2, 0.01, 0.01]
+"values": [1.2, 0.01, 0.01, 0.08]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -163,10 +163,10 @@ tracks/3/path = NodePath("ActionHitBox/MeshInstance3D:mesh:top_radius")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.46666667, 0.66494054),
-"transitions": PackedFloat32Array(0.5358867, 1, 1),
+"times": PackedFloat32Array(0, 0.46666667, 0.6666667, 0.96666664),
+"transitions": PackedFloat32Array(0.5358867, 1, 0.34151033, 1),
 "update": 0,
-"values": [0.8, 0.1, 0.2]
+"values": [0.8, 0.1, 0.2, 0.01]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -211,10 +211,10 @@ tracks/7/path = NodePath("ActionHitBox/MeshInstance3D:visible")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.96666664),
+"transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [true]
+"values": [true, false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_3jj0b"]
