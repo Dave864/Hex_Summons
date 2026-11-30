@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dp3b42qitf0at" path="res://user_interface/encounter/menu_layout/PlayerOptionsMenu/PlayerOptionsMenuLayout.tscn" id="4_rr3kc"]
 [ext_resource type="PackedScene" uid="uid://dn4vmatmue5p6" path="res://user_interface/encounter/menu_layout/PartyCharacterStats/PartyCharacterStats.tscn" id="5_haaur"]
 [ext_resource type="Script" uid="uid://dcm1t8lpe3xej" path="res://fsm/state_machine.gd" id="6_6ignj"]
+[ext_resource type="PackedScene" uid="uid://ckassm00rixmq" path="res://user_interface/InputLabel/InputLabel.tscn" id="6_u6flv"]
 [ext_resource type="Script" uid="uid://b1enhbi3awovn" path="res://fsm/user_interface/tutorial/tutorial_ui_wait.gd" id="7_3aa0g"]
 [ext_resource type="Script" uid="uid://7v7rb2ar0uyu" path="res://fsm/user_interface/tutorial/tutorial_ui_action.gd" id="8_u6flv"]
 [ext_resource type="Script" uid="uid://bdj6pxmwqwul0" path="res://fsm/user_interface/tutorial/tutorial_ui_pause.gd" id="9_3a5ar"]
@@ -78,6 +79,35 @@ layout_mode = 2
 [node name="PartyCharacterStats4" parent="PartyStatsContainer" unique_id=84328867 instance=ExtResource("5_haaur")]
 visible = false
 layout_mode = 2
+
+[node name="PauseLabel" parent="." unique_id=541699125 instance=ExtResource("6_u6flv")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 71.0
+offset_top = -21.0
+offset_right = 113.0
+offset_bottom = -3.0
+grow_horizontal = 1
+grow_vertical = 0
+input_event = "options_menu"
+
+[node name="Label" type="Label" parent="PauseLabel" unique_id=1334235091]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 6.0
+offset_top = -7.0
+offset_right = 56.0
+offset_bottom = 5.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "Pause"
 
 [node name="StateMachine" type="Node" parent="." unique_id=182262980 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("6_6ignj")

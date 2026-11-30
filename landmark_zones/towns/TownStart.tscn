@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://byskru7lp6ore" path="res://utils/rotating_sprite_3d.gd" id="5_o8ysx"]
 [ext_resource type="Texture2D" uid="uid://quntaau01524" path="res://character/enemy_characters/ElderStumbleTree/BattlePortrait.atlastex" id="6_m1ggy"]
 [ext_resource type="Environment" uid="uid://cmaeqvpnva8vi" path="res://default_env.tres" id="6_p7fh7"]
+[ext_resource type="PackedScene" uid="uid://ckassm00rixmq" path="res://user_interface/InputLabel/InputLabel.tscn" id="7_4lwov"]
 [ext_resource type="AudioStream" uid="uid://cgmrmdgdolu22" path="res://audio/music/Peaceful Village.mp3" id="7_o8ysx"]
 [ext_resource type="PackedScene" uid="uid://bbp36hxsmfkpa" path="res://user_interface/PauseMenu/PauseMenu.tscn" id="7_vgeyc"]
 
@@ -130,6 +131,34 @@ label_settings = SubResource("LabelSettings_8303x")
 horizontal_alignment = 1
 script = ExtResource("4_olqrg")
 tracked_enemy = "ElderStumbleTree"
+
+[node name="PauseLabel" parent="MainViewport/SubViewport" unique_id=541699125 instance=ExtResource("7_4lwov")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = -21.0
+offset_right = 47.0
+offset_bottom = -3.0
+grow_horizontal = 1
+grow_vertical = 0
+input_event = "options_menu"
+
+[node name="Label" type="Label" parent="MainViewport/SubViewport/PauseLabel" unique_id=1060026059]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 6.0
+offset_top = -7.0
+offset_right = 56.0
+offset_bottom = 5.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "Pause"
 
 [node name="PauseViewport" type="SubViewportContainer" parent="." unique_id=1458182726]
 process_mode = 3

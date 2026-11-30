@@ -202,6 +202,8 @@ offset_left = -40.0
 offset_top = -27.0
 offset_right = -10.0
 offset_bottom = -7.0
+grow_horizontal = 0
+grow_vertical = 0
 
 [node name="UIOpenDialogue" type="AudioStreamPlayer" parent="MainViewport/SubViewport/PanelDialogue" unique_id=798434853]
 stream = ExtResource("10_eop8o")
@@ -239,6 +241,34 @@ text = "Return to Title"
 [node name="ButtonClose" type="Button" parent="MainViewport/SubViewport/PopupWindowEnd/VBoxContainer" unique_id=1917029320]
 layout_mode = 2
 text = "Close Game"
+
+[node name="PauseLabel" parent="MainViewport/SubViewport" unique_id=146627917 instance=ExtResource("8_83bg0")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = -21.0
+offset_right = 47.0
+offset_bottom = -3.0
+grow_horizontal = 1
+grow_vertical = 0
+input_event = "options_menu"
+
+[node name="Label" type="Label" parent="MainViewport/SubViewport/PauseLabel" unique_id=606515141]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 6.0
+offset_top = -7.0
+offset_right = 56.0
+offset_bottom = 5.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "Pause"
 
 [node name="PauseViewport" type="SubViewportContainer" parent="." unique_id=1070171831]
 process_mode = 3
