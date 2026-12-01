@@ -35,15 +35,15 @@ func _get_data_for_step() -> Dictionary[Texture2D, PackedInt32Array]:
 		Tutorial.Step.INTRO:
 			return intro_screenshots
 		Tutorial.Step.MOVEMENT:
-			return intro_screenshots
+			return movement_screenshots
 		Tutorial.Step.TECHNIQUE:
-			return intro_screenshots
+			return technique_screenshots
 		Tutorial.Step.SPELL:
-			return intro_screenshots
+			return spell_screenshots
 		Tutorial.Step.SUMMON:
-			return intro_screenshots
+			return summon_screenshots
 		Tutorial.Step.END:
-			return intro_screenshots
+			return end_screenshots
 		_:
 			return {}
 

@@ -22,7 +22,11 @@
 [ext_resource type="PackedScene" uid="uid://c51hkhbfmfhre" path="res://user_interface/encounter/menu_layout/TutorialUIMenuLayout.tscn" id="8_ss2dj"]
 [ext_resource type="Texture2D" uid="uid://ceqm1n8ren8ki" path="res://art/ui/GlyphTheme2.png" id="8_w0wir"]
 [ext_resource type="Script" uid="uid://bn2cuuw4uklxj" path="res://user_interface/panel_screenshots.gd" id="8_xuu2k"]
+[ext_resource type="Texture2D" uid="uid://c31h3hrk0an4l" path="res://art/tutorial_screenshots/TutorialOverworld.png" id="9_ohpxn"]
 [ext_resource type="Script" uid="uid://da6sq681nnb6a" path="res://user_interface/audio_nodes/button_audio.gd" id="9_ss2dj"]
+[ext_resource type="Texture2D" uid="uid://o2rqtdwe5wxi" path="res://art/tutorial_screenshots/TutorialEncounterStart.png" id="10_o1y74"]
+[ext_resource type="Texture2D" uid="uid://brw7wdiodkj1b" path="res://art/tutorial_screenshots/TutorialEncounterView.png" id="11_xuprc"]
+[ext_resource type="Texture2D" uid="uid://brvnjp0s71msh" path="res://art/tutorial_screenshots/TutorialInitiative.png" id="12_ltkmv"]
 [ext_resource type="Script" uid="uid://cwy4cxexsyc1l" path="res://fsm/encounter/tutorial/tutorial_start.gd" id="17_5i26s"]
 [ext_resource type="Script" uid="uid://dkkljjsj78vry" path="res://fsm/encounter/tutorial/tutorial_instruction.gd" id="18_pwcb1"]
 [ext_resource type="Script" uid="uid://cnietku46cbgq" path="res://fsm/encounter/tutorial/tutorial_player_turn.gd" id="19_j4ub1"]
@@ -230,6 +234,12 @@ offset_bottom = -9.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_v0s5i")
 script = ExtResource("8_xuu2k")
+intro_screenshots = Dictionary[Texture2D, PackedInt32Array]({
+ExtResource("9_ohpxn"): PackedInt32Array(0),
+ExtResource("10_o1y74"): PackedInt32Array(1),
+ExtResource("11_xuprc"): PackedInt32Array(2),
+ExtResource("12_ltkmv"): PackedInt32Array(3)
+})
 
 [node name="TextureRect" type="TextureRect" parent="PanelDialogue/PanelScreenshots" unique_id=2027727629]
 layout_mode = 1
