@@ -78,6 +78,8 @@ var tutorial_step := Step.INTRO
 
 ## The dialogue panel.
 @onready var dialogue_panel: PanelDialogue = $PanelDialogue
+## Panel that displays contextual screenshots.
+@onready var screenshot_panel: PanelScreenshots = $PanelDialogue/PanelScreenshots
 ## The pause menu.
 @onready var pause_menu: PauseMenu = $PauseViewport/SubViewport/PauseMenu
 ## Panel that describes how to rotate the camera.
@@ -121,6 +123,7 @@ func progress_step() -> void:
 func set_step(current_step: Step) -> void:
 	tutorial_step = current_step
 	ui.tutorial_step = current_step
+	screenshot_panel.tutorial_step = current_step
 	match tutorial_step:
 		Step.INTRO:
 			dialogue_panel.set_text(dialogue_intro)

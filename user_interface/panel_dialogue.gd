@@ -9,6 +9,8 @@ extends Panel
 
 ## Indicates that the currently set dialogue has been exhausted.
 signal exhausted
+## Indicates that a new section of dialogue is being displayed.
+signal section_updated(section_index)
 
 ## The size of the panel.
 const PANEL_SIZE := Vector2(640.0, 75.0)
@@ -129,6 +131,7 @@ func _input(event: InputEvent) -> void:
 			_asp_progress_dialogue.play()
 		elif _displayed_section < _text_sections.size() - 1:
 			_displayed_section += 1
+			section_updated.emit(_displayed_section)
 			_text_label.text = _text_sections[_displayed_section]
 			_text_label.visible_characters = 0
 			_asp_progress_dialogue.play()
@@ -153,6 +156,7 @@ func display() -> void:
 	_asp_open_dialogue.play()
 	_speak_step = 0
 	_displayed_section = 0
+	section_updated.emit(_displayed_section)
 	_text_label.text = _text_sections[_displayed_section]
 	_text_label.visible_characters = 0
 
