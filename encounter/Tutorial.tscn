@@ -17,9 +17,11 @@
 [ext_resource type="AudioStream" uid="uid://bu5440jx2rb3c" path="res://audio/interface/UIMisc_Mouse Over Options 03_KRST_NONE.wav" id="5_xt3vw"]
 [ext_resource type="AudioStream" uid="uid://chtyidgqblhxn" path="res://audio/interface/UIClick_Accept Button 04_KRST_NONE.wav" id="6_mlncb"]
 [ext_resource type="AudioStream" uid="uid://bufru41q6sqp1" path="res://audio/music/Random Battle.mp3" id="7_0nq1r"]
+[ext_resource type="Texture2D" uid="uid://brvrgnwi2ctlg" path="res://art/ui/ThemeBlueSigil/panel.png" id="7_4sasj"]
 [ext_resource type="AudioStream" uid="uid://bhyadftko6eb1" path="res://audio/interface/dialogue_001.wav" id="7_go44m"]
 [ext_resource type="PackedScene" uid="uid://c51hkhbfmfhre" path="res://user_interface/encounter/menu_layout/TutorialUIMenuLayout.tscn" id="8_ss2dj"]
 [ext_resource type="Texture2D" uid="uid://ceqm1n8ren8ki" path="res://art/ui/GlyphTheme2.png" id="8_w0wir"]
+[ext_resource type="Script" uid="uid://bn2cuuw4uklxj" path="res://user_interface/panel_screenshots.gd" id="8_xuu2k"]
 [ext_resource type="Script" uid="uid://da6sq681nnb6a" path="res://user_interface/audio_nodes/button_audio.gd" id="9_ss2dj"]
 [ext_resource type="Script" uid="uid://cwy4cxexsyc1l" path="res://fsm/encounter/tutorial/tutorial_start.gd" id="17_5i26s"]
 [ext_resource type="Script" uid="uid://dkkljjsj78vry" path="res://fsm/encounter/tutorial/tutorial_instruction.gd" id="18_pwcb1"]
@@ -30,6 +32,14 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ss2dj"]
 bg_color = Color(0.07450981, 0.07450981, 0.3529412, 0.9019608)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v0s5i"]
+texture = ExtResource("7_4sasj")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(12, 0, 12, 12)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fonj2"]
 texture = ExtResource("8_w0wir")
@@ -44,42 +54,42 @@ process_mode = 1
 script = ExtResource("1_auo41")
 dialogue_intro = "Welcome to the combat tutorial.
 [b]
-While traveling through the world, enemies will spawn and wander around the map. If you make contact with them, a fight will beign. You cannot escape until one side wins.
+While traveling through the world, enemies will spawn and wander around the map. If you make contact with one, a fight starts. You cannot escape until one side wins.
 [b]
-To win you must deal damage to the opposing forces until their health reaches zero. If all of your warriors' health drop to zero, you lose.
+To win you must damage the opponents until their health reaches zero. You lose is all of your health drops to zero.
 [b]
-All characters take turns executing their actions. The order of who goes next is indicated in the bar at the top of the screen."
-dialogue_move = "To begin you must learn how to walk.
+All characters take turns executing actions. The order of who goes next is indicated in the bar at the top of the screen."
+dialogue_move = "First you must learn how to move.
 [b]
-On your warrior's turn you can highlight where they will move to using {0}. Press {1} to select their destination. When a tile is selected, the path they will take will be displayed.
+On your warrior's turn you can highlight where they will move to using {0}. Press {1} to select their destination. The path taken will be displayed.
 [b]
-A warrior moves to the target when their turn ends. This is done by either selecting WAIT or pressing its hotkey.
+A warrior moves to the selected tile when their turn ends. Selecting WAIT will manually end their turn.
 [b]
 Move your warriors to the marked area."
-dialogue_technique = "One way of dispatching of your foes is through the use of martial skills, or TECHNIQUES.
+dialogue_technique = "One method of dispatching foes is through the use of TECHNIQUES.
 [b]
-All techniques have a cooldown, which is the number of turns that must pass before it can be used again.
+All techniques have a cooldown, which is the number of turns that must pass before they can be used again.
 [b]
 Techniques with a cooldown of zero can be used every turn.
 [b]
-Techniques and other actions have a range they can effect. This is indicated when you have it selected for use.
+Techniques and other actions have a range they can effect. This is indicated when you have it selected.
 [b]
-Purple marks where the technique can be cast (its range). Orange marks the area the technique effects (its area). Targets marked by the area will be hit by the technique.
+Purple marks where the technique can be cast (its range). Orange marks the area the technique effects (its area). Yellow marks where the technique is emitted from (its origin). Targets marked by the area will be hit by the technique.
 [b]
-Using a technique ends the warrior's turn. A technique will only be used if a target is within its area.
+Using a technique automatically ends the warrior's turn. A technique will only be used if a target is within its area.
 [b]
 You can switch back to movement if you need to reposition.
 [b]
 Master techniques and defeat the threat!"
-dialogue_spell = "Another tool of your warriors is the power of SPELLS. They are cast by expending elemental wisps, which come in one of four elements: earth, fire, water, and wind.
+dialogue_spell = "The power of SPELLS are also at your disposal. They are cast by expending elemental wisps, which come in one of four elements: earth, fire, water, and wind.
 [b]
 All spells have a requirement and a cost.
 [b]
-In order to be able to cast it, the number of wisps the warrior has must meet the requirement value.
+In order to cast a spell, the number of wisps the warrior has must meet the requirement value.
 [b]
 When casting the spell, the cost value is paid from the warrior's wisp pool.
 [b]
-Wisps expended casting spells go into the summon pool. They cannot be used for casting spells while here.
+Wisps used to cast spells go into the summon pool. They cannot be used for casting spells while here.
 [b]
 Casting a spell ends the warrior's turn.
 [b]
@@ -98,7 +108,7 @@ If a summon's health drops to zero, it disappears and the warrior who called it 
 [b]
 Whenever a summon uses an action it expends some of the wisps that make up its form. These wisps are returned to the warrior they were originally bonded with, allowing them to be used for spells again.
 [b]
-You now have access to your full arsenal. Harness the cycle of magic and claim your victory!"
+You now have your full arsenal. Harness the cycle of magic and claim your victory!"
 tooltip_objective_movement = "Move to the indicated area."
 tooltip_objective_technique = "Use your techniques to defeat the opponent."
 tooltip_objective_spell = "Vanquish the foe using your spells and techniques."
@@ -197,7 +207,6 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="PanelDialogue" type="Panel" parent="." unique_id=1482611221]
-visible = false
 anchors_preset = -1
 anchor_top = 0.792
 anchor_right = 1.0
@@ -207,6 +216,20 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_gonly")
 metadata/_custom_type_script = "uid://bsmtlfj826hye"
+
+[node name="PanelScreenshots" type="Panel" parent="PanelDialogue" unique_id=1643702115]
+z_index = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -3.7730002
+anchor_right = 1.0
+offset_left = 7.0
+offset_top = 5.975006
+offset_right = -9.0
+offset_bottom = -9.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_v0s5i")
+script = ExtResource("8_xuu2k")
 
 [node name="Label" type="Label" parent="PanelDialogue" unique_id=2004731629]
 custom_minimum_size = Vector2(1, 1)
