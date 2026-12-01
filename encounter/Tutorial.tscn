@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://bsuemwi6gtndp" path="res://hex_map/TutorialMap.tscn" id="2_mro7s"]
 [ext_resource type="PackedScene" uid="uid://dxny3bidwcnmv" path="res://encounter/camera/EncounterCamera.tscn" id="3_4stt4"]
 [ext_resource type="PackedScene" uid="uid://ckassm00rixmq" path="res://user_interface/InputLabel/InputLabel.tscn" id="3_5i26s"]
+[ext_resource type="FontFile" uid="uid://cfk0gmxowcanh" path="res://fonts/simple-pixel.ttf" id="3_fonj2"]
+[ext_resource type="Script" uid="uid://2lwhpxdv11pt" path="res://user_interface/panel_label_camera_rotation.gd" id="3_v0s5i"]
 [ext_resource type="PackedScene" uid="uid://c1ln2aeqn7ab2" path="res://selector_node/Selector.tscn" id="3_x4kka"]
 [ext_resource type="AudioStream" uid="uid://da8hts3woouac" path="res://audio/interface/UIClick_Menu Button 09_KRST_NONE.wav" id="4_c3f4s"]
 [ext_resource type="PackedScene" uid="uid://cqtyo80p26xko" path="res://character/summons/Summon.tscn" id="4_mro7s"]
@@ -25,6 +27,9 @@
 [ext_resource type="Script" uid="uid://iak3b0og6vt3" path="res://fsm/encounter/tutorial/tutorial_summon_turn.gd" id="20_oprx8"]
 [ext_resource type="Script" uid="uid://ko4vq5eq605p" path="res://fsm/encounter/tutorial/tutorial_enemy_turn.gd" id="21_w0wir"]
 [ext_resource type="Script" uid="uid://2v8jq0rmlgd2" path="res://fsm/encounter/tutorial/tutorial_end.gd" id="22_ss2dj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ss2dj"]
+bg_color = Color(0.07450981, 0.07450981, 0.3529412, 0.9019608)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fonj2"]
 texture = ExtResource("8_w0wir")
@@ -98,11 +103,98 @@ tooltip_objective_movement = "Move to the indicated area."
 tooltip_objective_technique = "Use your techniques to defeat the opponent."
 tooltip_objective_spell = "Vanquish the foe using your spells and techniques."
 tooltip_objective_summon = "Harness your full arsenal and finish the threat."
-tooltip_movement_gamepad = "The camera will follow the tile selector. Use the right joystick to rotate the camera."
-tooltip_movement_keymouse = "Hover the mouse at the edges of the screen to move the camera. Hold down {0} and drag the mouse to rotate the camera."
 ui = NodePath("TutorialUIMenuLayout")
 
 [node name="TutorialUIMenuLayout" parent="." unique_id=2086880283 instance=ExtResource("8_ss2dj")]
+
+[node name="PanelCameraRotation" type="Panel" parent="." unique_id=1358570958]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 182.0
+offset_top = -64.0
+offset_right = -245.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ss2dj")
+script = ExtResource("3_v0s5i")
+text_gamepad = "The camera will follow the tile selector. Use the right joystick to rotate the camera."
+text_keymouse = "Hold and drag mouse to rotate camera. Hover the mouse near the screen's edge to move the camera."
+
+[node name="InputLabel" parent="PanelCameraRotation" unique_id=541699125 instance=ExtResource("3_5i26s")]
+z_index = 1
+layout_mode = 1
+anchors_preset = 9
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_right = 28.0
+grow_horizontal = 1
+input_event = "ui_camera_pan"
+
+[node name="Label" type="Label" parent="PanelCameraRotation" unique_id=1008177902]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 34.0
+offset_top = 1.0
+offset_right = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_fonj2")
+theme_override_font_sizes/font_size = 7
+text = "Description Text"
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="PanelCameraReset" type="Panel" parent="." unique_id=416034602]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 401.0
+offset_top = -64.0
+offset_right = -90.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ss2dj")
+
+[node name="InputLabel" parent="PanelCameraReset" unique_id=2027320728 instance=ExtResource("3_5i26s")]
+z_index = 1
+layout_mode = 1
+anchors_preset = 9
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_right = 43.0
+grow_horizontal = 1
+input_source = 1
+input_event = "ui_camera_reset"
+
+[node name="Label" type="Label" parent="PanelCameraReset" unique_id=1116925331]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 53.0
+offset_top = 4.0
+offset_right = -5.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_fonj2")
+theme_override_font_sizes/font_size = 7
+text = "Resets the camera's orientation"
+vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="PanelDialogue" type="Panel" parent="." unique_id=1482611221]
 visible = false
@@ -128,7 +220,7 @@ offset_bottom = -12.0
 autowrap_mode = 2
 visible_characters_behavior = 3
 
-[node name="InputLabel" parent="PanelDialogue" unique_id=541699125 instance=ExtResource("3_5i26s")]
+[node name="InputLabel" parent="PanelDialogue" unique_id=1323596338 instance=ExtResource("3_5i26s")]
 z_index = 1
 layout_mode = 1
 anchors_preset = 3
@@ -156,23 +248,6 @@ stream = ExtResource("7_go44m")
 volume_db = -15.0
 pitch_scale = 0.9
 bus = &"Interface"
-
-[node name="PauseViewport" type="SubViewportContainer" parent="." unique_id=2116458112]
-process_mode = 3
-visible = false
-z_index = 1
-offset_right = 640.0
-offset_bottom = 360.0
-
-[node name="SubViewport" type="SubViewport" parent="PauseViewport" unique_id=600092403]
-transparent_bg = true
-handle_input_locally = false
-size = Vector2i(640, 360)
-render_target_update_mode = 0
-
-[node name="PauseMenu" parent="PauseViewport/SubViewport" unique_id=455300474 node_paths=PackedStringArray("parent_viewport") instance=ExtResource("2_mlncb")]
-is_tutorial = true
-parent_viewport = NodePath("../..")
 
 [node name="PopupEnd" type="PopupPanel" parent="." unique_id=1466569890]
 process_mode = 2
@@ -261,6 +336,23 @@ focus_previous = NodePath("../RedoButton")
 text = "Title Screen"
 script = ExtResource("9_ss2dj")
 metadata/_custom_type_script = "uid://da6sq681nnb6a"
+
+[node name="PauseViewport" type="SubViewportContainer" parent="." unique_id=2116458112]
+process_mode = 3
+visible = false
+z_index = 1
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="SubViewport" type="SubViewport" parent="PauseViewport" unique_id=600092403]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(640, 360)
+render_target_update_mode = 0
+
+[node name="PauseMenu" parent="PauseViewport/SubViewport" unique_id=455300474 node_paths=PackedStringArray("parent_viewport") instance=ExtResource("2_mlncb")]
+is_tutorial = true
+parent_viewport = NodePath("../..")
 
 [node name="EncounterCamera" parent="." unique_id=830489110 instance=ExtResource("3_4stt4")]
 

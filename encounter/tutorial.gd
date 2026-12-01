@@ -45,11 +45,6 @@ const ENEMY_PATH_STUMBLETREE := (
 @export_multiline var tooltip_objective_spell := ""
 ## The tooltip summarizing the summon objective.
 @export_multiline var tooltip_objective_summon := ""
-@export_group("Camera Tooltips", "tooltip_")
-## The tooltip dialogue for gamepad camera movement.
-@export_multiline var tooltip_movement_gamepad := ""
-## The tooltip dialogue for keyboard & mouse camera movement.
-@export_multiline var tooltip_movement_keymouse := ""
 @export_group("Player Transition Areas", "transition_area_")
 ## The area the player must be in to start the technique tutorial.
 @export var transition_area_technique: PackedInt32Array = [
@@ -85,6 +80,10 @@ var tutorial_step := Step.INTRO
 @onready var dialogue_panel: PanelDialogue = $PanelDialogue
 ## The pause menu.
 @onready var pause_menu: PauseMenu = $PauseViewport/SubViewport/PauseMenu
+## Panel that describes how to rotate the camera.
+@onready var panel_camera_rotate: Panel = $PanelCameraRotation
+## Panel that describes how to reset the camera.
+@onready var panel_camera_reset: Panel = $PanelCameraReset
 
 ## Reference to the scuttleshrub enemy.
 @onready var _enemy_scuttleshrub: PackedScene = preload(ENEMY_PATH_SCUTTLESHRUB)

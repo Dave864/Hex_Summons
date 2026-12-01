@@ -16,6 +16,12 @@ func enter(_msg := {}) -> void:
 	tutorial.progress_step()
 	tutorial.dialogue_panel.exhausted.connect(_on_dialogue_exhausted)
 	tutorial.dialogue_panel.display()
+	if tutorial.tutorial_step == Tutorial.Step.MOVEMENT:
+		tutorial.panel_camera_reset.show()
+		tutorial.panel_camera_rotate.show()
+	else:
+		tutorial.panel_camera_reset.hide()
+		tutorial.panel_camera_rotate.hide()
 
 
 ## Called by the state machine before changing the active state.
