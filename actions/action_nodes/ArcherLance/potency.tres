@@ -4,4 +4,4 @@
 
 [resource]
 script = ExtResource("1")
-attack_potency = 2.0
+attack_potency = 1.3
