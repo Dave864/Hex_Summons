@@ -9,8 +9,8 @@ extends Panel
 
 ## Indicates that the currently set dialogue has been exhausted.
 signal exhausted
-## Indicates that a new section of dialogue is being displayed.
-signal section_updated(section_index)
+## Indicates that a new paragraph of dialogue is being displayed.
+signal paragraph_updated(paragraph_index)
 
 ## The size of the panel.
 const PANEL_SIZE := Vector2(640.0, 75.0)
@@ -39,10 +39,12 @@ const SPEAK_SOUND_PATH := "res://audio/interface/dialogue_001.wav"
 
 ## The label that displays the text.
 var _text_label: Label = null
-## The text to display broken up into sections.
-var _text_sections: PackedStringArray = []
+## The text to display broken up into paragraphs and sections.
+var _text_details: Array[PackedStringArray] = []
 ## Used to determine when to play the speak sound.
 var _speak_step: int = 0
+## The paragraph currently being displayed.
+var _displayed_paragraph: int = 0
 ## The section currently being displayed.
 var _displayed_section: int = 0
 ## The audio stream for opening the dialogue panel.
@@ -129,10 +131,16 @@ func _input(event: InputEvent) -> void:
 			_text_label.visible_characters = -1
 			_asp_speak_dialogue.play()
 			_asp_progress_dialogue.play()
-		elif _displayed_section < _text_sections.size() - 1:
-			_displayed_section += 1
-			section_updated.emit(_displayed_section)
-			_text_label.text = _text_sections[_displayed_section]
+		elif _displayed_paragraph < _text_details.size() - 1:
+			if _displayed_section < _text_details[_displayed_paragraph].size() - 1:
+				_displayed_section += 1
+			else:
+				_displayed_section = 0
+				_displayed_paragraph += 1
+				paragraph_updated.emit(_displayed_paragraph)
+			_text_label.text = (
+					_text_details[_displayed_paragraph][_displayed_section]
+			)
 			_text_label.visible_characters = 0
 			_asp_progress_dialogue.play()
 		else:
@@ -143,11 +151,11 @@ func _input(event: InputEvent) -> void:
 ## Parses the provided text into section that are each no longer than the
 ## character limit. Clears out any previously set text.
 func set_text(new_text: String) -> void:
-	_text_sections.clear()
+	_text_details.clear()
 	var paragraph_tokens := new_text.split("\n[b]\n")
 	for paragraph: String in paragraph_tokens:
 		var word_tokens := paragraph.split(" ", false)
-		_get_text_sections(word_tokens)
+		_text_details.append(_get_text_sections(word_tokens))
 
 
 ## Reveals the dialogue panel, setting the text to the first section.
@@ -155,9 +163,10 @@ func display() -> void:
 	show()
 	_asp_open_dialogue.play()
 	_speak_step = 0
+	_displayed_paragraph = 0
 	_displayed_section = 0
-	section_updated.emit(_displayed_section)
-	_text_label.text = _text_sections[_displayed_section]
+	paragraph_updated.emit(_displayed_paragraph)
+	_text_label.text = _text_details[_displayed_paragraph][_displayed_section]
 	_text_label.visible_characters = 0
 
 
@@ -214,16 +223,18 @@ func _init_audio_stream_player(
 
 
 ## Organizes the words into sections.
-func _get_text_sections(words: PackedStringArray) -> void:
+func _get_text_sections(paragraph_words: PackedStringArray) -> PackedStringArray:
 		var section_text: String = ""
 		var letter_count: int = 0
-		for word: String in words:
+		var sections: PackedStringArray = []
+		for word: String in paragraph_words:
 			if letter_count + word.length() >= CHARACTER_LIMIT:
 				letter_count = 0
 				section_text.trim_suffix(" ")
-				_text_sections.append(section_text)
+				sections.append(section_text)
 				section_text = ""
 			letter_count += word.length() + 1
 			section_text += word + " "
 		section_text.trim_suffix(" ")
-		_text_sections.append(section_text)
+		sections.append(section_text)
+		return sections

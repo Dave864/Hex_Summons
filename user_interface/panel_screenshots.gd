@@ -22,8 +22,8 @@ extends Panel
 
 ## The current step in the tutorial.
 var tutorial_step := Tutorial.Step.INTRO
-## The section of dialogue that is current on display.
-var dialogue_section: int = 0
+## The paragraph of dialogue that is current on display.
+var dialogue_paragraph: int = 0
 
 ## The texture that displays the screenshot.
 @onready var _texture_rect: TextureRect = $TextureRect
@@ -48,15 +48,15 @@ func _get_data_for_step() -> Dictionary[Texture2D, PackedInt32Array]:
 			return {}
 
 
-## Updates the screenshot to match the current section.
-func _on_PanelDialogue_section_updated(section: int) -> void:
-	dialogue_section = section
+## Updates the screenshot to match the current paragraph.
+func _on_PanelDialogue_paragraph_updated(paragraph: int) -> void:
+	dialogue_paragraph = paragraph
 	var screenshot_data := _get_data_for_step()
 	if screenshot_data.is_empty():
 		hide()
 		return
 	for screenshot: Texture2D in screenshot_data.keys():
-		if screenshot_data[screenshot].has(dialogue_section):
+		if screenshot_data[screenshot].has(dialogue_paragraph):
 			show()
 			_texture_rect.texture = screenshot
 			return
