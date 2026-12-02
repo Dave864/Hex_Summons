@@ -101,7 +101,7 @@ const INPUT_KEY_SHORTHAND := {
 	"Down": "↓",
 	"Escape": "Esc",
 	"Enter": "↵",
-	"Backspace": "␈",
+	"Backspace": "Bk Sp",
 	"QuoteLeft": "`",
 	"Minus": "-",
 	"Equal": "=",
