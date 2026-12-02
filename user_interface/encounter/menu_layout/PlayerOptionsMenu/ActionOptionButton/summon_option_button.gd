@@ -28,6 +28,9 @@ func _init(
 	alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pressed.connect(_on_ActionOptionButton_pressed)
 	focus_entered.connect(_on_ActionOptionButton_focus_entered)
+	_indicate_action_is_usable()
+	# Should not be able to select a summon when one is already present.
+	disabled = true if summon_manager.is_active() else disabled
 
 
 ## Indicates that a spawn action has been selected. Does nothing is a summon
