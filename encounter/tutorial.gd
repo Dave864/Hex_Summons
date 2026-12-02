@@ -136,10 +136,26 @@ func set_step(current_step: Step) -> void:
 					"the left joystick" if InputController.source_is_gamepad()
 					else "the mouse"
 			)
-			var confirmation := (
-					"" if InputController.source_is_gamepad()
-					else ""
-			)
+			var confirmation: String = ""
+			for action: InputEvent in InputMap.action_get_events("ui_selector_select"):
+				if (
+						InputController.source_is_gamepad()
+						and (
+							action is InputEventJoypadButton
+							or action is InputEventJoypadMotion
+						)
+				):
+					confirmation = action.as_text()
+					break
+				elif (
+						InputController.source_is_keymouse()
+						and (
+							action is InputEventMouseButton
+							or action is InputEventKey
+						)
+				):
+					confirmation = action.as_text()
+					break
 			dialogue_move = dialogue_move.format([selection, confirmation])
 			dialogue_panel.set_text(dialogue_move)
 			pause_menu.update_objective(tooltip_objective_movement)
