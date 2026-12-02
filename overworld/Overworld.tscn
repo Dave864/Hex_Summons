@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://ckassm00rixmq" path="res://user_interface/InputLabel/InputLabel.tscn" id="7_ohl48"]
 [ext_resource type="PackedScene" uid="uid://bbp36hxsmfkpa" path="res://user_interface/PauseMenu/PauseMenu.tscn" id="7_ove5u"]
 [ext_resource type="Script" uid="uid://whcd1sb6tx51" path="res://overworld/encounter_zone/spawn_area_rect.gd" id="7_wc37g"]
+[ext_resource type="Script" uid="uid://ck0fl6n1elakf" path="res://user_interface/move_label.gd" id="8_2e2hg"]
 [ext_resource type="Script" uid="uid://u62jhqt5eq2g" path="res://utils/variable_timer.gd" id="8_kur02"]
 [ext_resource type="Script" uid="uid://tnwvx2ts1kw1" path="res://overworld/encounter_zone/travel_point_zones.gd" id="8_naebm"]
 [ext_resource type="Script" uid="uid://dis4ld2v03m0e" path="res://utils/area_gizmo_rect.gd" id="9_naebm"]
@@ -341,6 +342,70 @@ offset_bottom = 6.0
 grow_horizontal = 0
 grow_vertical = 2
 text = "Pause"
+
+[node name="MoveLabel" type="Label" parent="MainViewport/SubViewport" unique_id=1368855033]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -6.0
+offset_right = 88.0
+offset_bottom = 6.0
+grow_vertical = 2
+text = "Movement"
+script = ExtResource("8_2e2hg")
+
+[node name="UpLabel" parent="MainViewport/SubViewport/MoveLabel" unique_id=1360319259 instance=ExtResource("7_ohl48")]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 21.0
+offset_top = 8.0
+offset_right = -20.0
+offset_bottom = 27.0
+grow_vertical = 0
+input_event = "player_move_u"
+
+[node name="DownLabel" parent="MainViewport/SubViewport/MoveLabel" unique_id=1007556953 instance=ExtResource("7_ohl48")]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 55.0
+offset_right = -20.0
+offset_bottom = 75.0
+grow_vertical = 0
+input_event = "player_move_d"
+
+[node name="LeftLabel" parent="MainViewport/SubViewport/MoveLabel" unique_id=842279950 instance=ExtResource("7_ohl48")]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.0
+offset_top = 31.0
+offset_right = -48.0
+offset_bottom = 50.0
+grow_vertical = 0
+input_event = "player_move_l"
+
+[node name="RightLabel" parent="MainViewport/SubViewport/MoveLabel" unique_id=628463497 instance=ExtResource("7_ohl48")]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 31.0
+offset_right = 9.0
+offset_bottom = 50.0
+grow_vertical = 0
+input_event = "player_move_r"
 
 [node name="PauseViewport" type="SubViewportContainer" parent="." unique_id=1160410191]
 process_mode = 3
