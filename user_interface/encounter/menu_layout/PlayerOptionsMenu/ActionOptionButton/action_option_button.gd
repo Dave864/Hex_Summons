@@ -11,8 +11,6 @@ signal action_highlighted(action)
 
 ## The action this button represents.
 var _action: Action = null
-## Panel that greys out the button if the action cannot be performed.
-var _grey_panel: Panel = null
 
 
 ## Creates a button with the provided action.
