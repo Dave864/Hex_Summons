@@ -1241,6 +1241,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_30vob")
 script = ExtResource("3_m3ftx")
 
 [node name="Label" type="Label" parent="TabContainer/Controls/PopupConfirmInput" unique_id=1317407226]
+custom_minimum_size = Vector2(10, 10)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1295,7 +1296,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 focus_neighbor_left = NodePath("../RevertToDefault")
 focus_neighbor_right = NodePath("../RevertToDefault")
-text = "Confirm"
+text = "Save Settings"
 script = ExtResource("9_6frqe")
 asp_pressed = NodePath("../../UIConfirm")
 asp_focus_entered = NodePath("../../UIMoveFocus")
@@ -1306,7 +1307,7 @@ metadata/_custom_type_script = "uid://da6sq681nnb6a"
 layout_mode = 2
 focus_neighbor_left = NodePath("../Confirm")
 focus_neighbor_right = NodePath("../Confirm")
-text = "Revert Tab to Default"
+text = "Revert Settings to Default"
 script = ExtResource("9_6frqe")
 asp_pressed = NodePath("../../UIConfirm")
 asp_focus_entered = NodePath("../../UIMoveFocus")
@@ -1331,10 +1332,10 @@ input_event = "ui_cancel"
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
-offset_left = -57.0
-offset_right = -7.0
+offset_left = -118.0
+offset_right = -18.0
 grow_vertical = 2
-text = "Close"
+text = "Close Menu"
 vertical_alignment = 1
 
 [node name="UIMoveFocus" type="AudioStreamPlayer" parent="." unique_id=1536442131]
