@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://d3jwh6akuilwn"]
+[gd_scene format=3 uid="uid://d3jwh6akuilwn"]
 
 [ext_resource type="Script" uid="uid://cqmg5j4kolqc7" path="res://overworld/overworld_avatar/overworld_avatar.gd" id="1_rphjw"]
 [ext_resource type="SpriteFrames" uid="uid://dbaaxve5s3g2p" path="res://overworld/overworld_avatar/sprite_frames.tres" id="2_b2l28"]
@@ -7,12 +7,12 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bwl26"]
 radius = 0.6
 
-[node name="OverworldAvatar" type="CharacterBody3D"]
+[node name="OverworldAvatar" type="CharacterBody3D" unique_id=932909902]
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("1_rphjw")
 
-[node name="RotatingSprite3D" type="AnimatedSprite3D" parent="."]
+[node name="RotatingSprite3D" type="AnimatedSprite3D" parent="." unique_id=1949836679]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 pixel_size = 0.0625
 billboard = 1
@@ -21,6 +21,6 @@ sprite_frames = ExtResource("2_b2l28")
 script = ExtResource("2_rphjw")
 metadata/_custom_type_script = "uid://byskru7lp6ore"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1876763177]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_bwl26")

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CardinalArea" load_steps=2 format=3 uid="uid://dufpc53altqr0"]
+[gd_resource type="Resource" script_class="CardinalArea" format=3 uid="uid://dufpc53altqr0"]
 
 [ext_resource type="Script" uid="uid://c6euoctnu7oxi" path="res://actions/range_types/scripts/cardinal_area.gd" id="1"]
 

@@ -1,10 +1,10 @@
-[gd_resource type="CylinderMesh" load_steps=2 format=2]
+[gd_resource type="CylinderMesh" format=3 uid="uid://bkkclf56nxj1l"]
 
-[sub_resource type="StandardMaterial3D" id=1]
+[sub_resource type="StandardMaterial3D" id="1"]
 
 [resource]
 resource_local_to_scene = true
-material = SubResource( 1 )
+material = SubResource("1")
 top_radius = 0.95
 bottom_radius = 0.95
 height = 0.001

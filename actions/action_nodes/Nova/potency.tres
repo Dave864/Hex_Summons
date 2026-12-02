@@ -1,13 +1,7 @@
-[gd_resource type="Resource" load_steps=2 format=2]
+[gd_resource type="Resource" script_class="Potency" format=3 uid="uid://b6lok7ps024mf"]
 
-[ext_resource path="res://actions/potency.gd" type="Script" id=1]
+[ext_resource type="Script" uid="uid://8p7m0u3tqhb0" path="res://actions/potency.gd" id="1"]
 
 [resource]
-script = ExtResource( 1 )
+script = ExtResource("1")
 attack_potency = 0.8
-earth_alignment = 0
-fire_alignment = 0
-water_alignment = 0
-wind_alignment = 0
-light_alignment = 0
-dark_alignment = 0

@@ -1,8 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://d03a4p7aqmrpi"]
+[gd_scene format=3 uid="uid://d03a4p7aqmrpi"]
 
 [ext_resource type="Texture2D" uid="uid://swnmxppp2rgi" path="res://art/ui/PlayerWispPool/Polar Gem L.png" id="1"]
 [ext_resource type="Script" uid="uid://b7cfu4tj51jnl" path="res://user_interface/wisp_pool/basic_pool/alignment_element_icon.gd" id="2"]
-
 
 [sub_resource type="AtlasTexture" id="1"]
 resource_local_to_scene = true
@@ -93,7 +92,7 @@ _data = {
 &"light_shine": SubResource("2")
 }
 
-[node name="PolarElementIcon" type="TextureRect"]
+[node name="PolarElementIcon" type="TextureRect" unique_id=163734091]
 anchors_preset = -1
 anchor_right = 0.031
 anchor_bottom = 0.053
@@ -106,7 +105,5 @@ script = ExtResource("2")
 light_region = Vector2(1, 1)
 dark_region = Vector2(1, 22)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_3k7en")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=408905283]
+libraries/ = SubResource("AnimationLibrary_3k7en")

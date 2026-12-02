@@ -1,8 +1,7 @@
-[gd_scene load_steps=16 format=3 uid="uid://6rjvlxio83i7"]
+[gd_scene format=3 uid="uid://6rjvlxio83i7"]
 
 [ext_resource type="Script" uid="uid://cwffiqfhuskoq" path="res://user_interface/wisp_pool/basic_pool/core_element_icon.gd" id="1_cwpm2"]
 [ext_resource type="Texture2D" uid="uid://yhx0hs8vj4kj" path="res://art/ui/SummonWispPool/Highlight Summon Pool Gems.png" id="1_dpjsf"]
-
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l8f86"]
 resource_local_to_scene = true
@@ -265,7 +264,7 @@ _data = {
 &"wind_to": SubResource("Animation_u8o5m")
 }
 
-[node name="CoreElementIcon" type="TextureRect"]
+[node name="CoreElementIcon" type="TextureRect" unique_id=1104535535]
 anchors_preset = -1
 anchor_right = 0.012
 anchor_bottom = 0.022000002
@@ -283,7 +282,5 @@ wind_region = Vector2(108, 24)
 blank_region = Vector2(108, 32)
 metadata/_custom_type_script = "uid://cwffiqfhuskoq"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_l8f86")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1770711243]
+libraries/ = SubResource("AnimationLibrary_l8f86")

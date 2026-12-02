@@ -1,4 +1,4 @@
-[gd_resource type="CylinderMesh" load_steps=4 format=3 uid="uid://bfmxst1fcnorm"]
+[gd_resource type="CylinderMesh" format=3 uid="uid://bfmxst1fcnorm"]
 
 [ext_resource type="Shader" uid="uid://nh3vsaw4y54g" path="res://hex_map/MapTile/sobel_edge_outline.gdshader" id="1_3oncq"]
 

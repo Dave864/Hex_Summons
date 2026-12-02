@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SpellStats" load_steps=3 format=3 uid="uid://l21g03a8js3m"]
+[gd_resource type="Resource" script_class="SpellStats" format=3 uid="uid://l21g03a8js3m"]
 
 [ext_resource type="Script" uid="uid://bnw4xati435cd" path="res://character/scripts/action_stats/spell_stats.gd" id="1"]
 [ext_resource type="Resource" uid="uid://d3mnhvmer2x8m" path="res://actions/action_nodes/Blast/action_stats.tres" id="2"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://3fxn0walrbhe"]
+[gd_scene format=3 uid="uid://3fxn0walrbhe"]
 
 [ext_resource type="Texture2D" uid="uid://osiqpd8jhoyd" path="res://art/icon.png" id="1"]
 [ext_resource type="Script" uid="uid://cx4xhnu7auu6q" path="res://user_interface/encounter/InitiativeTracker/initiative_slot.gd" id="2"]
@@ -27,7 +27,7 @@ shader_parameter/radius = 1.0
 shader_parameter/center_x = 0.5
 shader_parameter/center_y = 0.5
 
-[node name="InitiativeSlot" type="TextureRect"]
+[node name="InitiativeSlot" type="TextureRect" unique_id=533077108]
 material = SubResource("6")
 anchors_preset = -1
 anchor_right = 0.053
@@ -42,7 +42,7 @@ texture = SubResource("5")
 stretch_mode = 6
 script = ExtResource("2")
 
-[node name="Portrait" type="TextureRect" parent="."]
+[node name="Portrait" type="TextureRect" parent="." unique_id=1475727450]
 show_behind_parent = true
 material = SubResource("3")
 custom_minimum_size = Vector2(22, 22)
@@ -62,7 +62,7 @@ texture = ExtResource("1")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="InitPanel" type="TextureRect" parent="."]
+[node name="InitPanel" type="TextureRect" parent="." unique_id=1019605657]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -74,7 +74,7 @@ mouse_filter = 2
 texture = ExtResource("5")
 stretch_mode = 6
 
-[node name="Initiative" type="Label" parent="InitPanel"]
+[node name="Initiative" type="Label" parent="InitPanel" unique_id=1360852447]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0

@@ -1,8 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://dwsaruqrrcvp6"]
+[gd_scene format=3 uid="uid://dwsaruqrrcvp6"]
 
 [ext_resource type="Texture2D" uid="uid://ba3xbkufepb4m" path="res://art/ui/PlayerWispPool/Party Wisp Pool Gems.png" id="1_0l6bb"]
 [ext_resource type="Script" uid="uid://b7cfu4tj51jnl" path="res://user_interface/wisp_pool/basic_pool/alignment_element_icon.gd" id="1_0npl6"]
-
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sauxo"]
 resource_local_to_scene = true
@@ -93,7 +92,7 @@ _data = {
 &"light_shine": SubResource("Animation_0l6bb")
 }
 
-[node name="AlignmentElementIcon" type="TextureRect"]
+[node name="AlignmentElementIcon" type="TextureRect" unique_id=397410184]
 anchors_preset = -1
 anchor_right = 0.022000002
 anchor_bottom = 0.036000002
@@ -108,7 +107,5 @@ light_region = Vector2(0, 39)
 dark_region = Vector2(0, 52)
 metadata/_custom_type_script = "uid://b7cfu4tj51jnl"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_sauxo")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=875673461]
+libraries/ = SubResource("AnimationLibrary_sauxo")

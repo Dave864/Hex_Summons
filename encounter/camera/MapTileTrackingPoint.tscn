@@ -1,19 +1,19 @@
-[gd_scene load_steps=3 format=3 uid="uid://wppu8qh3p3a3"]
+[gd_scene format=3 uid="uid://wppu8qh3p3a3"]
 
 [ext_resource type="Script" uid="uid://c0jiflqq6he7j" path="res://encounter/camera/map_tile_tracking_point.gd" id="1_yjec5"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_4jmyy"]
 radius = 0.1
 
-[node name="MapTileTrackingPoint" type="Marker3D"]
+[node name="MapTileTrackingPoint" type="Marker3D" unique_id=2098162582]
 script = ExtResource("1_yjec5")
 
-[node name="MapTileDetector" type="Area3D" parent="."]
+[node name="MapTileDetector" type="Area3D" parent="." unique_id=853757162]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MapTileDetector"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MapTileDetector" unique_id=1316359011]
 shape = SubResource("CylinderShape3D_4jmyy")
 
 [connection signal="area_entered" from="MapTileDetector" to="." method="_on_MapTileDetector_area_entered"]

@@ -1,4 +1,4 @@
-[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://cibhjfs2rx786"]
+[gd_resource type="AtlasTexture" format=3 uid="uid://cibhjfs2rx786"]
 
 [ext_resource type="Texture2D" uid="uid://4jfnblon5oq2" path="res://art/ui/input_icons.svg" id="1_y3l43"]
 

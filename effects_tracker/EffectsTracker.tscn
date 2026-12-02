@@ -1,74 +1,74 @@
-[gd_scene load_steps=5 format=3 uid="uid://d36rk0ycc66j7"]
+[gd_scene format=3 uid="uid://d36rk0ycc66j7"]
 
 [ext_resource type="Script" uid="uid://bvqs6twio1u3j" path="res://effects_tracker/health_effects_handler.gd" id="1"]
 [ext_resource type="Script" uid="uid://bfg0rmcjgtmsi" path="res://effects_tracker/stat_effects_handler.gd" id="2"]
 [ext_resource type="Script" uid="uid://dephsi3763hp1" path="res://effects_tracker/effects_tracker.gd" id="3"]
 [ext_resource type="Script" uid="uid://d23grubu2iamc" path="res://effects_tracker/move_effects_handler.gd" id="4"]
 
-[node name="EffectsTracker" type="Node"]
+[node name="EffectsTracker" type="Node" unique_id=786451235]
 script = ExtResource("3")
 
-[node name="HealthEffectsHandler" type="Node" parent="."]
+[node name="HealthEffectsHandler" type="Node" parent="." unique_id=525228788]
 script = ExtResource("1")
 
-[node name="AttackEffectsHandler" type="Node" parent="."]
+[node name="AttackEffectsHandler" type="Node" parent="." unique_id=1496317190]
 script = ExtResource("2")
 
-[node name="DefenseEffectsHandler" type="Node" parent="."]
+[node name="DefenseEffectsHandler" type="Node" parent="." unique_id=1383290938]
 script = ExtResource("2")
 target_stat = 1
 
-[node name="AgilityEffectsHandler" type="Node" parent="."]
+[node name="AgilityEffectsHandler" type="Node" parent="." unique_id=687175236]
 script = ExtResource("2")
 target_stat = 2
 
-[node name="MagicEarthEffectsHandler" type="Node" parent="."]
+[node name="MagicEarthEffectsHandler" type="Node" parent="." unique_id=1726873368]
 script = ExtResource("2")
 target_stat = 3
 
-[node name="MagicFireEffectsHandler" type="Node" parent="."]
+[node name="MagicFireEffectsHandler" type="Node" parent="." unique_id=859280250]
 script = ExtResource("2")
 target_stat = 4
 
-[node name="MagicWaterEffectsHandler" type="Node" parent="."]
+[node name="MagicWaterEffectsHandler" type="Node" parent="." unique_id=434654554]
 script = ExtResource("2")
 target_stat = 5
 
-[node name="MagicWindEffectsHandler" type="Node" parent="."]
+[node name="MagicWindEffectsHandler" type="Node" parent="." unique_id=1262056470]
 script = ExtResource("2")
 target_stat = 6
 
-[node name="MagicLightEffectsHandler" type="Node" parent="."]
+[node name="MagicLightEffectsHandler" type="Node" parent="." unique_id=1337686554]
 script = ExtResource("2")
 target_stat = 7
 
-[node name="MagicDarkEffectsHandler" type="Node" parent="."]
+[node name="MagicDarkEffectsHandler" type="Node" parent="." unique_id=738629027]
 script = ExtResource("2")
 target_stat = 8
 
-[node name="ResEarthEffectsHandler" type="Node" parent="."]
+[node name="ResEarthEffectsHandler" type="Node" parent="." unique_id=1707652575]
 script = ExtResource("2")
 target_stat = 9
 
-[node name="ResFireEffectsHandler" type="Node" parent="."]
+[node name="ResFireEffectsHandler" type="Node" parent="." unique_id=2006859687]
 script = ExtResource("2")
 target_stat = 10
 
-[node name="ResWaterEffectsHandler" type="Node" parent="."]
+[node name="ResWaterEffectsHandler" type="Node" parent="." unique_id=1757954493]
 script = ExtResource("2")
 target_stat = 11
 
-[node name="ResWindEffectsHandler" type="Node" parent="."]
+[node name="ResWindEffectsHandler" type="Node" parent="." unique_id=570875725]
 script = ExtResource("2")
 target_stat = 12
 
-[node name="ResLightEffectsHandler" type="Node" parent="."]
+[node name="ResLightEffectsHandler" type="Node" parent="." unique_id=581395014]
 script = ExtResource("2")
 target_stat = 13
 
-[node name="ResDarkEffectsHandler" type="Node" parent="."]
+[node name="ResDarkEffectsHandler" type="Node" parent="." unique_id=713876601]
 script = ExtResource("2")
 target_stat = 14
 
-[node name="MoveEffectsHandler" type="Node" parent="."]
+[node name="MoveEffectsHandler" type="Node" parent="." unique_id=522557864]
 script = ExtResource("4")

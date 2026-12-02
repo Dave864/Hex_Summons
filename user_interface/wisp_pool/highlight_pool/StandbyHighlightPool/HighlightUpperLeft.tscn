@@ -1,8 +1,7 @@
-[gd_scene load_steps=14 format=3 uid="uid://deii8e6eb6oty"]
+[gd_scene format=3 uid="uid://deii8e6eb6oty"]
 
 [ext_resource type="Texture2D" uid="uid://yhx0hs8vj4kj" path="res://art/ui/SummonWispPool/Highlight Summon Pool Gems.png" id="1_8y5fh"]
 [ext_resource type="Script" uid="uid://cwffiqfhuskoq" path="res://user_interface/wisp_pool/basic_pool/core_element_icon.gd" id="1_x6m5d"]
-
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k686t"]
 atlas = ExtResource("1_8y5fh")
@@ -172,7 +171,7 @@ _data = {
 &"wind_to": SubResource("Animation_uai0t")
 }
 
-[node name="HighlightUpperLeft" type="TextureRect"]
+[node name="HighlightUpperLeft" type="TextureRect" unique_id=2067330622]
 anchors_preset = -1
 anchor_right = 0.009000001
 anchor_bottom = 0.017
@@ -189,7 +188,5 @@ water_region = Vector2(18, 12)
 wind_region = Vector2(18, 18)
 metadata/_custom_type_script = "uid://cwffiqfhuskoq"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_mq3j1")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=194410060]
+libraries/ = SubResource("AnimationLibrary_mq3j1")

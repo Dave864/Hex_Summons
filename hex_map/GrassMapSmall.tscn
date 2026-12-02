@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bhiq3kkuslgmx"]
+[gd_scene format=3 uid="uid://bhiq3kkuslgmx"]
 
 [ext_resource type="Script" uid="uid://bifjkm55y01x1" path="res://hex_map/scripts/hex_map.gd" id="1_wascu"]
 [ext_resource type="Script" uid="uid://c36u7jqkdm14" path="res://hex_map/scripts/range_finder.gd" id="2_827fi"]
@@ -7,77 +7,77 @@
 [ext_resource type="Texture2D" uid="uid://dd5o5igclh1oc" path="res://art/tile_textures/grass_texture.png" id="4_yvx21"]
 [ext_resource type="Texture2D" uid="uid://nulkxoth1tm1" path="res://art/tile_textures/dirt_texture.png" id="5_0wshy"]
 
-[node name="GrassMapSmall" type="Node3D"]
+[node name="GrassMapSmall" type="Node3D" unique_id=39136799]
 script = ExtResource("1_wascu")
 player_start_tiles_values = PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7)
 enemy_start_tiles_values = PackedInt32Array(8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19)
 
-[node name="RangeFinder" type="Node" parent="."]
+[node name="RangeFinder" type="Node" parent="." unique_id=652753413]
 script = ExtResource("2_827fi")
 map_tiles_reference = NodePath("../Tiles")
 
-[node name="Tiles" type="Node3D" parent="."]
+[node name="Tiles" type="Node3D" parent="." unique_id=802565465]
 script = ExtResource("3_yvx21")
 x_count = 4
 z_count = 5
 map_textures = Array[Texture2D]([ExtResource("4_yvx21"), ExtResource("5_0wshy")])
 
-[node name="MapTile0" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile0" parent="Tiles" unique_id=834870175 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0310893, 0, -3)
 
-[node name="MapTile1" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile1" parent="Tiles" unique_id=676506164 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2990382, 0, -3)
 
-[node name="MapTile2" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile2" parent="Tiles" unique_id=1371398882 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43301255, 0, -3)
 
-[node name="MapTile3" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile3" parent="Tiles" unique_id=2139595673 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1650634, 0, -3)
 
-[node name="MapTile4" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile4" parent="Tiles" unique_id=450783614 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1650639, 0, -1.5)
 
-[node name="MapTile5" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile5" parent="Tiles" unique_id=1401435208 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43301278, 0, -1.5)
 
-[node name="MapTile6" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile6" parent="Tiles" unique_id=1609200180 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2990377, 0, -1.5)
 
-[node name="MapTile7" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile7" parent="Tiles" unique_id=1725310094 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0310888, 0, -1.5)
 
-[node name="MapTile8" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile8" parent="Tiles" unique_id=167085460 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0310893, 0, 0)
 
-[node name="MapTile9" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile9" parent="Tiles" unique_id=750932259 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2990382, 0, 0)
 
-[node name="MapTile10" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile10" parent="Tiles" unique_id=1612835809 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43301255, 0, 0)
 
-[node name="MapTile11" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile11" parent="Tiles" unique_id=1256244696 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1650634, 0, 0)
 
-[node name="MapTile12" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile12" parent="Tiles" unique_id=1320414447 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1650634, 0, 1.5)
 
-[node name="MapTile13" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile13" parent="Tiles" unique_id=2114325456 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43301272, 0, 1.5)
 
-[node name="MapTile14" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile14" parent="Tiles" unique_id=379420485 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2990379, 0, 1.5)
 
-[node name="MapTile15" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile15" parent="Tiles" unique_id=2111275876 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0310888, 0, 1.5)
 
-[node name="MapTile16" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile16" parent="Tiles" unique_id=802669920 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0310888, 0, 3)
 
-[node name="MapTile17" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile17" parent="Tiles" unique_id=307256880 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.299038, 0, 3)
 
-[node name="MapTile18" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile18" parent="Tiles" unique_id=1614460594 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43301272, 0, 3)
 
-[node name="MapTile19" parent="Tiles" instance=ExtResource("4_0wshy")]
+[node name="MapTile19" parent="Tiles" unique_id=411357872 instance=ExtResource("4_0wshy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1650634, 0, 3)

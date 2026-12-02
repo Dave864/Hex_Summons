@@ -1,12 +1,11 @@
-[gd_resource type="Resource" load_steps=3 format=2]
+[gd_resource type="Resource" script_class="PlayerClassData" format=3 uid="uid://7om6e5j2kqjd"]
 
 [ext_resource type="Script" uid="uid://cfj3adhe5oqk4" path="res://character/player_classes/player_class_data.gd" id="1"]
 [ext_resource type="Resource" uid="uid://ddykf4hpcrwqq" path="res://character/player_classes/TestClass/stats/stat_values.tres" id="2"]
-
+[ext_resource type="Script" uid="uid://bnw4xati435cd" path="res://character/scripts/action_stats/spell_stats.gd" id="2_hy22t"]
+[ext_resource type="Script" uid="uid://ci8l3katyguri" path="res://character/scripts/action_stats/technique_stats.gd" id="4_tk7ha"]
 
 [resource]
-script = ExtResource( 1 )
+script = ExtResource("1")
 name = "Test"
-stats = ExtResource( 2 )
-techniques = [  ]
-spells = [  ]
+stats = ExtResource("2")

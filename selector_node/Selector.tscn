@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://c1ln2aeqn7ab2"]
+[gd_scene format=3 uid="uid://c1ln2aeqn7ab2"]
 
 [ext_resource type="Script" uid="uid://b2pl6ff1ogcwn" path="res://selector_node/selector.gd" id="1"]
 [ext_resource type="Material" uid="uid://cnse8wptyodwh" path="res://selector_node/selector_sprite_xray.tres" id="1_fojna"]
 [ext_resource type="SpriteFrames" uid="uid://b3eokt3sxlnh4" path="res://selector_node/selector_sprite_frames.tres" id="1_qbnn5"]
 
-[node name="Selector" type="AnimatedSprite3D"]
+[node name="Selector" type="AnimatedSprite3D" unique_id=1467238843]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 material_override = ExtResource("1_fojna")
 cast_shadow = 0

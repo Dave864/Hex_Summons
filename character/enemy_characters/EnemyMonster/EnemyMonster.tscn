@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://bg2g2mkov5cf2"]
+[gd_scene format=3 uid="uid://bg2g2mkov5cf2"]
 
 [ext_resource type="Script" uid="uid://blllus8v7ujpt" path="res://character/enemy_characters/enemy_character.gd" id="1_b7d6d"]
 [ext_resource type="Texture2D" uid="uid://t0wliblibuny" path="res://character/enemy_characters/EnemyMonster/BattlePortrait.atlastex" id="2_sxd2r"]
@@ -21,27 +21,27 @@
 [ext_resource type="Script" uid="uid://dp6jkaqsiu5vq" path="res://fsm/enemy_character/enemy_character_think.gd" id="19_i723k"]
 [ext_resource type="Script" uid="uid://cdrf5m57oe7j7" path="res://fsm/enemy_character/enemy_character_action.gd" id="20_8l6bf"]
 
-[node name="EnemyMonster" type="Area3D"]
+[node name="EnemyMonster" type="Area3D" unique_id=834218941]
 collision_layer = 8
 collision_mask = 2
 script = ExtResource("1_b7d6d")
 battle_portrait = ExtResource("2_sxd2r")
 
-[node name="CharacterLabel" parent="." node_paths=PackedStringArray("char_pos") instance=ExtResource("3_4d3bl")]
+[node name="CharacterLabel" parent="." unique_id=681645488 node_paths=PackedStringArray("char_pos") instance=ExtResource("3_4d3bl")]
 offset_right = 0.0
 offset_bottom = 0.0
 character_type = 0
 char_pos = NodePath("../EncounterSprite/SpritePosition")
 
-[node name="MapCoordinate" type="Marker3D" parent="."]
+[node name="MapCoordinate" type="Marker3D" parent="." unique_id=650780849]
 gizmo_extents = 9.72
 script = ExtResource("4_nivs6")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=500516153]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 shape = ExtResource("5_eggpn")
 
-[node name="EncounterSprite" type="AnimatedSprite3D" parent="." node_paths=PackedStringArray("char_pos")]
+[node name="EncounterSprite" type="AnimatedSprite3D" parent="." unique_id=1290519372 node_paths=PackedStringArray("char_pos")]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.55, 0)
 material_override = ExtResource("6_b7d6d")
 pixel_size = 0.0054
@@ -55,50 +55,50 @@ char_pos = NodePath("../MapCoordinate")
 bind_to_hex = true
 metadata/_custom_type_script = "uid://70b5is4mqv54"
 
-[node name="SpritePosition" type="Marker3D" parent="EncounterSprite"]
+[node name="SpritePosition" type="Marker3D" parent="EncounterSprite" unique_id=168022017]
 
-[node name="Stats" type="Node" parent="."]
+[node name="Stats" type="Node" parent="." unique_id=824808061]
 script = ExtResource("9_b4h44")
 base_stat_values = ExtResource("10_aw5yp")
 
-[node name="EffectsTracker" parent="." instance=ExtResource("11_e3rg1")]
+[node name="EffectsTracker" parent="." unique_id=69335736 instance=ExtResource("11_e3rg1")]
 
-[node name="HitBox" type="Area3D" parent="."]
+[node name="HitBox" type="Area3D" parent="." unique_id=1211026306]
 collision_layer = 0
 collision_mask = 16
 monitoring = false
 monitorable = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox" unique_id=1521932747]
 shape = ExtResource("12_4r5tw")
 
-[node name="CharacterAI" type="Node" parent="."]
+[node name="CharacterAI" type="Node" parent="." unique_id=1216026871]
 script = ExtResource("13_cjg68")
 actions_ref = NodePath("../Actions")
 
-[node name="Actions" type="Node" parent="."]
+[node name="Actions" type="Node" parent="." unique_id=1650404801]
 
-[node name="Empty" parent="Actions" instance=ExtResource("14_qbi5o")]
+[node name="Empty" parent="Actions" unique_id=268789455 instance=ExtResource("14_qbi5o")]
 
-[node name="ActionBehavior" type="Node" parent="Actions/Empty"]
+[node name="ActionBehavior" type="Node" parent="Actions/Empty" unique_id=821410641]
 script = ExtResource("15_3a0wp")
 metadata/_custom_type_script = "uid://bdkgr4241wqcj"
 
-[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+[node name="StateMachine" type="Node" parent="." unique_id=1521873108 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("16_onq73")
 initial_state = NodePath("Wait")
 
-[node name="Move" type="Node" parent="StateMachine"]
+[node name="Move" type="Node" parent="StateMachine" unique_id=1350872378]
 script = ExtResource("17_re8ws")
 
-[node name="Wait" type="Node" parent="StateMachine"]
+[node name="Wait" type="Node" parent="StateMachine" unique_id=594905786]
 script = ExtResource("18_14a72")
 
-[node name="Think" type="Node" parent="StateMachine" node_paths=PackedStringArray("ai_node")]
+[node name="Think" type="Node" parent="StateMachine" unique_id=2020680395 node_paths=PackedStringArray("ai_node")]
 script = ExtResource("19_i723k")
 ai_node = NodePath("../../CharacterAI")
 
-[node name="Action" type="Node" parent="StateMachine"]
+[node name="Action" type="Node" parent="StateMachine" unique_id=1206617818]
 script = ExtResource("20_8l6bf")
 
 [connection signal="area_entered" from="." to="." method="_on_Character_area_entered"]

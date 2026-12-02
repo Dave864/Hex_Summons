@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://cw2m8e3jgpop4"]
+[gd_scene format=3 uid="uid://cw2m8e3jgpop4"]
 
 [ext_resource type="Theme" uid="uid://c3h3cfs57rjy8" path="res://user_interface/themes/ThemeGlyph.tres" id="1_lbfxs"]
 [ext_resource type="PackedScene" path="res://user_interface/wisp_pool/basic_pool/StandbyWispPool/CoreElementIcon.tscn" id="2_1voa5"]
@@ -9,37 +9,37 @@
 [ext_resource type="PackedScene" path="res://user_interface/wisp_pool/basic_pool/StandbyWispPool/PolarElementIcon.tscn" id="3_wq6nn"]
 [ext_resource type="Texture2D" uid="uid://bdexmdc4xsna3" path="res://art/ui/SummonWispPool/Summon Polar Gem.png" id="4_yf6bw"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_yng6o"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_lbfxs"]
 resource_local_to_scene = true
 atlas = ExtResource("4_yf6bw")
 region = Rect2(1, 1, 8, 6)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_eky6o"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_570fj"]
 resource_local_to_scene = true
 atlas = ExtResource("3_dosa3")
 region = Rect2(1, 1, 8, 8)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xqtk2"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_cy3v0"]
 resource_local_to_scene = true
 atlas = ExtResource("3_dosa3")
 region = Rect2(1, 1, 8, 8)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wq6nn"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_od6mt"]
 resource_local_to_scene = true
 atlas = ExtResource("4_yf6bw")
 region = Rect2(1, 1, 8, 6)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_yf6bw"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ldqgj"]
 resource_local_to_scene = true
 atlas = ExtResource("3_dosa3")
 region = Rect2(1, 1, 8, 8)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wxbwm"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibv1s"]
 resource_local_to_scene = true
 atlas = ExtResource("3_dosa3")
 region = Rect2(1, 1, 8, 8)
 
-[node name="ElementAlignmentUI" type="Panel" node_paths=PackedStringArray("timer", "light_alignment_icon", "light_elem_1_icon", "light_elem_2_icon", "dark_alignment_icon", "dark_elem_1_icon", "dark_elem_2_icon")]
+[node name="ElementAlignmentUI" type="Panel" unique_id=1869832968 node_paths=PackedStringArray("timer", "light_alignment_icon", "light_elem_1_icon", "light_elem_2_icon", "dark_alignment_icon", "dark_elem_1_icon", "dark_elem_2_icon")]
 anchors_preset = -1
 anchor_right = 0.059000004
 anchor_bottom = 0.11100001
@@ -57,13 +57,13 @@ dark_alignment_icon = NodePath("SigilBase/DarkIcon")
 dark_elem_1_icon = NodePath("SigilBase/DarkCoreIcon1")
 dark_elem_2_icon = NodePath("SigilBase/DarkCoreIcon2")
 
-[node name="VariableTimer" type="Timer" parent="."]
+[node name="VariableTimer" type="Timer" parent="." unique_id=1230880906]
 script = ExtResource("2_wq6nn")
 lower_time = 10.001
 upper_time = 20.001
 metadata/_custom_type_script = "uid://u62jhqt5eq2g"
 
-[node name="SigilBase" type="TextureRect" parent="."]
+[node name="SigilBase" type="TextureRect" parent="." unique_id=174626414]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -79,7 +79,7 @@ grow_vertical = 2
 texture = ExtResource("2_xqtk2")
 stretch_mode = 4
 
-[node name="LightIcon" parent="SigilBase" instance=ExtResource("3_wq6nn")]
+[node name="LightIcon" parent="SigilBase" unique_id=1134836541 instance=ExtResource("3_wq6nn")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -92,9 +92,9 @@ offset_right = 4.0
 offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("AtlasTexture_yng6o")
+texture = SubResource("AtlasTexture_lbfxs")
 
-[node name="LightCoreIcon1" parent="SigilBase" instance=ExtResource("2_1voa5")]
+[node name="LightCoreIcon1" parent="SigilBase" unique_id=1969659099 instance=ExtResource("2_1voa5")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -107,10 +107,10 @@ offset_right = -3.0
 offset_bottom = -3.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("AtlasTexture_eky6o")
+texture = SubResource("AtlasTexture_570fj")
 element = 1
 
-[node name="LightCoreIcon2" parent="SigilBase" instance=ExtResource("2_1voa5")]
+[node name="LightCoreIcon2" parent="SigilBase" unique_id=546391972 instance=ExtResource("2_1voa5")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -123,10 +123,10 @@ offset_right = 11.0
 offset_bottom = -3.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("AtlasTexture_xqtk2")
+texture = SubResource("AtlasTexture_cy3v0")
 element = 3
 
-[node name="DarkIcon" parent="SigilBase" instance=ExtResource("3_wq6nn")]
+[node name="DarkIcon" parent="SigilBase" unique_id=1402275132 instance=ExtResource("3_wq6nn")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -139,10 +139,10 @@ offset_right = 4.0
 offset_bottom = 14.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("AtlasTexture_wq6nn")
+texture = SubResource("AtlasTexture_od6mt")
 element = 5
 
-[node name="DarkCoreIcon1" parent="SigilBase" instance=ExtResource("2_1voa5")]
+[node name="DarkCoreIcon1" parent="SigilBase" unique_id=1241983594 instance=ExtResource("2_1voa5")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -155,9 +155,9 @@ offset_right = -3.0
 offset_bottom = 11.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("AtlasTexture_yf6bw")
+texture = SubResource("AtlasTexture_ldqgj")
 
-[node name="DarkCoreIcon2" parent="SigilBase" instance=ExtResource("2_1voa5")]
+[node name="DarkCoreIcon2" parent="SigilBase" unique_id=444307296 instance=ExtResource("2_1voa5")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -170,7 +170,7 @@ offset_right = 11.0
 offset_bottom = 11.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("AtlasTexture_wxbwm")
+texture = SubResource("AtlasTexture_ibv1s")
 element = 2
 
 [connection signal="timeout" from="VariableTimer" to="." method="_on_Timer_timeout"]

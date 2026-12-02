@@ -1,10 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://by2pq2uahlucv"]
+[gd_scene format=3 uid="uid://by2pq2uahlucv"]
 
 [ext_resource type="Script" uid="uid://b2p5rbaxojdvf" path="res://user_interface/encounter/button_layout/SubOptionButton/SummonButton/summon_button.gd" id="1_o1u3l"]
 [ext_resource type="PackedScene" uid="uid://brswtgdm48yey" path="res://user_interface/encounter/RangeDisplay/RangeDisplay.tscn" id="2_74w5n"]
 
-
-[node name="SummonButton" type="Button"]
+[node name="SummonButton" type="Button" unique_id=1689428537]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -13,33 +12,33 @@ grow_vertical = 2
 size_flags_horizontal = 3
 script = ExtResource("1_o1u3l")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1441752107]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1739305443]
 layout_mode = 2
 mouse_filter = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="MarginContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer" unique_id=2011939984]
 layout_mode = 2
 size_flags_horizontal = 6
 text = "Test"
 
-[node name="RangeDisplay" parent="MarginContainer/HBoxContainer" instance=ExtResource("2_74w5n")]
+[node name="RangeDisplay" parent="MarginContainer/HBoxContainer" unique_id=1298418634 instance=ExtResource("2_74w5n")]
 custom_minimum_size = Vector2(70, 54)
 layout_mode = 2
 hex_spacing = 1.0
 
-[node name="InactiveFilter" type="Panel" parent="MarginContainer"]
+[node name="InactiveFilter" type="Panel" parent="MarginContainer" unique_id=576945188]
 visible = false
 modulate = Color(1, 1, 1, 0.498039)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/InactiveFilter"]
+[node name="Label" type="Label" parent="MarginContainer/InactiveFilter" unique_id=1699508430]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0

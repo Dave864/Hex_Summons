@@ -134,9 +134,9 @@ size = Vector3(2, 1, 2)
 [sub_resource type="SphereShape3D" id="SphereShape3D_xdnfc"]
 radius = 1.2
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_ohl48"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_2e2hg"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2e2hg"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y2ko7"]
 shading_mode = 0
 albedo_color = Color(0.4862745, 0.9882353, 0, 1)
 
@@ -146,9 +146,9 @@ size = Vector3(5, 1.5, 5)
 [sub_resource type="SphereShape3D" id="SphereShape3D_eou61"]
 radius = 2.7
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_y2ko7"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_7qrdv"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7qrdv"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iof3h"]
 shading_mode = 0
 albedo_color = Color(0.4862745, 0.9882353, 0, 1)
 
@@ -164,66 +164,66 @@ size = Vector3(70, 5, 13)
 [sub_resource type="BoxShape3D" id="BoxShape3D_naebm"]
 size = Vector3(95, 5, 53)
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_iof3h"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_1cenw"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1cenw"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_loo77"]
 shading_mode = 0
 albedo_color = Color(1, 0, 0, 1)
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_loo77"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_81oxm"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_81oxm"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s44g2"]
 shading_mode = 0
 albedo_color = Color(1, 0, 0, 1)
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_s44g2"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_c3vdw"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c3vdw"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lqgre"]
 shading_mode = 0
 albedo_color = Color(1, 0, 0, 1)
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_lqgre"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_4una5"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4una5"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pommj"]
 shading_mode = 0
 albedo_color = Color(0, 0, 0, 1)
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_pommj"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_30b6f"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_30b6f"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6xb22"]
 shading_mode = 0
 albedo_color = Color(0, 0, 0, 1)
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_6xb22"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_3co8e"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3co8e"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jgh4w"]
 shading_mode = 0
 albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_taamv"]
 size = Vector3(67, 5, 45)
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_jgh4w"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_moymp"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_moymp"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x8kqv"]
 shading_mode = 0
 albedo_color = Color(1, 0, 0, 1)
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_x8kqv"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_eubum"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eubum"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ckn8s"]
 shading_mode = 0
 albedo_color = Color(1, 0, 0, 1)
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_ckn8s"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_o7mbu"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o7mbu"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3fg6y"]
 shading_mode = 0
 albedo_color = Color(1, 0, 0, 1)
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_3fg6y"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_cigav"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cigav"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_epxp6"]
 shading_mode = 0
 albedo_color = Color(0, 0, 0, 1)
 
@@ -561,8 +561,8 @@ shape = SubResource("SphereShape3D_xdnfc")
 debug_color = Color(0, 0, 0.545, 1)
 
 [node name="SpawnMarker" type="MeshInstance3D" parent="Landmarks/LandmarkStart" unique_id=1634320417]
-mesh = SubResource("ImmediateMesh_ohl48")
-surface_material_override/0 = SubResource("StandardMaterial3D_2e2hg")
+mesh = SubResource("ImmediateMesh_2e2hg")
+surface_material_override/0 = SubResource("StandardMaterial3D_y2ko7")
 script = ExtResource("7_327yu")
 radius = 2.1
 color = Color(0.4862745, 0.9882353, 0, 1)
@@ -584,8 +584,8 @@ shape = SubResource("SphereShape3D_eou61")
 debug_color = Color(0, 0, 0.54509807, 1)
 
 [node name="SpawnMarker" type="MeshInstance3D" parent="Landmarks/LandmarkEnd" unique_id=310097726]
-mesh = SubResource("ImmediateMesh_y2ko7")
-surface_material_override/0 = SubResource("StandardMaterial3D_7qrdv")
+mesh = SubResource("ImmediateMesh_7qrdv")
+surface_material_override/0 = SubResource("StandardMaterial3D_iof3h")
 script = ExtResource("7_327yu")
 radius = 4.3
 color = Color(0.4862745, 0.9882353, 0, 1)
@@ -669,8 +669,8 @@ target_position = Vector3(0, -10, 0)
 collision_mask = 2
 
 [node name="AreaGizmo" type="MeshInstance3D" parent="EncounterZones/TerrainZoneGrass/SpawnAreas/CircleSpawnArea" unique_id=304218236]
-mesh = SubResource("ImmediateMesh_iof3h")
-surface_material_override/0 = SubResource("StandardMaterial3D_1cenw")
+mesh = SubResource("ImmediateMesh_1cenw")
+surface_material_override/0 = SubResource("StandardMaterial3D_loo77")
 script = ExtResource("7_327yu")
 radius = 6.21
 color = Color(1, 0, 0, 1)
@@ -696,8 +696,8 @@ target_position = Vector3(0, -10, 0)
 collision_mask = 2
 
 [node name="AreaGizmo" type="MeshInstance3D" parent="EncounterZones/TerrainZoneGrass/SpawnAreas/CircleSpawnArea2" unique_id=605295780]
-mesh = SubResource("ImmediateMesh_loo77")
-surface_material_override/0 = SubResource("StandardMaterial3D_81oxm")
+mesh = SubResource("ImmediateMesh_81oxm")
+surface_material_override/0 = SubResource("StandardMaterial3D_s44g2")
 script = ExtResource("7_327yu")
 radius = 10.77
 color = Color(1, 0, 0, 1)
@@ -731,8 +731,8 @@ target_position = Vector3(0, -10, 0)
 collision_mask = 2
 
 [node name="AreaGizmo" type="MeshInstance3D" parent="EncounterZones/TerrainZoneGrass/SpawnAreas/SpawnAreaRect" unique_id=307996235]
-mesh = SubResource("ImmediateMesh_s44g2")
-surface_material_override/0 = SubResource("StandardMaterial3D_c3vdw")
+mesh = SubResource("ImmediateMesh_c3vdw")
+surface_material_override/0 = SubResource("StandardMaterial3D_lqgre")
 script = ExtResource("9_naebm")
 length = 21.33
 height = 27.37
@@ -753,8 +753,8 @@ relevel_function = Callable()
 metadata/_custom_type_script = "uid://b888q7s0x56r3"
 
 [node name="AreaGizmo" type="MeshInstance3D" parent="EncounterZones/TerrainZoneGrass/TravelPointZones/TravelPointsRect" unique_id=925825594]
-mesh = SubResource("ImmediateMesh_lqgre")
-surface_material_override/0 = SubResource("StandardMaterial3D_4una5")
+mesh = SubResource("ImmediateMesh_4una5")
+surface_material_override/0 = SubResource("StandardMaterial3D_pommj")
 script = ExtResource("9_naebm")
 length = 11.9
 height = 39.629999999999995
@@ -776,8 +776,8 @@ relevel_function = Callable()
 metadata/_custom_type_script = "uid://b1w5jmpfmank4"
 
 [node name="AreaGizmo" type="MeshInstance3D" parent="EncounterZones/TerrainZoneGrass/TravelPointZones/TravelPointsCircle" unique_id=379333033]
-mesh = SubResource("ImmediateMesh_pommj")
-surface_material_override/0 = SubResource("StandardMaterial3D_30b6f")
+mesh = SubResource("ImmediateMesh_30b6f")
+surface_material_override/0 = SubResource("StandardMaterial3D_6xb22")
 script = ExtResource("7_327yu")
 radius = 12.07
 
@@ -786,8 +786,8 @@ target_position = Vector3(0, -10, 0)
 collision_mask = 3
 
 [node name="GridPointsGizmo" type="MeshInstance3D" parent="EncounterZones/TerrainZoneGrass/TravelPointZones/TravelPointsCircle" unique_id=966376207]
-mesh = SubResource("ImmediateMesh_6xb22")
-surface_material_override/0 = SubResource("StandardMaterial3D_3co8e")
+mesh = SubResource("ImmediateMesh_3co8e")
+surface_material_override/0 = SubResource("StandardMaterial3D_jgh4w")
 
 [node name="TerrainZoneSand" type="Area3D" parent="EncounterZones" unique_id=1344348777]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 21.667734)
@@ -821,8 +821,8 @@ target_position = Vector3(0, -10, 0)
 collision_mask = 2
 
 [node name="AreaGizmo" type="MeshInstance3D" parent="EncounterZones/TerrainZoneSand/SpawnAreas/SpawnAreaRect" unique_id=96925334]
-mesh = SubResource("ImmediateMesh_jgh4w")
-surface_material_override/0 = SubResource("StandardMaterial3D_moymp")
+mesh = SubResource("ImmediateMesh_moymp")
+surface_material_override/0 = SubResource("StandardMaterial3D_x8kqv")
 script = ExtResource("9_naebm")
 is_square = true
 length = 20.49
@@ -851,8 +851,8 @@ target_position = Vector3(0, -10, 0)
 collision_mask = 2
 
 [node name="AreaGizmo" type="MeshInstance3D" parent="EncounterZones/TerrainZoneSand/SpawnAreas/SpawnAreaRect2" unique_id=2066878203]
-mesh = SubResource("ImmediateMesh_x8kqv")
-surface_material_override/0 = SubResource("StandardMaterial3D_eubum")
+mesh = SubResource("ImmediateMesh_eubum")
+surface_material_override/0 = SubResource("StandardMaterial3D_ckn8s")
 script = ExtResource("9_naebm")
 length = 11.68
 height = 27.57
@@ -886,8 +886,8 @@ target_position = Vector3(0, -10, 0)
 collision_mask = 2
 
 [node name="AreaGizmo" type="MeshInstance3D" parent="EncounterZones/TerrainZoneSand/SpawnAreas/SpawnAreaRect3" unique_id=1510410304]
-mesh = SubResource("ImmediateMesh_ckn8s")
-surface_material_override/0 = SubResource("StandardMaterial3D_o7mbu")
+mesh = SubResource("ImmediateMesh_o7mbu")
+surface_material_override/0 = SubResource("StandardMaterial3D_3fg6y")
 script = ExtResource("9_naebm")
 length = 38.73
 height = 6.49
@@ -909,8 +909,8 @@ reroll_function = Callable()
 metadata/_custom_type_script = "uid://b888q7s0x56r3"
 
 [node name="AreaGizmo" type="MeshInstance3D" parent="EncounterZones/TerrainZoneSand/TravelPointZones/TravelPointsRect" unique_id=1242616971]
-mesh = SubResource("ImmediateMesh_3fg6y")
-surface_material_override/0 = SubResource("StandardMaterial3D_cigav")
+mesh = SubResource("ImmediateMesh_cigav")
+surface_material_override/0 = SubResource("StandardMaterial3D_epxp6")
 script = ExtResource("9_naebm")
 length = 60.08
 height = 38.27

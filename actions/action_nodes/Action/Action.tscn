@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://casp4g057u5ty"]
+[gd_scene format=3 uid="uid://casp4g057u5ty"]
 
 [ext_resource type="Script" uid="uid://b4nchvbsc7a5a" path="res://actions/action.gd" id="3"]
 [ext_resource type="Script" uid="uid://bmwncc537t588" path="res://actions/action_hit_box.gd" id="4"]
@@ -16,11 +16,11 @@ _data = {
 &"execute": SubResource("2")
 }
 
-[node name="Action" type="Node"]
+[node name="Action" type="Node" unique_id=1990658709]
 script = ExtResource("3")
 stats = ExtResource("7")
 
-[node name="ActionHitBox" type="Area3D" parent="." node_paths=PackedStringArray("effects_list")]
+[node name="ActionHitBox" type="Area3D" parent="." unique_id=1931973067 node_paths=PackedStringArray("effects_list")]
 collision_layer = 16
 collision_mask = 0
 monitoring = false
@@ -28,25 +28,23 @@ monitorable = false
 script = ExtResource("4")
 effects_list = NodePath("../EffectsList")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ActionHitBox"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ActionHitBox" unique_id=1599799885]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 shape = SubResource("1")
 disabled = true
 
-[node name="CameraFocusPoint" type="Marker3D" parent="ActionHitBox"]
+[node name="CameraFocusPoint" type="Marker3D" parent="ActionHitBox" unique_id=1363473207]
 
-[node name="EffectsList" type="Node" parent="."]
+[node name="EffectsList" type="Node" parent="." unique_id=210297821]
 script = ExtResource("4_emocf")
 metadata/_custom_type_script = "uid://bigg48w851oea"
 
-[node name="Damage" type="Node" parent="EffectsList"]
+[node name="Damage" type="Node" parent="EffectsList" unique_id=442482829]
 script = ExtResource("5_emocf")
 target = 2
 operation = 1
 resistance_effect = 1
 metadata/_custom_type_script = "uid://c3neh3ael3g72"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_3jj0b")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1872245350]
+libraries/ = SubResource("AnimationLibrary_3jj0b")

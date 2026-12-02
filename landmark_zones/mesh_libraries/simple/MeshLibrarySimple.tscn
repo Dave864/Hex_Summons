@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3 uid="uid://bmxpg7ob4xc5u"]
+[gd_scene format=3 uid="uid://bmxpg7ob4xc5u"]
 
 [ext_resource type="ArrayMesh" uid="uid://dubg6ymp87fsy" path="res://landmark_zones/mesh_libraries/simple/TMFlat.res" id="1_nex1a"]
 [ext_resource type="ArrayMesh" uid="uid://crc8t6l2ssye0" path="res://landmark_zones/mesh_libraries/simple/TMDropEdge.res" id="2_sjknv"]
@@ -99,344 +99,344 @@ points = PackedVector3Array(-0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5
 vertices = PackedVector3Array(0.5, 0.5, -0.40000764, 0.5, 0, 0.5, -0.40000764, 0.5, 0.5, 0.5, 0.5, -0.40000764, -0.40000764, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5)
 polygons = [PackedInt32Array(0, 1, 2), PackedInt32Array(3, 4, 5), PackedInt32Array(5, 4, 6), PackedInt32Array(7, 3, 5)]
 
-[node name="MeshLibrarySimple" type="Node3D"]
+[node name="MeshLibrarySimple" type="Node3D" unique_id=1219803562]
 
-[node name="Flat" type="MeshInstance3D" parent="."]
+[node name="Flat" type="MeshInstance3D" parent="." unique_id=1075489987]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 0, -1)
 material_overlay = SubResource("ShaderMaterial_ugb57")
 mesh = ExtResource("1_nex1a")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Flat"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Flat" unique_id=1690287225]
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Flat/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Flat/StaticBody3D" unique_id=1936459615]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 shape = SubResource("BoxShape3D_nex1a")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="Flat"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="Flat" unique_id=936220445]
 navigation_mesh = SubResource("NavigationMesh_nex1a")
 
-[node name="DropEdge" type="MeshInstance3D" parent="."]
+[node name="DropEdge" type="MeshInstance3D" parent="." unique_id=891632498]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -1)
 mesh = ExtResource("2_sjknv")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="DropEdge"]
+[node name="StaticBody3D" type="StaticBody3D" parent="DropEdge" unique_id=188332012]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DropEdge/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DropEdge/StaticBody3D" unique_id=1308515146]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 shape = SubResource("BoxShape3D_loith")
 
-[node name="WallShape3D" type="CollisionShape3D" parent="DropEdge/StaticBody3D"]
+[node name="WallShape3D" type="CollisionShape3D" parent="DropEdge/StaticBody3D" unique_id=932096180]
 shape = SubResource("ConvexPolygonShape3D_sjknv")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="DropEdge"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="DropEdge" unique_id=2079702771]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 navigation_mesh = SubResource("NavigationMesh_nex1a")
 
-[node name="DropCorner" type="MeshInstance3D" parent="."]
+[node name="DropCorner" type="MeshInstance3D" parent="." unique_id=636880167]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, -1)
 mesh = ExtResource("3_loith")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="DropCorner"]
+[node name="StaticBody3D" type="StaticBody3D" parent="DropCorner" unique_id=288245978]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DropCorner/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DropCorner/StaticBody3D" unique_id=1393537772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 shape = SubResource("BoxShape3D_dm3cd")
 
-[node name="WallShape3D1" type="CollisionShape3D" parent="DropCorner/StaticBody3D"]
+[node name="WallShape3D1" type="CollisionShape3D" parent="DropCorner/StaticBody3D" unique_id=1838121690]
 shape = SubResource("ConvexPolygonShape3D_sjknv")
 
-[node name="WallShape3D2" type="CollisionShape3D" parent="DropCorner/StaticBody3D"]
+[node name="WallShape3D2" type="CollisionShape3D" parent="DropCorner/StaticBody3D" unique_id=174549091]
 shape = SubResource("ConvexPolygonShape3D_loith")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="DropCorner"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="DropCorner" unique_id=577622814]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 navigation_mesh = SubResource("NavigationMesh_nex1a")
 
-[node name="DropSalient" type="MeshInstance3D" parent="."]
+[node name="DropSalient" type="MeshInstance3D" parent="." unique_id=449418220]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 mesh = ExtResource("4_dm3cd")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="DropSalient"]
+[node name="StaticBody3D" type="StaticBody3D" parent="DropSalient" unique_id=584921598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DropSalient/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DropSalient/StaticBody3D" unique_id=1920889563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 shape = SubResource("BoxShape3D_p4001")
 
-[node name="WallShape3D1" type="CollisionShape3D" parent="DropSalient/StaticBody3D"]
+[node name="WallShape3D1" type="CollisionShape3D" parent="DropSalient/StaticBody3D" unique_id=1283228659]
 shape = SubResource("ConvexPolygonShape3D_sjknv")
 
-[node name="WallShape3D2" type="CollisionShape3D" parent="DropSalient/StaticBody3D"]
+[node name="WallShape3D2" type="CollisionShape3D" parent="DropSalient/StaticBody3D" unique_id=309863398]
 shape = SubResource("ConvexPolygonShape3D_loith")
 
-[node name="WallShape3D3" type="CollisionShape3D" parent="DropSalient/StaticBody3D"]
+[node name="WallShape3D3" type="CollisionShape3D" parent="DropSalient/StaticBody3D" unique_id=1375857547]
 shape = SubResource("ConvexPolygonShape3D_p4001")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="DropSalient"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="DropSalient" unique_id=1092617983]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 navigation_mesh = SubResource("NavigationMesh_nex1a")
 
-[node name="DropBridge" type="MeshInstance3D" parent="."]
+[node name="DropBridge" type="MeshInstance3D" parent="." unique_id=1979563288]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 1.2)
 mesh = ExtResource("5_x02kh")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="DropBridge"]
+[node name="StaticBody3D" type="StaticBody3D" parent="DropBridge" unique_id=1745288232]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DropBridge/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DropBridge/StaticBody3D" unique_id=1797394964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
 shape = SubResource("BoxShape3D_nex1a")
 
-[node name="WallShape3D2" type="CollisionShape3D" parent="DropBridge/StaticBody3D"]
+[node name="WallShape3D2" type="CollisionShape3D" parent="DropBridge/StaticBody3D" unique_id=1734641859]
 shape = SubResource("ConvexPolygonShape3D_loith")
 
-[node name="WallShape3D3" type="CollisionShape3D" parent="DropBridge/StaticBody3D"]
+[node name="WallShape3D3" type="CollisionShape3D" parent="DropBridge/StaticBody3D" unique_id=859997127]
 shape = SubResource("ConvexPolygonShape3D_p4001")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="DropBridge"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="DropBridge" unique_id=1478838149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 navigation_mesh = SubResource("NavigationMesh_nex1a")
 
-[node name="DropDiag" type="MeshInstance3D" parent="."]
+[node name="DropDiag" type="MeshInstance3D" parent="." unique_id=748331514]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, -1)
 mesh = ExtResource("5_p4001")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="DropDiag"]
+[node name="StaticBody3D" type="StaticBody3D" parent="DropDiag" unique_id=1245194406]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DropDiag/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DropDiag/StaticBody3D" unique_id=1707241795]
 shape = SubResource("ConvexPolygonShape3D_mng4f")
 
-[node name="WallShape3D" type="CollisionShape3D" parent="DropDiag/StaticBody3D"]
+[node name="WallShape3D" type="CollisionShape3D" parent="DropDiag/StaticBody3D" unique_id=441855385]
 shape = SubResource("ConvexPolygonShape3D_lf2nu")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="DropDiag"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="DropDiag" unique_id=883071292]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 navigation_mesh = SubResource("NavigationMesh_p4001")
 
-[node name="WallDiag" type="MeshInstance3D" parent="."]
+[node name="WallDiag" type="MeshInstance3D" parent="." unique_id=336172547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, -1)
 mesh = ExtResource("6_mng4f")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="WallDiag"]
+[node name="StaticBody3D" type="StaticBody3D" parent="WallDiag" unique_id=121793961]
 
-[node name="CollisionShape3D1" type="CollisionShape3D" parent="WallDiag/StaticBody3D"]
+[node name="CollisionShape3D1" type="CollisionShape3D" parent="WallDiag/StaticBody3D" unique_id=1810719590]
 shape = SubResource("ConvexPolygonShape3D_l0fj7")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="WallDiag/StaticBody3D"]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="WallDiag/StaticBody3D" unique_id=452498996]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 shape = SubResource("BoxShape3D_bk6bh")
 
-[node name="WallShape3D" type="CollisionShape3D" parent="WallDiag/StaticBody3D"]
+[node name="WallShape3D" type="CollisionShape3D" parent="WallDiag/StaticBody3D" unique_id=1680690802]
 shape = SubResource("ConvexPolygonShape3D_s1yq7")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="WallDiag"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="WallDiag" unique_id=2037326910]
 navigation_mesh = SubResource("NavigationMesh_mng4f")
 
-[node name="RampStraight" type="MeshInstance3D" parent="."]
+[node name="RampStraight" type="MeshInstance3D" parent="." unique_id=520079353]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 0, -1)
 mesh = ExtResource("7_s1yq7")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="RampStraight"]
+[node name="StaticBody3D" type="StaticBody3D" parent="RampStraight" unique_id=1418329552]
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RampStraight/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RampStraight/StaticBody3D" unique_id=1132503097]
 shape = SubResource("ConvexPolygonShape3D_qx8pe")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampStraight"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampStraight" unique_id=1106565078]
 navigation_mesh = SubResource("NavigationMesh_s1yq7")
 
-[node name="RampStraightL" type="MeshInstance3D" parent="."]
+[node name="RampStraightL" type="MeshInstance3D" parent="." unique_id=711497334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 0, 0.100000024)
 mesh = ExtResource("8_l0fj7")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="RampStraightL"]
+[node name="StaticBody3D" type="StaticBody3D" parent="RampStraightL" unique_id=1883782099]
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RampStraightL/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RampStraightL/StaticBody3D" unique_id=940930254]
 shape = SubResource("ConvexPolygonShape3D_qx8pe")
 
-[node name="WallShape3D" type="CollisionShape3D" parent="RampStraightL/StaticBody3D"]
+[node name="WallShape3D" type="CollisionShape3D" parent="RampStraightL/StaticBody3D" unique_id=1330815437]
 shape = SubResource("ConvexPolygonShape3D_spqt7")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampStraightL"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampStraightL" unique_id=1202092811]
 navigation_mesh = SubResource("NavigationMesh_s1yq7")
 
-[node name="RampStraightR" type="MeshInstance3D" parent="."]
+[node name="RampStraightR" type="MeshInstance3D" parent="." unique_id=42040951]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 0.100000024)
 mesh = ExtResource("9_lf2nu")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="RampStraightR"]
+[node name="StaticBody3D" type="StaticBody3D" parent="RampStraightR" unique_id=1116583825]
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RampStraightR/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RampStraightR/StaticBody3D" unique_id=769974432]
 shape = SubResource("ConvexPolygonShape3D_qx8pe")
 
-[node name="WallShape3D" type="CollisionShape3D" parent="RampStraightR/StaticBody3D"]
+[node name="WallShape3D" type="CollisionShape3D" parent="RampStraightR/StaticBody3D" unique_id=881560405]
 shape = SubResource("ConvexPolygonShape3D_bk6bh")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampStraightR"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampStraightR" unique_id=1091194707]
 navigation_mesh = SubResource("NavigationMesh_s1yq7")
 
-[node name="RampStraightLR" type="MeshInstance3D" parent="."]
+[node name="RampStraightLR" type="MeshInstance3D" parent="." unique_id=696321292]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, 0.100000024)
 mesh = ExtResource("10_qx8pe")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="RampStraightLR"]
+[node name="StaticBody3D" type="StaticBody3D" parent="RampStraightLR" unique_id=1121518201]
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RampStraightLR/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RampStraightLR/StaticBody3D" unique_id=349024390]
 shape = SubResource("ConvexPolygonShape3D_qx8pe")
 
-[node name="WallShape3D1" type="CollisionShape3D" parent="RampStraightLR/StaticBody3D"]
+[node name="WallShape3D1" type="CollisionShape3D" parent="RampStraightLR/StaticBody3D" unique_id=1030601697]
 shape = SubResource("ConvexPolygonShape3D_spqt7")
 
-[node name="WallShape3D2" type="CollisionShape3D" parent="RampStraightLR/StaticBody3D"]
+[node name="WallShape3D2" type="CollisionShape3D" parent="RampStraightLR/StaticBody3D" unique_id=727987498]
 shape = SubResource("ConvexPolygonShape3D_bk6bh")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampStraightLR"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampStraightLR" unique_id=1083138134]
 navigation_mesh = SubResource("NavigationMesh_s1yq7")
 
-[node name="RampDiag" type="MeshInstance3D" parent="."]
+[node name="RampDiag" type="MeshInstance3D" parent="." unique_id=1808627987]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.100000024)
 mesh = ExtResource("11_bk6bh")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="RampDiag"]
+[node name="StaticBody3D" type="StaticBody3D" parent="RampDiag" unique_id=282161817]
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape3D1" type="CollisionShape3D" parent="RampDiag/StaticBody3D"]
+[node name="CollisionShape3D1" type="CollisionShape3D" parent="RampDiag/StaticBody3D" unique_id=355502499]
 shape = SubResource("ConvexPolygonShape3D_8mnut")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="RampDiag/StaticBody3D"]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="RampDiag/StaticBody3D" unique_id=47683565]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 shape = SubResource("BoxShape3D_bk6bh")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampDiag"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampDiag" unique_id=1894970988]
 navigation_mesh = SubResource("NavigationMesh_bk6bh")
 
-[node name="RampDiagL" type="MeshInstance3D" parent="."]
+[node name="RampDiagL" type="MeshInstance3D" parent="." unique_id=452516050]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, 0.100000024)
 mesh = ExtResource("12_spqt7")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="RampDiagL"]
+[node name="StaticBody3D" type="StaticBody3D" parent="RampDiagL" unique_id=759187697]
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape3D1" type="CollisionShape3D" parent="RampDiagL/StaticBody3D"]
+[node name="CollisionShape3D1" type="CollisionShape3D" parent="RampDiagL/StaticBody3D" unique_id=42518108]
 shape = SubResource("ConvexPolygonShape3D_8mnut")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="RampDiagL/StaticBody3D"]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="RampDiagL/StaticBody3D" unique_id=860567764]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 shape = SubResource("BoxShape3D_bk6bh")
 
-[node name="WallShape3D" type="CollisionShape3D" parent="RampDiagL/StaticBody3D"]
+[node name="WallShape3D" type="CollisionShape3D" parent="RampDiagL/StaticBody3D" unique_id=880165570]
 shape = SubResource("ConvexPolygonShape3D_spqt7")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampDiagL"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampDiagL" unique_id=1719868016]
 navigation_mesh = SubResource("NavigationMesh_bk6bh")
 
-[node name="RampDiagR" type="MeshInstance3D" parent="."]
+[node name="RampDiagR" type="MeshInstance3D" parent="." unique_id=1793275205]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 0.100000024)
 mesh = ExtResource("13_8mnut")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="RampDiagR"]
+[node name="StaticBody3D" type="StaticBody3D" parent="RampDiagR" unique_id=1897690869]
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape3D1" type="CollisionShape3D" parent="RampDiagR/StaticBody3D"]
+[node name="CollisionShape3D1" type="CollisionShape3D" parent="RampDiagR/StaticBody3D" unique_id=1671934221]
 shape = SubResource("ConvexPolygonShape3D_8mnut")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="RampDiagR/StaticBody3D"]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="RampDiagR/StaticBody3D" unique_id=1496908235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 shape = SubResource("BoxShape3D_bk6bh")
 
-[node name="WallShape3D" type="CollisionShape3D" parent="RampDiagR/StaticBody3D"]
+[node name="WallShape3D" type="CollisionShape3D" parent="RampDiagR/StaticBody3D" unique_id=755739002]
 shape = SubResource("ConvexPolygonShape3D_mo146")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampDiagR"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampDiagR" unique_id=579483180]
 navigation_mesh = SubResource("NavigationMesh_bk6bh")
 
-[node name="RampInset" type="MeshInstance3D" parent="."]
+[node name="RampInset" type="MeshInstance3D" parent="." unique_id=949970410]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 0, 0.100000024)
 mesh = ExtResource("14_mo146")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="RampInset"]
+[node name="StaticBody3D" type="StaticBody3D" parent="RampInset" unique_id=131036909]
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RampInset/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RampInset/StaticBody3D" unique_id=1736222794]
 shape = SubResource("ConvexPolygonShape3D_fow70")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampInset"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampInset" unique_id=700199310]
 navigation_mesh = SubResource("NavigationMesh_mo146")
 
-[node name="RampSalient" type="MeshInstance3D" parent="."]
+[node name="RampSalient" type="MeshInstance3D" parent="." unique_id=1977942291]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0, 1.2)
 mesh = ExtResource("15_fow70")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="RampSalient"]
+[node name="StaticBody3D" type="StaticBody3D" parent="RampSalient" unique_id=1766939530]
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RampSalient/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RampSalient/StaticBody3D" unique_id=2040598218]
 shape = SubResource("ConvexPolygonShape3D_qx8pe")
 
-[node name="WallShape3D1" type="CollisionShape3D" parent="RampSalient/StaticBody3D"]
+[node name="WallShape3D1" type="CollisionShape3D" parent="RampSalient/StaticBody3D" unique_id=1717656144]
 shape = SubResource("ConvexPolygonShape3D_spqt7")
 
-[node name="WallShape3D2" type="CollisionShape3D" parent="RampSalient/StaticBody3D"]
+[node name="WallShape3D2" type="CollisionShape3D" parent="RampSalient/StaticBody3D" unique_id=1546895096]
 shape = SubResource("ConvexPolygonShape3D_bk6bh")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampSalient"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampSalient" unique_id=1122335038]
 navigation_mesh = SubResource("NavigationMesh_s1yq7")
 
-[node name="RampSalientL" type="MeshInstance3D" parent="."]
+[node name="RampSalientL" type="MeshInstance3D" parent="." unique_id=1933677714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2)
 mesh = ExtResource("16_ce48w")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="RampSalientL"]
+[node name="StaticBody3D" type="StaticBody3D" parent="RampSalientL" unique_id=661664804]
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RampSalientL/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RampSalientL/StaticBody3D" unique_id=257199415]
 shape = SubResource("ConvexPolygonShape3D_qx8pe")
 
-[node name="WallShape3D" type="CollisionShape3D" parent="RampSalientL/StaticBody3D"]
+[node name="WallShape3D" type="CollisionShape3D" parent="RampSalientL/StaticBody3D" unique_id=214447562]
 shape = SubResource("ConvexPolygonShape3D_spqt7")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampSalientL"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampSalientL" unique_id=748275987]
 navigation_mesh = SubResource("NavigationMesh_s1yq7")
 
-[node name="RampSalientR" type="MeshInstance3D" parent="."]
+[node name="RampSalientR" type="MeshInstance3D" parent="." unique_id=2073308270]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, 1.2)
 mesh = ExtResource("17_pkts4")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="RampSalientR"]
+[node name="StaticBody3D" type="StaticBody3D" parent="RampSalientR" unique_id=1080121295]
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RampSalientR/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RampSalientR/StaticBody3D" unique_id=1349816900]
 shape = SubResource("ConvexPolygonShape3D_qx8pe")
 
-[node name="WallShape3D" type="CollisionShape3D" parent="RampSalientR/StaticBody3D"]
+[node name="WallShape3D" type="CollisionShape3D" parent="RampSalientR/StaticBody3D" unique_id=1957789707]
 shape = SubResource("ConvexPolygonShape3D_bk6bh")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampSalientR"]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="RampSalientR" unique_id=177276115]
 navigation_mesh = SubResource("NavigationMesh_s1yq7")

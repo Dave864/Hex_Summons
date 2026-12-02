@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://cqd38nhqkwkyl"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cqd38nhqkwkyl"]
 
 [ext_resource type="Shader" uid="uid://dtt3a1dq31nnw" path="res://character/material/sprite_billboard_draw.gdshader" id="1_kdq81"]
 [ext_resource type="Texture2D" uid="uid://b501mxykcdbeq" path="res://art/placeholders/Monster3D.png" id="2_kdq81"]

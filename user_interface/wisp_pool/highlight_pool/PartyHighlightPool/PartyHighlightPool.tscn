@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://cbwi1fc72lu56"]
+[gd_scene format=3 uid="uid://cbwi1fc72lu56"]
 
 [ext_resource type="Texture2D" uid="uid://cth5uey3jng6x" path="res://art/ui/PlayerWispPool/Party Wisp Pool.png" id="1_jfe22"]
 [ext_resource type="Script" uid="uid://rspptncr83si" path="res://user_interface/wisp_pool/highlight_pool/highlight_wisp_pool_ui.gd" id="2_j75u2"]
@@ -9,57 +9,57 @@
 [ext_resource type="PackedScene" uid="uid://kcxvh115l3hf" path="res://user_interface/wisp_pool/highlight_pool/PartyHighlightPool/HighlightElementIcon.tscn" id="6_ekm2o"]
 [ext_resource type="PackedScene" uid="uid://cu8ls0tyba6bj" path="res://user_interface/wisp_pool/animated_label/AnimatedLabel10px.tscn" id="8_3fgrd"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_lh5d6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgrg7"]
 resource_local_to_scene = true
 atlas = ExtResource("5_7p8a4")
 region = Rect2(0, 26, 14, 13)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3fgrd"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_vbw0r"]
 resource_local_to_scene = true
 atlas = ExtResource("5_7p8a4")
 region = Rect2(0, 26, 14, 13)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_e1pht"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_s735q"]
 resource_local_to_scene = true
 atlas = ExtResource("5_7p8a4")
 region = Rect2(0, 15, 11, 11)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ureg3"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_60urx"]
 resource_local_to_scene = true
 atlas = ExtResource("5_7p8a4")
 region = Rect2(0, 15, 11, 11)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_73ex7"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqw72"]
 resource_local_to_scene = true
 atlas = ExtResource("5_7p8a4")
 region = Rect2(0, 15, 11, 11)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_syj1h"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ylheg"]
 resource_local_to_scene = true
 atlas = ExtResource("5_7p8a4")
 region = Rect2(0, 15, 11, 11)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_oni7s"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_0b2w6"]
 resource_local_to_scene = true
 atlas = ExtResource("5_7p8a4")
 region = Rect2(0, 0, 15, 15)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_blmvd"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_0m4qd"]
 resource_local_to_scene = true
 atlas = ExtResource("5_7p8a4")
 region = Rect2(0, 0, 15, 15)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8fh1n"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ca8d"]
 resource_local_to_scene = true
 atlas = ExtResource("5_7p8a4")
 region = Rect2(0, 0, 15, 15)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_e7wpn"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_khta2"]
 resource_local_to_scene = true
 atlas = ExtResource("5_7p8a4")
 region = Rect2(0, 0, 15, 15)
 
-[node name="PartyHighlightPool" type="TextureRect" node_paths=PackedStringArray("light_highlight_1", "light_highlight_2", "dark_highlight_1", "dark_highlight_2", "light_label", "light_elem_1_label", "light_elem_2_label", "dark_label", "dark_elem_1_label", "dark_elem_2_label", "timer", "light_alignment_icon", "light_elem_1_icon", "light_elem_2_icon", "dark_alignment_icon", "dark_elem_1_icon", "dark_elem_2_icon")]
+[node name="PartyHighlightPool" type="TextureRect" unique_id=1046741435 node_paths=PackedStringArray("light_highlight_1", "light_highlight_2", "dark_highlight_1", "dark_highlight_2", "light_label", "light_elem_1_label", "light_elem_2_label", "dark_label", "dark_elem_1_label", "dark_elem_2_label", "timer", "light_alignment_icon", "light_elem_1_icon", "light_elem_2_icon", "dark_alignment_icon", "dark_elem_1_icon", "dark_elem_2_icon")]
 anchors_preset = -1
 anchor_right = 0.091000006
 anchor_bottom = 0.156
@@ -89,13 +89,13 @@ dark_alignment_icon = NodePath("DarkIcon")
 dark_elem_1_icon = NodePath("DarkLeftIcon")
 dark_elem_2_icon = NodePath("DarkRightIcon")
 
-[node name="VariableTimer" type="Timer" parent="."]
+[node name="VariableTimer" type="Timer" parent="." unique_id=833792821]
 script = ExtResource("3_c0fad")
 lower_time = 10.001
 upper_time = 20.001
 metadata/_custom_type_script = "uid://u62jhqt5eq2g"
 
-[node name="LightIcon" parent="." instance=ExtResource("4_winia")]
+[node name="LightIcon" parent="." unique_id=1863499861 instance=ExtResource("4_winia")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -106,9 +106,9 @@ offset_left = -7.0
 offset_top = -26.0
 offset_right = 7.0
 offset_bottom = -13.0
-texture = SubResource("AtlasTexture_lh5d6")
+texture = SubResource("AtlasTexture_dgrg7")
 
-[node name="DarkIcon" parent="." instance=ExtResource("4_winia")]
+[node name="DarkIcon" parent="." unique_id=1116333902 instance=ExtResource("4_winia")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -119,10 +119,10 @@ offset_left = -7.0
 offset_top = 13.0
 offset_right = 7.0
 offset_bottom = 26.0
-texture = SubResource("AtlasTexture_3fgrd")
+texture = SubResource("AtlasTexture_vbw0r")
 element = 5
 
-[node name="LightLeftIcon" parent="." instance=ExtResource("5_aycs1")]
+[node name="LightLeftIcon" parent="." unique_id=1827740172 instance=ExtResource("5_aycs1")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -133,10 +133,10 @@ offset_left = -17.0
 offset_top = -18.0
 offset_right = -6.0
 offset_bottom = -7.0
-texture = SubResource("AtlasTexture_e1pht")
+texture = SubResource("AtlasTexture_s735q")
 element = 1
 
-[node name="LightRightIcon" parent="." instance=ExtResource("5_aycs1")]
+[node name="LightRightIcon" parent="." unique_id=1909912641 instance=ExtResource("5_aycs1")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -147,10 +147,10 @@ offset_left = 6.0
 offset_top = -18.0
 offset_right = 17.0
 offset_bottom = -7.0
-texture = SubResource("AtlasTexture_ureg3")
+texture = SubResource("AtlasTexture_60urx")
 element = 3
 
-[node name="DarkLeftIcon" parent="." instance=ExtResource("5_aycs1")]
+[node name="DarkLeftIcon" parent="." unique_id=1038182168 instance=ExtResource("5_aycs1")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -161,9 +161,9 @@ offset_left = -17.0
 offset_top = 7.0
 offset_right = -6.0
 offset_bottom = 18.0
-texture = SubResource("AtlasTexture_73ex7")
+texture = SubResource("AtlasTexture_vqw72")
 
-[node name="DarkRightIcon" parent="." instance=ExtResource("5_aycs1")]
+[node name="DarkRightIcon" parent="." unique_id=2082654026 instance=ExtResource("5_aycs1")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -174,10 +174,10 @@ offset_left = 6.0
 offset_top = 7.0
 offset_right = 17.0
 offset_bottom = 18.0
-texture = SubResource("AtlasTexture_syj1h")
+texture = SubResource("AtlasTexture_ylheg")
 element = 2
 
-[node name="LightHighlight1" parent="." instance=ExtResource("6_ekm2o")]
+[node name="LightHighlight1" parent="." unique_id=1741278001 instance=ExtResource("6_ekm2o")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -188,10 +188,10 @@ offset_left = -19.0
 offset_top = -20.0
 offset_right = -4.0
 offset_bottom = -5.0
-texture = SubResource("AtlasTexture_oni7s")
+texture = SubResource("AtlasTexture_0b2w6")
 element = 1
 
-[node name="LightHighlight2" parent="." instance=ExtResource("6_ekm2o")]
+[node name="LightHighlight2" parent="." unique_id=1778019023 instance=ExtResource("6_ekm2o")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -202,10 +202,10 @@ offset_left = 4.0
 offset_top = -20.0
 offset_right = 19.0
 offset_bottom = -5.0
-texture = SubResource("AtlasTexture_blmvd")
+texture = SubResource("AtlasTexture_0m4qd")
 element = 3
 
-[node name="DarkHighlight1" parent="." instance=ExtResource("6_ekm2o")]
+[node name="DarkHighlight1" parent="." unique_id=1419199526 instance=ExtResource("6_ekm2o")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -216,9 +216,9 @@ offset_left = -19.0
 offset_top = 5.0
 offset_right = -4.0
 offset_bottom = 20.0
-texture = SubResource("AtlasTexture_8fh1n")
+texture = SubResource("AtlasTexture_7ca8d")
 
-[node name="DarkHighlight2" parent="." instance=ExtResource("6_ekm2o")]
+[node name="DarkHighlight2" parent="." unique_id=1965112231 instance=ExtResource("6_ekm2o")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -229,10 +229,10 @@ offset_left = 4.0
 offset_top = 5.0
 offset_right = 19.0
 offset_bottom = 20.0
-texture = SubResource("AtlasTexture_e7wpn")
+texture = SubResource("AtlasTexture_khta2")
 element = 2
 
-[node name="LightLabel" parent="." instance=ExtResource("8_3fgrd")]
+[node name="LightLabel" parent="." unique_id=2023441357 instance=ExtResource("8_3fgrd")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -246,7 +246,7 @@ offset_bottom = -11.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="LightLeftLabel" parent="." instance=ExtResource("8_3fgrd")]
+[node name="LightLeftLabel" parent="." unique_id=744332189 instance=ExtResource("8_3fgrd")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -260,7 +260,7 @@ offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="LightRightLabel" parent="." instance=ExtResource("8_3fgrd")]
+[node name="LightRightLabel" parent="." unique_id=1636679858 instance=ExtResource("8_3fgrd")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -274,7 +274,7 @@ offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="DarkLabel" parent="." instance=ExtResource("8_3fgrd")]
+[node name="DarkLabel" parent="." unique_id=1094894924 instance=ExtResource("8_3fgrd")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -288,7 +288,7 @@ offset_bottom = 28.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="DarkLeftLabel" parent="." instance=ExtResource("8_3fgrd")]
+[node name="DarkLeftLabel" parent="." unique_id=537611980 instance=ExtResource("8_3fgrd")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -302,7 +302,7 @@ offset_bottom = 21.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="DarkRightLabel" parent="." instance=ExtResource("8_3fgrd")]
+[node name="DarkRightLabel" parent="." unique_id=1879317139 instance=ExtResource("8_3fgrd")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

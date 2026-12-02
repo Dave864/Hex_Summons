@@ -1,8 +1,7 @@
-[gd_scene load_steps=16 format=3 uid="uid://c8ncfadyxfqyc"]
+[gd_scene format=3 uid="uid://c8ncfadyxfqyc"]
 
 [ext_resource type="Script" uid="uid://cwffiqfhuskoq" path="res://user_interface/wisp_pool/basic_pool/core_element_icon.gd" id="1_pj4cq"]
 [ext_resource type="Texture2D" uid="uid://ba3xbkufepb4m" path="res://art/ui/PlayerWispPool/Party Wisp Pool Gems.png" id="1_txwh5"]
-
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_txwh5"]
 resource_local_to_scene = true
@@ -265,7 +264,7 @@ _data = {
 &"wind_to": SubResource("Animation_8pmyh")
 }
 
-[node name="CoreElementIcon" type="TextureRect"]
+[node name="CoreElementIcon" type="TextureRect" unique_id=2134452020]
 anchors_preset = -1
 anchor_right = 0.017
 anchor_bottom = 0.031000001
@@ -282,7 +281,5 @@ water_region = Vector2(75, 82)
 wind_region = Vector2(75, 93)
 blank_region = Vector2(75, 104)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_j15co")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=450764170]
+libraries/ = SubResource("AnimationLibrary_j15co")

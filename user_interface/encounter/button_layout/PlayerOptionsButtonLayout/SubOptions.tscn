@@ -1,9 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://dg7ojql8d06um"]
+[gd_scene format=3 uid="uid://dg7ojql8d06um"]
 
 [ext_resource type="Script" uid="uid://d5hvsefs34ls" path="res://user_interface/encounter/button_layout/PlayerOptionsButtonLayout/sub_options.gd" id="1_1qql1"]
 
-
-[node name="SubOptions" type="ScrollContainer"]
+[node name="SubOptions" type="ScrollContainer" unique_id=1235099289]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -13,5 +12,5 @@ follow_focus = true
 vertical_scroll_mode = 0
 script = ExtResource("1_1qql1")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=831949610]
 layout_mode = 2

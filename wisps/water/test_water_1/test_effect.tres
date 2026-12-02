@@ -1,11 +1,8 @@
-[gd_resource type="Resource" script_class="WispEffect" load_steps=3 format=3 uid="uid://bra5ou6sdi3sr"]
+[gd_resource type="Resource" script_class="WispEffect" format=3 uid="uid://bra5ou6sdi3sr"]
 
 [ext_resource type="Script" uid="uid://4bfh87rmg8k0" path="res://wisps/wisp_effect.gd" id="1"]
-[ext_resource type="Resource" uid="uid://kpa0mbpu1t5f" path="res://wisps/earth/test_earth_1/test_effect.tres" id="2"]
-
 
 [resource]
 script = ExtResource("1")
 stat_affected = 5
 operation = 0
-calculation_method = ExtResource("2")

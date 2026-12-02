@@ -148,7 +148,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ss2dj")
 script = ExtResource("3_v0s5i")
 text_gamepad = "The camera will follow the tile selector. Use the right joystick to rotate the camera."
-text_keymouse = "Hold and drag mouse to rotate camera. Hover the mouse near the screen's edge to move the camera."
+text_keymouse = "Hold the button and drag mouse to rotate camera. Hover the mouse near the screen's edge to move the camera."
 
 [node name="InputLabel" parent="PanelCameraRotation" unique_id=541699125 instance=ExtResource("3_5i26s")]
 z_index = 1

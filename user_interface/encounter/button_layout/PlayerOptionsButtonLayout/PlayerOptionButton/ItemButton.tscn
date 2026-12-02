@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://dtfgs8438te8w"]
+[gd_scene format=3 uid="uid://dtfgs8438te8w"]
 
 [ext_resource type="Texture2D" uid="uid://b5m8cxed8tkkr" path="res://art/ui/PlayerOptionButton/Option Button Circle.png" id="1"]
 [ext_resource type="Texture2D" uid="uid://cind8xqj6xvl6" path="res://art/ui/PlayerOptionButton/Sigil Spritesheet.png" id="2"]
@@ -185,7 +185,7 @@ _data = {
 &"selected_start": SubResource("51")
 }
 
-[node name="ItemButton" type="TextureButton" node_paths=PackedStringArray("sigil", "icon")]
+[node name="ItemButton" type="TextureButton" unique_id=1309876950 node_paths=PackedStringArray("sigil", "icon")]
 anchors_preset = -1
 anchor_right = 0.125
 anchor_bottom = 0.139
@@ -203,8 +203,9 @@ script = ExtResource("4")
 sigil = NodePath("Sigil")
 icon = NodePath("Icon")
 
-[node name="InputLabel" parent="." instance=ExtResource("4_bn302")]
+[node name="InputLabel" parent="." unique_id=1839566927 instance=ExtResource("4_bn302")]
 layout_mode = 1
+anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -213,10 +214,9 @@ offset_left = -10.0
 offset_top = 25.0
 offset_right = 7.0
 offset_bottom = 42.0
-input_source = 0
 input_event = "ui_encounter_option_4"
 
-[node name="Sigil" type="TextureRect" parent="."]
+[node name="Sigil" type="TextureRect" parent="." unique_id=1350360637]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -228,7 +228,7 @@ mouse_filter = 2
 texture = SubResource("23")
 stretch_mode = 3
 
-[node name="Icon" type="TextureRect" parent="."]
+[node name="Icon" type="TextureRect" parent="." unique_id=1540452754]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -240,7 +240,7 @@ mouse_filter = 2
 texture = SubResource("24")
 stretch_mode = 3
 
-[node name="Selector" type="TextureRect" parent="."]
+[node name="Selector" type="TextureRect" parent="." unique_id=471604099]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -250,7 +250,7 @@ grow_vertical = 2
 texture = SubResource("45")
 stretch_mode = 3
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=541556575]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -267,15 +267,11 @@ text = "ITEM"
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="APFocus" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_4qgl7")
-}
+[node name="APFocus" type="AnimationPlayer" parent="." unique_id=94132369]
+libraries/ = SubResource("AnimationLibrary_4qgl7")
 
-[node name="APIcon" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_xatqp")
-}
+[node name="APIcon" type="AnimationPlayer" parent="." unique_id=53143096]
+libraries/ = SubResource("AnimationLibrary_xatqp")
 
 [connection signal="focus_entered" from="." to="." method="_on_PlayerOptionButton_focus_entered"]
 [connection signal="focus_exited" from="." to="." method="_on_PlayerOptionButton_focus_exited"]

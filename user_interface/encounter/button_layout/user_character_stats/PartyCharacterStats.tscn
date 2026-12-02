@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://by7j6btb8hhip"]
+[gd_scene format=3 uid="uid://by7j6btb8hhip"]
 
 [ext_resource type="Theme" uid="uid://ck2pd3asogb2e" path="res://user_interface/themes/ThemeBlueSigil.tres" id="1_b8f0o"]
 [ext_resource type="Script" uid="uid://blseqgdfu5205" path="res://user_interface/encounter/button_layout/user_character_stats/user_character_stats_ui.gd" id="2_0ir13"]
@@ -8,13 +8,12 @@
 [ext_resource type="Texture2D" uid="uid://osiqpd8jhoyd" path="res://art/icon.png" id="6_bjsw2"]
 [ext_resource type="Shader" uid="uid://d1rqm2l1tcof8" path="res://user_interface/shaders/change_color.gdshader" id="7_kon6o"]
 
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4qf6x"]
 shader = ExtResource("7_kon6o")
 shader_parameter/old_color = Color(0, 0.4509804, 1, 1)
 shader_parameter/new_color = Color(0, 0.14901961, 1, 1)
 
-[node name="PartyCharacterStats" type="Control" node_paths=PackedStringArray("character_portrait", "wisp_pool_ui", "health_bar", "health_label", "name_label")]
+[node name="PartyCharacterStats" type="Control" unique_id=2145925488 node_paths=PackedStringArray("character_portrait", "wisp_pool_ui", "health_bar", "health_label", "name_label")]
 layout_mode = 3
 anchor_right = 0.2
 anchor_bottom = 0.133
@@ -30,7 +29,7 @@ health_bar = NodePath("HealthBar")
 health_label = NodePath("HealthNumberLabel")
 name_label = NodePath("NameLabel")
 
-[node name="NameLabel" type="Label" parent="."]
+[node name="NameLabel" type="Label" parent="." unique_id=1777569739]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -43,7 +42,7 @@ offset_bottom = -10.0
 text = "NAME"
 horizontal_alignment = 1
 
-[node name="HealthNumberLabel" type="Label" parent="."]
+[node name="HealthNumberLabel" type="Label" parent="." unique_id=495849396]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -56,7 +55,7 @@ offset_bottom = 18.0
 text = "00/00"
 horizontal_alignment = 1
 
-[node name="HealthBar" type="TextureProgressBar" parent="."]
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=374041727]
 z_index = -1
 layout_mode = 0
 anchor_left = 0.5
@@ -74,7 +73,7 @@ texture_under = ExtResource("3_mii14")
 texture_progress = ExtResource("4_tdy0w")
 texture_progress_offset = Vector2(11, 3)
 
-[node name="PartyWispPool" parent="." instance=ExtResource("5_1rccw")]
+[node name="PartyWispPool" parent="." unique_id=460193910 instance=ExtResource("5_1rccw")]
 layout_mode = 0
 anchors_preset = 0
 anchor_left = 0.5
@@ -87,7 +86,7 @@ offset_right = -56.208
 offset_bottom = -17.496
 mouse_filter = 2
 
-[node name="PlayerPortrait" type="TextureRect" parent="PartyWispPool"]
+[node name="PlayerPortrait" type="TextureRect" parent="PartyWispPool" unique_id=778434176]
 show_behind_parent = true
 layout_mode = 0
 anchor_left = 0.5
@@ -102,7 +101,7 @@ mouse_filter = 2
 texture = ExtResource("6_bjsw2")
 expand_mode = 1
 
-[node name="BackPanel" type="Panel" parent="PartyWispPool"]
+[node name="BackPanel" type="Panel" parent="PartyWispPool" unique_id=1756693476]
 z_index = -1
 material = SubResource("ShaderMaterial_4qf6x")
 layout_mode = 1

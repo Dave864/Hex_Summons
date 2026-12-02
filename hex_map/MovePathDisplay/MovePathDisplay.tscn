@@ -1,14 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://t4lokbvdc1w1"]
+[gd_scene format=3 uid="uid://t4lokbvdc1w1"]
 
 [ext_resource type="Texture2D" uid="uid://c74h4kwj4q00t" path="res://hex_map/MovePathDisplay/path_end.atlastex" id="1_1df3w"]
 [ext_resource type="Script" uid="uid://bo3sp2qblsiwk" path="res://hex_map/MovePathDisplay/move_path_display.gd" id="1_qlf6m"]
 [ext_resource type="Script" uid="uid://b140s3p2sr5su" path="res://hex_map/MovePathDisplay/move_path_sprite.gd" id="2_xaf3y"]
 
-[node name="MovePathDisplay" type="Node"]
+[node name="MovePathDisplay" type="Node" unique_id=1190789409]
 script = ExtResource("1_qlf6m")
 y_offset = 0.001
 
-[node name="EndPathSprite" type="Sprite3D" parent="."]
+[node name="EndPathSprite" type="Sprite3D" parent="." unique_id=866959641]
 transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 0, 0, 0)
 modulate = Color(0, 1, 1, 0.4)
 pixel_size = 0.0228
@@ -19,4 +19,4 @@ texture = ExtResource("1_1df3w")
 script = ExtResource("2_xaf3y")
 metadata/_custom_type_script = "uid://b140s3p2sr5su"
 
-[node name="PathSprites" type="Node" parent="."]
+[node name="PathSprites" type="Node" parent="." unique_id=1316547829]

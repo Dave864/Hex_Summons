@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=26 format=3 uid="uid://bfarjm631ebkr"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://bfarjm631ebkr"]
 
 [ext_resource type="Texture2D" uid="uid://boi6frtqt31dn" path="res://art/placeholders/Predator3D.png" id="1_ykmc7"]
 
@@ -125,7 +125,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jvd62")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 12.0
 }, {
@@ -133,7 +133,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xj2y5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_back",
 "speed": 12.0
 }, {
@@ -141,7 +141,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4yenu")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_back_left",
 "speed": 12.0
 }, {
@@ -149,7 +149,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_o36jq")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_back_right",
 "speed": 12.0
 }, {
@@ -157,7 +157,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_i2e1e")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_front",
 "speed": 12.0
 }, {
@@ -165,7 +165,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_16egi")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_front_left",
 "speed": 12.0
 }, {
@@ -173,7 +173,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_s2qvp")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_front_right",
 "speed": 12.0
 }, {
@@ -181,7 +181,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xuxjy")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_left",
 "speed": 12.0
 }, {
@@ -189,7 +189,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kcvqx")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_right",
 "speed": 12.0
 }, {
@@ -197,7 +197,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_f811m")
 }],
-"loop": true,
+"loop": 1,
 "name": &"move_back",
 "speed": 12.0
 }, {
@@ -205,7 +205,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nm7qq")
 }],
-"loop": true,
+"loop": 1,
 "name": &"move_back_left",
 "speed": 12.0
 }, {
@@ -213,7 +213,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_84dlo")
 }],
-"loop": true,
+"loop": 1,
 "name": &"move_back_right",
 "speed": 12.0
 }, {
@@ -221,7 +221,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0hxj2")
 }],
-"loop": true,
+"loop": 1,
 "name": &"move_front",
 "speed": 12.0
 }, {
@@ -229,7 +229,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hg7jq")
 }],
-"loop": true,
+"loop": 1,
 "name": &"move_front_left",
 "speed": 12.0
 }, {
@@ -237,7 +237,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_yhkx8")
 }],
-"loop": true,
+"loop": 1,
 "name": &"move_front_right",
 "speed": 12.0
 }, {
@@ -245,7 +245,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1pec1")
 }],
-"loop": true,
+"loop": 1,
 "name": &"move_left",
 "speed": 12.0
 }, {
@@ -253,7 +253,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lv2kr")
 }],
-"loop": true,
+"loop": 1,
 "name": &"move_right",
 "speed": 12.0
 }]

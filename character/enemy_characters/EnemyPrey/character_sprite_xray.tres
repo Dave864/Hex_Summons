@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://otwucq27fqi6"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://otwucq27fqi6"]
 
 [ext_resource type="Shader" uid="uid://dtt3a1dq31nnw" path="res://character/material/sprite_billboard_draw.gdshader" id="1_hjx2d"]
 [ext_resource type="Texture2D" uid="uid://2qrlvea7bae1" path="res://art/placeholders/Prey.png" id="2_hjx2d"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://r02sjly1kfef"]
+[gd_scene format=3 uid="uid://r02sjly1kfef"]
 
 [ext_resource type="Texture2D" uid="uid://ss4f1b7etv3f" path="res://art/ui/PartyWispPool/Core Gem S.png" id="1"]
 [ext_resource type="Script" uid="uid://cwffiqfhuskoq" path="res://user_interface/wisp_pool/basic_pool/core_element_icon.gd" id="2"]
@@ -228,7 +228,7 @@ _data = {
 &"wind_to": SubResource("10")
 }
 
-[node name="CoreElementIcon" type="TextureRect"]
+[node name="CoreElementIcon" type="TextureRect" unique_id=772587003]
 anchors_preset = -1
 anchor_right = 0.017
 anchor_bottom = 0.031
@@ -243,7 +243,5 @@ fire_region = Vector2(1, 14)
 water_region = Vector2(1, 66)
 wind_region = Vector2(1, 92)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_fmyub")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=650066267]
+libraries/ = SubResource("AnimationLibrary_fmyub")

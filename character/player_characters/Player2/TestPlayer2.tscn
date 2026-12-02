@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://b2h616qmoi52n"]
+[gd_scene format=3 uid="uid://b2h616qmoi52n"]
 
 [ext_resource type="Script" uid="uid://rqmmsouogt6p" path="res://character/player_characters/player_character.gd" id="2"]
 [ext_resource type="Script" uid="uid://dcm1t8lpe3xej" path="res://fsm/state_machine.gd" id="3"]
@@ -23,29 +23,29 @@ height = 0.1
 [sub_resource type="SphereShape3D" id="2"]
 radius = 0.2
 
-[node name="TestPlayer2" type="Area3D"]
+[node name="TestPlayer2" type="Area3D" unique_id=2053857333]
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("2")
 battle_portrait = ExtResource("12")
 
-[node name="CharacterLabel" parent="." node_paths=PackedStringArray("char_pos") instance=ExtResource("11")]
+[node name="CharacterLabel" parent="." unique_id=1501920376 node_paths=PackedStringArray("char_pos") instance=ExtResource("11")]
 offset_right = 0.0
 offset_bottom = 0.0
 character_type = 1
 char_pos = NodePath("../EncounterSprite/SpritePosition")
 
-[node name="PlayerWispPool" type="Node" parent="."]
+[node name="PlayerWispPool" type="Node" parent="." unique_id=1206861825]
 script = ExtResource("14")
 
-[node name="MapCoordinate" type="Marker3D" parent="."]
+[node name="MapCoordinate" type="Marker3D" parent="." unique_id=368523294]
 script = ExtResource("9")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=992941849]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
 shape = SubResource("1")
 
-[node name="EncounterSprite" type="AnimatedSprite3D" parent="." node_paths=PackedStringArray("char_pos")]
+[node name="EncounterSprite" type="AnimatedSprite3D" parent="." unique_id=1359549727 node_paths=PackedStringArray("char_pos")]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.55, 0)
 material_override = ExtResource("6_dgwq2")
 pixel_size = 0.0054
@@ -58,35 +58,35 @@ char_pos = NodePath("../MapCoordinate")
 bind_to_hex = true
 metadata/_custom_type_script = "uid://70b5is4mqv54"
 
-[node name="SpritePosition" type="Marker3D" parent="EncounterSprite"]
+[node name="SpritePosition" type="Marker3D" parent="EncounterSprite" unique_id=1092612734]
 
-[node name="Class" parent="." instance=ExtResource("6")]
+[node name="Class" parent="." unique_id=1308938 instance=ExtResource("6")]
 
-[node name="EffectsTracker" parent="." instance=ExtResource("10")]
+[node name="EffectsTracker" parent="." unique_id=2116608959 instance=ExtResource("10")]
 
-[node name="HitBox" type="Area3D" parent="."]
+[node name="HitBox" type="Area3D" parent="." unique_id=3628386]
 collision_layer = 0
 collision_mask = 16
 monitoring = false
 monitorable = false
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox" unique_id=1380357213]
 shape = SubResource("2")
 
-[node name="StateMachine" type="Node" parent="."]
+[node name="StateMachine" type="Node" parent="." unique_id=1058499029]
 script = ExtResource("3")
 initial_state = NodePath("Wait")
 
-[node name="Move" type="Node" parent="StateMachine"]
+[node name="Move" type="Node" parent="StateMachine" unique_id=173079582]
 script = ExtResource("11_jvfqn")
 
-[node name="Action" type="Node" parent="StateMachine"]
+[node name="Action" type="Node" parent="StateMachine" unique_id=1149920332]
 script = ExtResource("8")
 
-[node name="Standby" type="Node" parent="StateMachine"]
+[node name="Standby" type="Node" parent="StateMachine" unique_id=101958993]
 script = ExtResource("13_dgwq2")
 
-[node name="Wait" type="Node" parent="StateMachine"]
+[node name="Wait" type="Node" parent="StateMachine" unique_id=906078586]
 script = ExtResource("7")
 
 [connection signal="area_entered" from="." to="." method="_on_Character_area_entered"]

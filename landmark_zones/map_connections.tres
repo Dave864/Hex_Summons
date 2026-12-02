@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="TransitionConnections" load_steps=2 format=3 uid="uid://bnlhfcdfv207w"]
+[gd_resource type="Resource" script_class="TransitionConnections" format=3 uid="uid://bnlhfcdfv207w"]
 
 [ext_resource type="Script" uid="uid://bckeb05e2etoc" path="res://landmark_zones/transition_connections.gd" id="1_kh8ng"]
 

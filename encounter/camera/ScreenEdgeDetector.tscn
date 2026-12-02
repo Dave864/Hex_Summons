@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://revs8m56drl"]
+[gd_scene format=3 uid="uid://revs8m56drl"]
 
 [ext_resource type="Script" uid="uid://23tyfmu5lw0y" path="res://encounter/camera/screen_edge_detector.gd" id="1_gi2hs"]
 
-[node name="ScreenEdgeDetector" type="Control"]
+[node name="ScreenEdgeDetector" type="Control" unique_id=1265525348]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,7 +12,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_gi2hs")
 
-[node name="DetectorTop" type="ReferenceRect" parent="."]
+[node name="DetectorTop" type="ReferenceRect" parent="." unique_id=447322946]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -23,7 +23,7 @@ grow_horizontal = 2
 mouse_default_cursor_shape = 13
 border_color = Color(0, 1, 0, 1)
 
-[node name="DetectorBottom" type="ReferenceRect" parent="."]
+[node name="DetectorBottom" type="ReferenceRect" parent="." unique_id=1171945641]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -37,7 +37,7 @@ grow_vertical = 0
 mouse_default_cursor_shape = 13
 border_color = Color(0, 1, 0, 1)
 
-[node name="DetectorLeft" type="ReferenceRect" parent="."]
+[node name="DetectorLeft" type="ReferenceRect" parent="." unique_id=1220554222]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -48,7 +48,7 @@ grow_vertical = 2
 mouse_default_cursor_shape = 13
 border_color = Color(0, 1, 0, 1)
 
-[node name="DetectorRight" type="ReferenceRect" parent="."]
+[node name="DetectorRight" type="ReferenceRect" parent="." unique_id=544178550]
 layout_mode = 1
 anchors_preset = 11
 anchor_left = 1.0
@@ -62,13 +62,13 @@ grow_vertical = 2
 mouse_default_cursor_shape = 13
 border_color = Color(0, 1, 0, 1)
 
-[node name="DetectorTopLeft" type="ReferenceRect" parent="."]
+[node name="DetectorTopLeft" type="ReferenceRect" parent="." unique_id=1171403318]
 layout_mode = 1
 offset_right = 40.0
 offset_bottom = 40.0
 mouse_default_cursor_shape = 13
 
-[node name="DetectorTopRight" type="ReferenceRect" parent="."]
+[node name="DetectorTopRight" type="ReferenceRect" parent="." unique_id=197133004]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -78,7 +78,7 @@ offset_bottom = 40.0
 grow_horizontal = 0
 mouse_default_cursor_shape = 13
 
-[node name="DetectorBottomLeft" type="ReferenceRect" parent="."]
+[node name="DetectorBottomLeft" type="ReferenceRect" parent="." unique_id=787145407]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -88,7 +88,7 @@ offset_right = 40.0
 grow_vertical = 0
 mouse_default_cursor_shape = 13
 
-[node name="DetectorBottomRight" type="ReferenceRect" parent="."]
+[node name="DetectorBottomRight" type="ReferenceRect" parent="." unique_id=1025256876]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0

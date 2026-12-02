@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SummonData" load_steps=9 format=3 uid="uid://bucl831rabxgb"]
+[gd_resource type="Resource" script_class="SummonData" format=3 uid="uid://bucl831rabxgb"]
 
 [ext_resource type="Script" uid="uid://dkcxv3uxhnxgj" path="res://character/summons/summon_data.gd" id="1_sheyr"]
 [ext_resource type="Texture2D" uid="uid://ca4o3rwxh5u51" path="res://art/placeholders/Summon.png" id="1_y72hh"]

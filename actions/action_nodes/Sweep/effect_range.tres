@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ConeArea" load_steps=2 format=3 uid="uid://cuu31jeja4h4l"]
+[gd_resource type="Resource" script_class="ConeArea" format=3 uid="uid://cuu31jeja4h4l"]
 
 [ext_resource type="Script" uid="uid://0kmipcuoidr3" path="res://actions/range_types/scripts/cone_area.gd" id="1"]
 

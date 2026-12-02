@@ -1,11 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://c7rcxoq0jblji"]
+[gd_scene format=3 uid="uid://c7rcxoq0jblji"]
 
 [ext_resource type="PackedScene" uid="uid://ckassm00rixmq" path="res://user_interface/InputLabel/InputLabel.tscn" id="1_2otkj"]
 [ext_resource type="Script" uid="uid://bgdppcow8ks8o" path="res://user_interface/Credits/credits.gd" id="1_rl47g"]
 [ext_resource type="AudioStream" uid="uid://bpnsmwle73ip5" path="res://audio/interface/UIMisc_Open Close Pause Menu 03_KRST_NONE.wav" id="3_agxt1"]
 [ext_resource type="AudioStream" uid="uid://b4jvukx5h5fd7" path="res://audio/interface/UIMisc_Open Close Pause Menu 09_KRST_NONE.wav" id="4_o7f46"]
 
-[node name="Credits" type="Panel" node_paths=PackedStringArray("credits_text", "asp_open", "asp_closed")]
+[node name="Credits" type="Panel" unique_id=1109741614 node_paths=PackedStringArray("credits_text", "asp_open", "asp_closed")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -16,7 +16,7 @@ credits_text = NodePath("RichTextLabel")
 asp_open = NodePath("UIOpenMenu")
 asp_closed = NodePath("UIGoBack")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="."]
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=528514679]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -76,7 +76,7 @@ Hilda Macpherson
 [center][color=AQUA][font_size=26]Thank You for Playing[/font_size][/color][/center]"
 justification_flags = 161
 
-[node name="CancelLabel" parent="." instance=ExtResource("1_2otkj")]
+[node name="CancelLabel" parent="." unique_id=981633871 instance=ExtResource("1_2otkj")]
 z_index = 1
 layout_mode = 1
 anchors_preset = 7
@@ -92,7 +92,7 @@ grow_vertical = 0
 input_source = 1
 input_event = "ui_cancel"
 
-[node name="Label" type="Label" parent="CancelLabel"]
+[node name="Label" type="Label" parent="CancelLabel" unique_id=1210823361]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -107,11 +107,11 @@ grow_horizontal = 0
 grow_vertical = 2
 text = "Close"
 
-[node name="UIOpenMenu" type="AudioStreamPlayer" parent="."]
+[node name="UIOpenMenu" type="AudioStreamPlayer" parent="." unique_id=1412787986]
 stream = ExtResource("3_agxt1")
 bus = &"Interface"
 
-[node name="UIGoBack" type="AudioStreamPlayer" parent="."]
+[node name="UIGoBack" type="AudioStreamPlayer" parent="." unique_id=51384409]
 stream = ExtResource("4_o7f46")
 bus = &"Interface"
 

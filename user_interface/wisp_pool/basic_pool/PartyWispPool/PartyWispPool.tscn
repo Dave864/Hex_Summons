@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://ckrj8wx5k0slu"]
+[gd_scene format=3 uid="uid://ckrj8wx5k0slu"]
 
 [ext_resource type="Texture2D" uid="uid://da8impbpdpj78" path="res://art/ui/PartyWispPool/Wisp Pool Small Base.png" id="1"]
 [ext_resource type="Script" uid="uid://dtb85y8tre5kg" path="res://user_interface/wisp_pool/basic_pool/PlayerWispPool/player_wisp_pool_ui.gd" id="2"]
@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://r02sjly1kfef" path="res://user_interface/wisp_pool/basic_pool/PartyWispPool/CoreElementIcon.tscn" id="6_d3m0y"]
 [ext_resource type="Texture2D" uid="uid://ss4f1b7etv3f" path="res://art/ui/PartyWispPool/Core Gem S.png" id="7"]
 
-[sub_resource type="AtlasTexture" id="1"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3m0y"]
 resource_local_to_scene = true
 atlas = ExtResource("6")
 region = Rect2(1, 1, 14, 10)
@@ -19,16 +19,6 @@ resource_local_to_scene = true
 atlas = ExtResource("7")
 region = Rect2(1, 1, 11, 11)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_d3m0y"]
-resource_local_to_scene = true
-atlas = ExtResource("7")
-region = Rect2(1, 1, 11, 11)
-
-[sub_resource type="AtlasTexture" id="2"]
-resource_local_to_scene = true
-atlas = ExtResource("6")
-region = Rect2(1, 1, 14, 10)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_mjyvd"]
 resource_local_to_scene = true
 atlas = ExtResource("7")
@@ -36,10 +26,20 @@ region = Rect2(1, 1, 11, 11)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q7ydq"]
 resource_local_to_scene = true
+atlas = ExtResource("6")
+region = Rect2(1, 1, 14, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d60y8"]
+resource_local_to_scene = true
 atlas = ExtResource("7")
 region = Rect2(1, 1, 11, 11)
 
-[node name="PartyWispPool" type="TextureRect" node_paths=PackedStringArray("light_label", "light_elem_1_label", "light_elem_2_label", "dark_label", "dark_elem_1_label", "dark_elem_2_label", "timer", "light_alignment_icon", "light_elem_1_icon", "light_elem_2_icon", "dark_alignment_icon", "dark_elem_1_icon", "dark_elem_2_icon")]
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwmlv"]
+resource_local_to_scene = true
+atlas = ExtResource("7")
+region = Rect2(1, 1, 11, 11)
+
+[node name="PartyWispPool" type="TextureRect" unique_id=1597786787 node_paths=PackedStringArray("light_label", "light_elem_1_label", "light_elem_2_label", "dark_label", "dark_elem_1_label", "dark_elem_2_label", "timer", "light_alignment_icon", "light_elem_1_icon", "light_elem_2_icon", "dark_alignment_icon", "dark_elem_1_icon", "dark_elem_2_icon")]
 anchors_preset = -1
 anchor_right = 0.059
 anchor_bottom = 0.133
@@ -62,12 +62,12 @@ dark_alignment_icon = NodePath("DarkIcon")
 dark_elem_1_icon = NodePath("DarkElem1Icon")
 dark_elem_2_icon = NodePath("DarkElem2Icon")
 
-[node name="VariableTimer" type="Timer" parent="."]
+[node name="VariableTimer" type="Timer" parent="." unique_id=458338895]
 script = ExtResource("3")
 lower_time = 15.0
 upper_time = 20.0
 
-[node name="LightIcon" parent="." instance=ExtResource("5")]
+[node name="LightIcon" parent="." unique_id=2059274880 instance=ExtResource("5")]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -77,9 +77,9 @@ offset_left = -7.0
 offset_top = -22.0
 offset_right = 7.0
 offset_bottom = -12.0
-texture = SubResource("1")
+texture = SubResource("AtlasTexture_d3m0y")
 
-[node name="LightElem1Icon" parent="." instance=ExtResource("6_d3m0y")]
+[node name="LightElem1Icon" parent="." unique_id=939001029 instance=ExtResource("6_d3m0y")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -95,7 +95,7 @@ grow_vertical = 2
 texture = SubResource("AtlasTexture_6shfa")
 element = 1
 
-[node name="LightElem2Icon" parent="." instance=ExtResource("6_d3m0y")]
+[node name="LightElem2Icon" parent="." unique_id=1938309091 instance=ExtResource("6_d3m0y")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -108,10 +108,10 @@ offset_right = 16.0
 offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("AtlasTexture_d3m0y")
+texture = SubResource("AtlasTexture_mjyvd")
 element = 3
 
-[node name="DarkIcon" parent="." instance=ExtResource("5")]
+[node name="DarkIcon" parent="." unique_id=1203464404 instance=ExtResource("5")]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
@@ -121,10 +121,10 @@ offset_left = -7.0
 offset_top = 12.0
 offset_right = 7.0
 offset_bottom = 22.0
-texture = SubResource("2")
+texture = SubResource("AtlasTexture_q7ydq")
 element = 5
 
-[node name="DarkElem1Icon" parent="." instance=ExtResource("6_d3m0y")]
+[node name="DarkElem1Icon" parent="." unique_id=735471852 instance=ExtResource("6_d3m0y")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -137,9 +137,9 @@ offset_right = -5.0
 offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("AtlasTexture_mjyvd")
+texture = SubResource("AtlasTexture_d60y8")
 
-[node name="DarkElem2Icon" parent="." instance=ExtResource("6_d3m0y")]
+[node name="DarkElem2Icon" parent="." unique_id=541706046 instance=ExtResource("6_d3m0y")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -152,10 +152,10 @@ offset_right = 16.0
 offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("AtlasTexture_q7ydq")
+texture = SubResource("AtlasTexture_nwmlv")
 element = 2
 
-[node name="LightCount" parent="." instance=ExtResource("4")]
+[node name="LightCount" parent="." unique_id=1547567653 instance=ExtResource("4")]
 layout_mode = 0
 anchors_preset = 0
 anchor_left = 0.5
@@ -167,7 +167,7 @@ offset_top = -20.0
 offset_right = 3.0
 offset_bottom = -13.0
 
-[node name="LightElem1Count" parent="." instance=ExtResource("4")]
+[node name="LightElem1Count" parent="." unique_id=339877006 instance=ExtResource("4")]
 layout_mode = 0
 anchors_preset = 0
 anchor_left = 0.5
@@ -179,7 +179,7 @@ offset_top = -14.0
 offset_right = -8.0
 offset_bottom = -7.0
 
-[node name="LightElem2Count" parent="." instance=ExtResource("4")]
+[node name="LightElem2Count" parent="." unique_id=1309943819 instance=ExtResource("4")]
 layout_mode = 0
 anchors_preset = 0
 anchor_left = 0.5
@@ -191,7 +191,7 @@ offset_top = -14.0
 offset_right = 13.0
 offset_bottom = -7.0
 
-[node name="DarkCount" parent="." instance=ExtResource("4")]
+[node name="DarkCount" parent="." unique_id=390450556 instance=ExtResource("4")]
 layout_mode = 0
 anchors_preset = 0
 anchor_left = 0.5
@@ -203,7 +203,7 @@ offset_top = 13.0
 offset_right = 3.0
 offset_bottom = 20.0
 
-[node name="DarkElem1Count" parent="." instance=ExtResource("4")]
+[node name="DarkElem1Count" parent="." unique_id=964375011 instance=ExtResource("4")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -217,7 +217,7 @@ offset_bottom = 14.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="DarkElem2Count" parent="." instance=ExtResource("4")]
+[node name="DarkElem2Count" parent="." unique_id=792380391 instance=ExtResource("4")]
 layout_mode = 0
 anchors_preset = 0
 anchor_left = 0.5
