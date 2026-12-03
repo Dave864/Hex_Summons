@@ -33,6 +33,14 @@ func _init(
 	disabled = true if summon_manager.is_active() else disabled
 
 
+## Checks if the action is usable, disabling the button if it is not.
+func _indicate_action_is_usable() -> void:
+	_sumon_manager_ref.set_cost_for_spawn_action(name)
+	var wisp_cost: WispCost = _action.get_node_or_null("WispCost")
+	if wisp_cost != null:
+		disabled = not wisp_cost.is_met()
+
+
 ## Indicates that a spawn action has been selected. Does nothing is a summon
 ## is already active.
 func _on_ActionOptionButton_pressed() -> void:

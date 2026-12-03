@@ -24,8 +24,7 @@ func _init(stored_action: Action) -> void:
 	_indicate_action_is_usable()
 
 
-## Checks if the action is usable, showing or hiding the grey panel to indicate
-## the action is not or is respectively.
+## Checks if the action is usable, disabling the button if it is not.
 func _indicate_action_is_usable() -> void:
 	var cooldown: Cooldown = _action.get_node_or_null("Cooldown")
 	var wisp_cost: WispCost = _action.get_node_or_null("WispCost")
