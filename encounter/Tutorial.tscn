@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://broobh0km5255" path="res://encounter/tutorial.gd" id="1_auo41"]
 [ext_resource type="PackedScene" uid="uid://ddvk0q84qb3m" path="res://hex_map/SelectionTracker/SelectionTracker.tscn" id="2_bkvng"]
-[ext_resource type="Script" uid="uid://bsmtlfj826hye" path="res://user_interface/panel_dialogue.gd" id="2_gonly"]
 [ext_resource type="PackedScene" uid="uid://bbp36hxsmfkpa" path="res://user_interface/PauseMenu/PauseMenu.tscn" id="2_mlncb"]
 [ext_resource type="PackedScene" uid="uid://bsuemwi6gtndp" path="res://hex_map/TutorialMap.tscn" id="2_mro7s"]
 [ext_resource type="PackedScene" uid="uid://dxny3bidwcnmv" path="res://encounter/camera/EncounterCamera.tscn" id="3_4stt4"]
@@ -16,9 +15,11 @@
 [ext_resource type="AudioStream" uid="uid://dlujbdchyisu2" path="res://audio/interface/UIAlert_Dialog Screen Appears 03_KRST_NONE.wav" id="5_rrk63"]
 [ext_resource type="AudioStream" uid="uid://bu5440jx2rb3c" path="res://audio/interface/UIMisc_Mouse Over Options 03_KRST_NONE.wav" id="5_xt3vw"]
 [ext_resource type="AudioStream" uid="uid://chtyidgqblhxn" path="res://audio/interface/UIClick_Accept Button 04_KRST_NONE.wav" id="6_mlncb"]
+[ext_resource type="Script" uid="uid://rsjtgqm7qud1" path="res://user_interface/panel_dialogue_traverse.gd" id="6_ohpxn"]
 [ext_resource type="AudioStream" uid="uid://bufru41q6sqp1" path="res://audio/music/Random Battle.mp3" id="7_0nq1r"]
 [ext_resource type="Texture2D" uid="uid://brvrgnwi2ctlg" path="res://art/ui/ThemeBlueSigil/panel.png" id="7_4sasj"]
 [ext_resource type="AudioStream" uid="uid://bhyadftko6eb1" path="res://audio/interface/dialogue_001.wav" id="7_go44m"]
+[ext_resource type="Script" uid="uid://bcj63bhaiegu3" path="res://user_interface/InputLabel/input_label.gd" id="7_o1y74"]
 [ext_resource type="PackedScene" uid="uid://c51hkhbfmfhre" path="res://user_interface/encounter/menu_layout/TutorialUIMenuLayout.tscn" id="8_ss2dj"]
 [ext_resource type="Texture2D" uid="uid://ceqm1n8ren8ki" path="res://art/ui/GlyphTheme2.png" id="8_w0wir"]
 [ext_resource type="Script" uid="uid://bn2cuuw4uklxj" path="res://user_interface/panel_screenshots.gd" id="8_xuu2k"]
@@ -115,7 +116,7 @@ If a summon's health drops to zero, it disappears and the warrior who called it 
 [b]
 Whenever a summon uses an action it expends some of the wisps that make up its form. These wisps are returned to the warrior they were originally bonded with, allowing them to be used for spells again.
 [b]
-You now have your full arsenal. Harness the cycle of magic and claim your victory!"
+You now have your full arsenal. Harness the cycle of magic and claim victory!"
 tooltip_objective_movement = "Move to the indicated area."
 tooltip_objective_technique = "Use your techniques to defeat the opponent."
 tooltip_objective_spell = "Vanquish the foe using your spells and techniques."
@@ -215,7 +216,7 @@ text = "Resets the camera's orientation"
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="PanelDialogue" type="Panel" parent="." unique_id=1482611221]
+[node name="PanelDialogue" type="Panel" parent="." unique_id=451337180]
 visible = false
 anchors_preset = -1
 anchor_top = 0.792
@@ -224,8 +225,8 @@ anchor_bottom = 1.0
 offset_top = -0.11999512
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("2_gonly")
-metadata/_custom_type_script = "uid://bsmtlfj826hye"
+script = ExtResource("6_ohpxn")
+metadata/_custom_type_script = "uid://rsjtgqm7qud1"
 
 [node name="PanelScreenshots" type="Panel" parent="PanelDialogue" unique_id=1643702115]
 z_index = 1
@@ -254,7 +255,25 @@ grow_horizontal = 2
 grow_vertical = 2
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="PanelDialogue" unique_id=2004731629]
+[node name="InputPriorLabel" type="Control" parent="PanelDialogue" unique_id=240514261 node_paths=PackedStringArray("icon_texture", "key_label") instance=ExtResource("3_5i26s")]
+z_index = 1
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -27.0
+offset_right = 40.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_o1y74")
+input_source = 0
+input_event = "dialogue_prior"
+icon_texture = NodePath("KeyboardLabel/IconTexture")
+key_label = NodePath("KeyboardLabel")
+
+[node name="Label" type="Label" parent="PanelDialogue" unique_id=1741975926]
 custom_minimum_size = Vector2(1, 1)
 layout_mode = 0
 anchor_right = 1.0
@@ -263,10 +282,11 @@ offset_left = 20.0
 offset_top = 12.0
 offset_right = -20.0
 offset_bottom = -12.0
+horizontal_alignment = 1
 autowrap_mode = 2
 visible_characters_behavior = 3
 
-[node name="InputLabel" parent="PanelDialogue" unique_id=1323596338 instance=ExtResource("3_5i26s")]
+[node name="InputNextLabel" type="Control" parent="PanelDialogue" unique_id=10135157 node_paths=PackedStringArray("icon_texture", "key_label") instance=ExtResource("3_5i26s")]
 z_index = 1
 layout_mode = 1
 anchors_preset = 3
@@ -278,18 +298,23 @@ offset_left = -40.0
 offset_top = -27.0
 offset_right = -10.0
 offset_bottom = -7.0
-grow_horizontal = 0
-grow_vertical = 0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_o1y74")
+input_source = 0
+input_event = "dialogue_next"
+icon_texture = NodePath("KeyboardLabel/IconTexture")
+key_label = NodePath("KeyboardLabel")
 
-[node name="UIOpenDialogue" type="AudioStreamPlayer" parent="PanelDialogue" unique_id=1600966967]
+[node name="UIOpenDialogue" type="AudioStreamPlayer" parent="PanelDialogue" unique_id=1805256854]
 stream = ExtResource("5_rrk63")
 bus = &"Interface"
 
-[node name="UIProgressDialogue" type="AudioStreamPlayer" parent="PanelDialogue" unique_id=582816959]
+[node name="UIProgressDialogue" type="AudioStreamPlayer" parent="PanelDialogue" unique_id=845475283]
 stream = ExtResource("6_mlncb")
 bus = &"Interface"
 
-[node name="UISpeakDialogue" type="AudioStreamPlayer" parent="PanelDialogue" unique_id=34794888]
+[node name="UISpeakDialogue" type="AudioStreamPlayer" parent="PanelDialogue" unique_id=1512871717]
 stream = ExtResource("7_go44m")
 volume_db = -15.0
 pitch_scale = 0.9

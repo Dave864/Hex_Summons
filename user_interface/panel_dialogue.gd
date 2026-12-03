@@ -18,8 +18,8 @@ const PANEL_SIZE := Vector2(640.0, 75.0)
 const TEXT_LABEL_POSITION := Vector2(20.0, 12.0)
 ## The time in seconds it takes to display the full text.
 const FULL_DISPLAY_TIME := 3.0
-## The posiiton of the input label.
-const INPUT_LABEL_POSITION := Vector2(600.0, 48.0)
+## The posiiton of the input label tp progress dialogue.
+const INPUT_LABEL_NEXT_POSITION := Vector2(600.0, 48.0)
 ## The size of the input label.
 const INPUT_LABEL_SIZE := Vector2(30.0, 20.0)
 ## The maximum number of characters that can be displayed in the text box.
@@ -61,8 +61,8 @@ func _ready() -> void:
 		_init_Label()
 	else:
 		_text_label = $Label
-	if not has_node("InputLabel"):
-		_init_InputLabel()
+	if not has_node("InputNextLabel"):
+		_init_InputNextLabel()
 	if not has_node("UIOpenDialogue"):
 		_asp_open_dialogue = _init_audio_stream_player(
 				"UIOpenDialogue",
@@ -193,18 +193,21 @@ func _init_Label() -> void:
 	_text_label.add_theme_constant_override("line_separation", 5)
 
 
-## Instantiates a new InputLabel.
-func _init_InputLabel() -> void:
+## Instantiates a new InputLabel to display the input to progress dialogue.
+func _init_InputNextLabel() -> InputLabel:
 	var input_label: InputLabel = (
 			load("res://user_interface/InputLabel/InputLabel.tscn").instantiate()
 	)
 	add_child(input_label)
+	input_label.name = "InputNextLabel"
 	if Engine.is_editor_hint():
 		input_label.set_owner(get_tree().edited_scene_root)
 	input_label.set_anchors_preset.call_deferred(Control.PRESET_BOTTOM_RIGHT)
-	input_label.set_position.call_deferred(INPUT_LABEL_POSITION)
+	input_label.set_position.call_deferred(INPUT_LABEL_NEXT_POSITION)
 	input_label.set_size.call_deferred(INPUT_LABEL_SIZE)
 	input_label.z_index = 1
+	input_label.input_event = "ui_accept"
+	return input_label
 
 
 ## Instantiates an audio stream player for the provided sound path.
