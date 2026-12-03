@@ -84,7 +84,7 @@ func set_active(wisp: String) -> void:
 		wind[wisp] = true
 	else:
 		return
-	_active_count[element] += 1
+	set_active_count()
 	emit_signal("active_count_changed", element)
 
 
@@ -127,7 +127,7 @@ func pay_for_element(element: Element.Type, count: int) -> PackedStringArray:
 
 ## Gets the active count for each element pool.
 func set_active_count() -> void:
-	# Reset count to prevent overcounting during initialization.
+	# Reset count to prevent overcounting.
 	_active_count[Element.Core.EARTH] = 0
 	_active_count[Element.Core.FIRE] = 0
 	_active_count[Element.Core.WATER] = 0
