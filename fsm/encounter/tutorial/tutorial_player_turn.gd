@@ -13,11 +13,24 @@ extends TutorialState
 ## will trigger a transition to the `End` state.
 
 
+## Popup that will display the transition notification.
+@export var popup_transition: PopupPanel = null
+
 ## The player character currently active
 var _active_char: PlayerCharacter = null
 ## Flag that tracks if the player is waiting. Used when changing to another
 ## character's turn.
-var _player_waiting: bool = false
+var _player_waiting := false
+## Flag that indicates that the transition notification has been displayed.
+var _notification_displayed := false
+## The timer for the popup.
+var _popup_timer: Timer = null
+
+
+## Connect the timer signals for the popup.
+func _ready() -> void:
+	super._ready()
+	_popup_timer = popup_transition.get_node("Timer")
 
 
 ## Called by the state machine upon changing the active state. The `msg` parameter
@@ -29,10 +42,17 @@ func enter(_msg := {}) -> void:
 	await tutorial.camera.move_focus_decay(_active_char.position)
 	tutorial.camera.enable_edge_detection()
 	if tutorial.enemies_defeated():
-		# Objective needs to indicate that the player should move to the area.
-		tutorial.dialogue_panel.set_text(tutorial.tooltip_objective_movement)
 		tutorial.set_notification_area()
 	SignalBus.emit_player_turn_started(_active_char)
+	_check_for_notification() 
+
+
+## Opens the dialogue menu should the player request it.
+func _input(event: InputEvent) -> void:
+	if not _state_is_active():
+		return
+	if event.is_action_pressed("dialogue_reopen"):
+		tutorial.dialogue_panel.display()
 
 
 ## Called by the state machine before changing the active state.
@@ -56,6 +76,18 @@ func _disconnect_signals() -> void:
 	_active_char.turn_ended.disconnect(_on_PlayerCharacter_turn_ended)
 
 
+## Checks if the notification popup should be displayed and does so if it
+## should.
+func _check_for_notification() -> void:
+	if not _notification_displayed and tutorial.enemies_defeated():
+		_notification_displayed = true
+		popup_transition.get_node("Label").text = (
+				"Move to the highlighted area to progress tutorial."
+		)
+		popup_transition.show()
+		_popup_timer.start(4.0)
+
+
 ## Returns if the tutorial has reached its end. Triggers a state change if
 ## it has.
 func _reached_end() -> bool:
@@ -66,6 +98,7 @@ func _reached_end() -> bool:
 				and tutorial.tutorial_step == Tutorial.Step.SUMMON
 			)
 	):
+		_notification_displayed = false
 		state_machine.transition_to(END)
 		return true
 	return false
@@ -90,6 +123,7 @@ func _on_PlayerCharacter_turn_ended() -> void:
 		# Set to empty array so that we don't erase the array it was originally
 		# set to.
 		tutorial.selection_tracker.notification_indexes = []
+		_notification_displayed = false
 		state_machine.transition_to(INSTRUCTION)
 		return
 	var next_character: Character = tutorial.get_next_character()
@@ -104,3 +138,13 @@ func _on_PlayerCharacter_turn_ended() -> void:
 			state_machine.transition_to(PLAYER_TURN)
 	elif next_character is EnemyCharacter:
 		state_machine.transition_to(ENEMY_TURN)
+
+
+## Reveals the end tutorial options menu.
+func _on_popup_timer_timeout() -> void:
+	if not _state_is_active():
+		return
+	# Time out can happen if menu is closed prematurely, so stop the timer to
+	# prevent timeout from triggering again.
+	_popup_timer.stop()
+	popup_transition.hide()

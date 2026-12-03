@@ -19,7 +19,6 @@
 [ext_resource type="AudioStream" uid="uid://bufru41q6sqp1" path="res://audio/music/Random Battle.mp3" id="7_0nq1r"]
 [ext_resource type="Texture2D" uid="uid://brvrgnwi2ctlg" path="res://art/ui/ThemeBlueSigil/panel.png" id="7_4sasj"]
 [ext_resource type="AudioStream" uid="uid://bhyadftko6eb1" path="res://audio/interface/dialogue_001.wav" id="7_go44m"]
-[ext_resource type="Script" uid="uid://bcj63bhaiegu3" path="res://user_interface/InputLabel/input_label.gd" id="7_o1y74"]
 [ext_resource type="PackedScene" uid="uid://c51hkhbfmfhre" path="res://user_interface/encounter/menu_layout/TutorialUIMenuLayout.tscn" id="8_ss2dj"]
 [ext_resource type="Texture2D" uid="uid://ceqm1n8ren8ki" path="res://art/ui/GlyphTheme2.png" id="8_w0wir"]
 [ext_resource type="Script" uid="uid://bn2cuuw4uklxj" path="res://user_interface/panel_screenshots.gd" id="8_xuu2k"]
@@ -125,8 +124,32 @@ ui = NodePath("TutorialUIMenuLayout")
 
 [node name="TutorialUIMenuLayout" parent="." unique_id=2086880283 instance=ExtResource("8_ss2dj")]
 
+[node name="LabelRereadSection" type="Label" parent="." unique_id=817815915]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 122.0
+offset_top = -64.0
+offset_right = 192.0
+offset_bottom = -33.0
+grow_vertical = 0
+text = "Repeat
+Guide"
+
+[node name="InputLabel" parent="LabelRereadSection" unique_id=541699125 instance=ExtResource("3_5i26s")]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_right = 0.0
+anchor_bottom = 0.5
+offset_left = -52.0
+offset_top = -12.5
+offset_right = -4.0
+offset_bottom = 13.5
+grow_horizontal = 1
+input_event = "dialogue_reopen"
+
 [node name="PanelCameraRotation" type="Panel" parent="." unique_id=1358570958]
-visible = false
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -143,7 +166,7 @@ script = ExtResource("3_v0s5i")
 text_gamepad = "The camera will follow the tile selector. Use the right joystick to rotate the camera."
 text_keymouse = "Hold the button and drag mouse to rotate camera. Hover the mouse near the screen's edge to move the camera."
 
-[node name="InputLabel" parent="PanelCameraRotation" unique_id=541699125 instance=ExtResource("3_5i26s")]
+[node name="InputLabel" parent="PanelCameraRotation" unique_id=1047877436 instance=ExtResource("3_5i26s")]
 z_index = 1
 layout_mode = 1
 anchors_preset = 9
@@ -172,7 +195,6 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="PanelCameraReset" type="Panel" parent="." unique_id=416034602]
-visible = false
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -255,23 +277,18 @@ grow_horizontal = 2
 grow_vertical = 2
 stretch_mode = 5
 
-[node name="InputPriorLabel" type="Control" parent="PanelDialogue" unique_id=240514261 node_paths=PackedStringArray("icon_texture", "key_label") instance=ExtResource("3_5i26s")]
+[node name="InputPriorLabel" parent="PanelDialogue" unique_id=240514261 instance=ExtResource("3_5i26s")]
 z_index = 1
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
+anchor_right = 0.0
 anchor_bottom = 1.0
 offset_left = 10.0
 offset_top = -27.0
 offset_right = 40.0
 offset_bottom = -7.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("7_o1y74")
-input_source = 0
 input_event = "dialogue_prior"
-icon_texture = NodePath("KeyboardLabel/IconTexture")
-key_label = NodePath("KeyboardLabel")
 
 [node name="Label" type="Label" parent="PanelDialogue" unique_id=1741975926]
 custom_minimum_size = Vector2(1, 1)
@@ -286,7 +303,7 @@ horizontal_alignment = 1
 autowrap_mode = 2
 visible_characters_behavior = 3
 
-[node name="InputNextLabel" type="Control" parent="PanelDialogue" unique_id=10135157 node_paths=PackedStringArray("icon_texture", "key_label") instance=ExtResource("3_5i26s")]
+[node name="InputNextLabel" parent="PanelDialogue" unique_id=10135157 instance=ExtResource("3_5i26s")]
 z_index = 1
 layout_mode = 1
 anchors_preset = 3
@@ -298,13 +315,7 @@ offset_left = -40.0
 offset_top = -27.0
 offset_right = -10.0
 offset_bottom = -7.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("7_o1y74")
-input_source = 0
 input_event = "dialogue_next"
-icon_texture = NodePath("KeyboardLabel/IconTexture")
-key_label = NodePath("KeyboardLabel")
 
 [node name="UIOpenDialogue" type="AudioStreamPlayer" parent="PanelDialogue" unique_id=1805256854]
 stream = ExtResource("5_rrk63")
@@ -327,6 +338,7 @@ initial_position = 1
 size = Vector2i(200, 75)
 
 [node name="Label" type="Label" parent="PopupEnd" unique_id=1283819076]
+custom_minimum_size = Vector2(1, 1)
 offset_left = 4.0
 offset_top = 4.0
 offset_right = 196.0
@@ -334,6 +346,7 @@ offset_bottom = 71.0
 text = "Status"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Timer" type="Timer" parent="PopupEnd" unique_id=1212620845]
 wait_time = 2.0
@@ -484,8 +497,9 @@ script = ExtResource("17_5i26s")
 [node name="Instruction" type="Node" parent="StateMachine" unique_id=1478900817]
 script = ExtResource("18_pwcb1")
 
-[node name="PlayerTurn" type="Node" parent="StateMachine" unique_id=1212646127]
+[node name="PlayerTurn" type="Node" parent="StateMachine" unique_id=1212646127 node_paths=PackedStringArray("popup_transition")]
 script = ExtResource("19_j4ub1")
+popup_transition = NodePath("../../PopupEnd")
 
 [node name="SummonTurn" type="Node" parent="StateMachine" unique_id=905598009]
 script = ExtResource("20_oprx8")

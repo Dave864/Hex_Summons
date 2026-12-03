@@ -43,11 +43,13 @@ func enter(_msg := {}) -> void:
 	else:
 		popup_label.text = "ERROR!"
 	end_popup.show()
-	_popup_timer.start()
+	_popup_timer.start(2.0)
 
 
 ## Reveals the end tutorial options menu.
 func _on_popup_timer_timeout() -> void:
+	if not _state_is_active():
+		return
 	# Time out can happen if menu is closed prematurely, so stop the timer to
 	# prevent timeout from triggering again.
 	_popup_timer.stop()
