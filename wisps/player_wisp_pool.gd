@@ -84,6 +84,7 @@ func set_active(wisp: String) -> void:
 		wind[wisp] = true
 	else:
 		return
+	_active_count[element] += 1
 	emit_signal("active_count_changed", element)
 
 
