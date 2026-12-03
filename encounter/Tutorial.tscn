@@ -22,29 +22,13 @@
 [ext_resource type="PackedScene" uid="uid://c51hkhbfmfhre" path="res://user_interface/encounter/menu_layout/TutorialUIMenuLayout.tscn" id="8_ss2dj"]
 [ext_resource type="Texture2D" uid="uid://ceqm1n8ren8ki" path="res://art/ui/GlyphTheme2.png" id="8_w0wir"]
 [ext_resource type="Script" uid="uid://bn2cuuw4uklxj" path="res://user_interface/panel_screenshots.gd" id="8_xuu2k"]
-[ext_resource type="Texture2D" uid="uid://c31h3hrk0an4l" path="res://art/tutorial_screenshots/TutorialOverworld.png" id="9_ohpxn"]
 [ext_resource type="Script" uid="uid://da6sq681nnb6a" path="res://user_interface/audio_nodes/button_audio.gd" id="9_ss2dj"]
-[ext_resource type="Texture2D" uid="uid://o2rqtdwe5wxi" path="res://art/tutorial_screenshots/TutorialEncounterStart.png" id="10_o1y74"]
-[ext_resource type="Texture2D" uid="uid://brw7wdiodkj1b" path="res://art/tutorial_screenshots/TutorialEncounterView.png" id="11_xuprc"]
-[ext_resource type="Texture2D" uid="uid://brvnjp0s71msh" path="res://art/tutorial_screenshots/TutorialInitiative.png" id="12_ltkmv"]
-[ext_resource type="Texture2D" uid="uid://d1h4sufrluth0" path="res://art/tutorial_screenshots/TutorialMovement.png" id="13_fprqj"]
-[ext_resource type="Texture2D" uid="uid://bcanbgt87646i" path="res://art/tutorial_screenshots/TutorialNotificationArea.png" id="14_lkl2w"]
-[ext_resource type="Texture2D" uid="uid://ey7n6ph3s7l3" path="res://art/tutorial_screenshots/TutorialTechniqueDisplay.png" id="15_ebsih"]
-[ext_resource type="Texture2D" uid="uid://bxdc7078qdewy" path="res://art/tutorial_screenshots/TutorialTechniqueCooldown.png" id="16_ljcvq"]
 [ext_resource type="Script" uid="uid://cwy4cxexsyc1l" path="res://fsm/encounter/tutorial/tutorial_start.gd" id="17_5i26s"]
-[ext_resource type="Texture2D" uid="uid://bsuw3pkroy8io" path="res://art/tutorial_screenshots/TutorialTechniqueRange.png" id="17_ljcvq"]
-[ext_resource type="Texture2D" uid="uid://bvrfwgrr31jb7" path="res://art/tutorial_screenshots/TutorialSpellDisplay.png" id="18_6880o"]
 [ext_resource type="Script" uid="uid://dkkljjsj78vry" path="res://fsm/encounter/tutorial/tutorial_instruction.gd" id="18_pwcb1"]
-[ext_resource type="Texture2D" uid="uid://ngnc1q0eqafo" path="res://art/tutorial_screenshots/TutorialSpellCost.png" id="19_b67ka"]
 [ext_resource type="Script" uid="uid://cnietku46cbgq" path="res://fsm/encounter/tutorial/tutorial_player_turn.gd" id="19_j4ub1"]
-[ext_resource type="Texture2D" uid="uid://bl62gryr6grk5" path="res://art/tutorial_screenshots/TutorialWispPool.png" id="20_4sddv"]
 [ext_resource type="Script" uid="uid://iak3b0og6vt3" path="res://fsm/encounter/tutorial/tutorial_summon_turn.gd" id="20_oprx8"]
-[ext_resource type="Texture2D" uid="uid://d4gg7lj02j32v" path="res://art/tutorial_screenshots/TutorialSummonPool.png" id="21_b67ka"]
 [ext_resource type="Script" uid="uid://ko4vq5eq605p" path="res://fsm/encounter/tutorial/tutorial_enemy_turn.gd" id="21_w0wir"]
-[ext_resource type="Texture2D" uid="uid://b0pmdcfe26ug4" path="res://art/tutorial_screenshots/TutorialSummonDisplay.png" id="22_27vyk"]
 [ext_resource type="Script" uid="uid://2v8jq0rmlgd2" path="res://fsm/encounter/tutorial/tutorial_end.gd" id="22_ss2dj"]
-[ext_resource type="Texture2D" uid="uid://ragsvsvppl3j" path="res://art/tutorial_screenshots/TutorialSummonCost.png" id="23_llu85"]
-[ext_resource type="Texture2D" uid="uid://rwam8je8ipaf" path="res://art/tutorial_screenshots/TutorialSummonActive.png" id="24_rbrr5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ss2dj"]
 bg_color = Color(0.07450981, 0.07450981, 0.3529412, 0.9019608)
@@ -68,57 +52,64 @@ region_rect = Rect2(88, 1, 10, 10)
 [node name="Tutorial" type="Node" unique_id=1996116149 node_paths=PackedStringArray("ui")]
 process_mode = 1
 script = ExtResource("1_auo41")
-dialogue_intro = "Welcome to the combat tutorial.
+dialogue_intro = "Welcome to the combat tutorial, where you will learn the basics of how to fight.
 [b]
-While traveling through the world, enemies will spawn and wander around the map. If you make contact with one, a fight starts. You cannot escape until one side wins.
+While traveling through the world, enemies will spawn and wander around the map. If you make contact with one, a fight starts. In this tutorial, a fight has already started.
 [b]
-To win you must damage the opponents until their health reaches zero. You lose if all of your health drops to zero.
+The goal is to damage the opponents until their health reaches zero. You lose if all of your health drops to zero. You cannot escape a fight once it starts.
 [b]
-All characters take turns executing actions. The order of who goes next is indicated in the bar at the top of the screen."
-dialogue_move = "First you must learn how to move.
+The current health value for each character is marked by the bar below them. Your warriors' health is also displayed on the right side of the screen.
 [b]
-On your warrior's turn you can highlight where they will move to using {0}. Press {1} to select their destination. The path taken will be displayed.
+All characters take turns executing actions. The order of who goes next is described in the bar at the top of the screen.
 [b]
-A warrior moves to the selected tile when their turn ends. Selecting WAIT will manually end their turn.
+The numbers next to each characters' health bar also lists the order they will act in.
+"
+dialogue_move = "Let's go over movement. For this part of the tutorial, no enemies will spawn.
 [b]
-Move your warriors to the marked area."
-dialogue_technique = "One method of dispatching foes is through the use of TECHNIQUES.
+On your warrior's turn, the map tiles they can move to are highligthed blue. You can select which tile to move to using {0}. Pressing {1} will confirm the tile.
 [b]
-All techniques have a cooldown, which is the number of turns that must pass before they can be used again.
+When a destination tile is confirmed, the path the warrior will travel is displayed. The warrior won't move to the tile until their turn ends.
 [b]
-Techniques with a cooldown of zero can be used every turn.
+Selecting END TURN will end the current warrior's turn. Performing an action, which we will go over later, will also end their turn.
+[b]
+Take you time to familiarize yourself with movement. Move your warriors to the marked area to progress to the next step."
+dialogue_technique = "One type of action your warriors have are TECHNIQUES. These are martial abilities that generally deal damage.
+[b]
+All techniques have a cooldown, which is the number of turns that must pass before they can be used again. A technique that is on cooldown will be greyed out.
 [b]
 Techniques and other actions have a range they can effect. This is indicated when you have it selected.
 [b]
-Purple marks where the technique can be cast (its range). Orange marks the area the technique effects (its area). Yellow marks where the technique is emitted from (its origin). Targets marked by the area will be hit by the technique.
+Purple marks where the technique can be cast (its range). Orange marks the area the technique effects (its area). Yellow marks where the technique is emitted from (its origin). Red indicates that an enemy will be hit by the technique.
 [b]
-Using a technique automatically ends the warrior's turn. A technique will only be used if a target is within its area.
+Using a technique ends the warrior's turn. A technique will only be used if an enemy is within its area.
 [b]
-You can switch back to movement if you need to reposition.
+Warriors are able to both move and perform an action. If enemies are out of an action's range, you can always reposition by selecting movement.
 [b]
-Master techniques and defeat the threat!"
-dialogue_spell = "The power of SPELLS are also at your disposal. They are cast by expending elemental wisps, which come in one of four elements: earth, fire, water, and wind.
+Use your techniques to defeat the enemies that have appeared."
+dialogue_spell = "SPELLS are another type of action your warriors can do. These are abilities that expend elemental wisps.
 [b]
-All spells have a requirement and a cost.
+Your warriors have a specific set of wisps bonded to them. This is denoted by their wisp pool, found in the right of the screen. The color of orb denotes the wisp's element: earth is yellow, fire is red, water is blue, wind is green.
 [b]
-In order to cast a spell, the number of wisps the warrior has must meet the requirement value.
+All spells have a requirement and a cost. In order to cast a spell, the number of wisps the warrior has must meet the requirement value. It will be greyed out if it cannot be used.
 [b]
-When casting the spell, the cost value is paid from the warrior's wisp pool.
+When a spell is cast, the cost is paid from the warrior's wisp pool and are sent to the summon pool, located in the bottom left. Wisps in the summon pool cannot be used to cast spells.
 [b]
-Wisps used to cast spells go into the summon pool. They cannot be used for casting spells while here.
+Spells effect a specific range which is marked when it is selected.
 [b]
-Casting a spell ends the warrior's turn.
+Purple marks where the technique can be cast (its range). Orange marks the area the technique effects (its area). Yellow marks where the technique is emitted from (its origin). Red indicates that an enemy will be hit by the technique.
+[b]
+Casting a spell ends the warrior's turn. A spell will only be cast if an enemy is within its area.
+[b]
+Warriors are able to both move and perform an action. If enemies are out of an action's range, you can always reposition by selecting movement.
 [b]
 Harness your magical might and techniques to overcome the enemy!"
-dialogue_summon = "The final power your warriors possess is the ability to call forth SUMMONS, entities of considerable strength.
+dialogue_summon = "The final action your warriors have is the ability to call forth SUMMONS, entities of considerable strength.
 [b]
-In order to call a summon you need to have the required wisps stockpiled in the summon pool.
+In order to call a summon you need to have the required wisps stockpiled in the summon pool, located in the lower left. If a summon cannot be called, its button will be greyed out.
 [b]
 When a summon is called, the required wisps are drawn from the summon pool to form it. Only one summon can be active at a time.
 [b]
-A summon bases its strength on the warrior who called it. The warrior's attack and defenses are multiplied. The warrior's health becomes the summon's.
-[b]
-The active summon takes the turn of the warrior who called it, as they must use all of their focus to maintain the summon's form.
+The active summon takes the turn of the warrior who called it, as they must use all of their focus to maintain the summon's form. A summon bases its strength on the warrior who called it.
 [b]
 If a summon's health drops to zero, it disappears and the warrior who called it is also knocked out.
 [b]
@@ -134,6 +125,7 @@ ui = NodePath("TutorialUIMenuLayout")
 [node name="TutorialUIMenuLayout" parent="." unique_id=2086880283 instance=ExtResource("8_ss2dj")]
 
 [node name="PanelCameraRotation" type="Panel" parent="." unique_id=1358570958]
+visible = false
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -179,6 +171,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="PanelCameraReset" type="Panel" parent="." unique_id=416034602]
+visible = false
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -247,32 +240,6 @@ offset_bottom = -9.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_v0s5i")
 script = ExtResource("8_xuu2k")
-intro_screenshots = Dictionary[Texture2D, PackedInt32Array]({
-ExtResource("9_ohpxn"): PackedInt32Array(0),
-ExtResource("10_o1y74"): PackedInt32Array(1),
-ExtResource("11_xuprc"): PackedInt32Array(2),
-ExtResource("12_ltkmv"): PackedInt32Array(3)
-})
-movement_screenshots = Dictionary[Texture2D, PackedInt32Array]({
-ExtResource("13_fprqj"): PackedInt32Array(0, 1, 2),
-ExtResource("14_lkl2w"): PackedInt32Array(3)
-})
-technique_screenshots = Dictionary[Texture2D, PackedInt32Array]({
-ExtResource("15_ebsih"): PackedInt32Array(0),
-ExtResource("16_ljcvq"): PackedInt32Array(1, 2),
-ExtResource("17_ljcvq"): PackedInt32Array(3, 4, 5, 6)
-})
-spell_screenshots = Dictionary[Texture2D, PackedInt32Array]({
-ExtResource("18_6880o"): PackedInt32Array(0),
-ExtResource("19_b67ka"): PackedInt32Array(1),
-ExtResource("20_4sddv"): PackedInt32Array(2, 3),
-ExtResource("21_b67ka"): PackedInt32Array(4, 5)
-})
-summon_screenshots = Dictionary[Texture2D, PackedInt32Array]({
-ExtResource("22_27vyk"): PackedInt32Array(0),
-ExtResource("23_llu85"): PackedInt32Array(1, 2),
-ExtResource("24_rbrr5"): PackedInt32Array(3, 4, 5, 6)
-})
 
 [node name="TextureRect" type="TextureRect" parent="PanelDialogue/PanelScreenshots" unique_id=2027727629]
 layout_mode = 1
