@@ -46,6 +46,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("ui_selector_select"):
 		var option_button := get_viewport().gui_get_focus_owner() as BaseButton
+		if option_button == null:
+			option_button = _movement_button
+			option_button.grab_focus.call_deferred()
 		if option_button == _movement_button and _active_option == Option.MOVE:
 			SignalBus.emit_move_path_requested()
 		elif option_button.toggle_mode:
