@@ -5,6 +5,9 @@
 .import/
 export.cfg
 export_presets.cfg
+# Ignore executables
+*.exe
+*.pck
 # Dummy HTML5 export presets file for continuous integration
 !.github/dist/export_presets.cfg
 
