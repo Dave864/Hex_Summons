@@ -31,6 +31,7 @@ var _popup_timer: Timer = null
 func _ready() -> void:
 	super._ready()
 	_popup_timer = popup_transition.get_node("Timer")
+	_popup_timer.timeout.connect(_on_popup_timer_timeout)
 
 
 ## Called by the state machine upon changing the active state. The `msg` parameter
@@ -85,7 +86,7 @@ func _check_for_notification() -> void:
 				"Move to the highlighted area to progress tutorial."
 		)
 		popup_transition.show()
-		_popup_timer.start(4.0)
+		_popup_timer.start(3.0)
 
 
 ## Returns if the tutorial has reached its end. Triggers a state change if
