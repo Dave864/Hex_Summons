@@ -4,7 +4,7 @@
 [ext_resource type="Resource" uid="uid://dqd6mxbtjdwvr" path="res://actions/action_nodes/HeavyStrike/action_stats.tres" id="2_f63dx"]
 [ext_resource type="Script" uid="uid://bmwncc537t588" path="res://actions/action_hit_box.gd" id="3_4aboi"]
 [ext_resource type="Script" uid="uid://bigg48w851oea" path="res://actions/effects/effects_list.gd" id="4_ltn6l"]
-[ext_resource type="Material" path="res://actions/test_shader_material.tres" id="4_nls5q"]
+[ext_resource type="Material" uid="uid://dkucdl6yp1glu" path="res://actions/test_shader_material.tres" id="4_nls5q"]
 [ext_resource type="Script" uid="uid://c3neh3ael3g72" path="res://actions/effects/action_effect.gd" id="5_xxl4j"]
 [ext_resource type="AudioStream" uid="uid://c215cnsrbe2ic" path="res://audio/effects/AW_Sword_HIT_heavy_02.wav" id="7_qnvs8"]
 

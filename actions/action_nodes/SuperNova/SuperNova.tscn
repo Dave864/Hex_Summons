@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bmwncc537t588" path="res://actions/action_hit_box.gd" id="2"]
 [ext_resource type="Resource" uid="uid://wqwavjb6eivw" path="res://actions/action_nodes/SuperNova/action_stats.tres" id="3"]
 [ext_resource type="Script" uid="uid://bigg48w851oea" path="res://actions/effects/effects_list.gd" id="5_wnvmd"]
-[ext_resource type="Material" path="res://actions/test_shader_material.tres" id="6"]
+[ext_resource type="Material" uid="uid://dkucdl6yp1glu" path="res://actions/test_shader_material.tres" id="6"]
 [ext_resource type="Script" uid="uid://c3neh3ael3g72" path="res://actions/effects/action_effect.gd" id="6_wnvmd"]
 [ext_resource type="Script" uid="uid://bk5n62fatmjkt" path="res://actions/effects/percent_action_effect.gd" id="7_l4p8o"]
 [ext_resource type="AudioStream" uid="uid://clxf5k2t443eb" path="res://audio/effects/AW_Laser_HIT_epic_boom_02.wav" id="8_qxikg"]

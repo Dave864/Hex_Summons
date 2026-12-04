@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://u40d4erg4smm" path="res://actions/action_stats.gd" id="1"]
 [ext_resource type="Resource" uid="uid://4a58t5adakfm" path="res://actions/range_types/common_ranges/empty_area.tres" id="1_ynr6u"]
-[ext_resource type="Resource" path="res://actions/action_nodes/Empty/potency.tres" id="2"]
+[ext_resource type="Resource" uid="uid://dtu4uxb27mps7" path="res://actions/action_nodes/Empty/potency.tres" id="2"]
 
 [resource]
 script = ExtResource("1")

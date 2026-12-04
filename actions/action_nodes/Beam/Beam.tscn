@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://bmwncc537t588" path="res://actions/action_hit_box.gd" id="6"]
 [ext_resource type="Script" uid="uid://c3neh3ael3g72" path="res://actions/effects/action_effect.gd" id="6_wtpub"]
 [ext_resource type="Script" uid="uid://bk5n62fatmjkt" path="res://actions/effects/percent_action_effect.gd" id="7_jqfnu"]
-[ext_resource type="Material" path="res://actions/test_shader_material.tres" id="8"]
+[ext_resource type="Material" uid="uid://dkucdl6yp1glu" path="res://actions/test_shader_material.tres" id="8"]
 [ext_resource type="AudioStream" uid="uid://bpnetm3lw76w4" path="res://audio/effects/AW_Laser_HIT_blast_large_02.wav" id="8_06mor"]
 
 [sub_resource type="CylinderShape3D" id="5"]

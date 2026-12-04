@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ActionStats" format=3 uid="uid://dwr3s086j0bub"]
 
 [ext_resource type="Script" uid="uid://u40d4erg4smm" path="res://actions/action_stats.gd" id="1"]
-[ext_resource type="Resource" path="res://actions/action_nodes/Shot/potency.tres" id="2"]
+[ext_resource type="Resource" uid="uid://ys78sanimouj" path="res://actions/action_nodes/Shot/potency.tres" id="2"]
 [ext_resource type="Resource" uid="uid://bm4wdsdx4k56h" path="res://actions/range_types/common_ranges/point_area.tres" id="2_0onms"]
 [ext_resource type="Resource" uid="uid://b8u5giargw8bj" path="res://actions/action_nodes/Shot/source_range.tres" id="3"]
 [ext_resource type="Resource" uid="uid://c33ahl8470alp" path="res://actions/action_nodes/Shot/dead_range.tres" id="4"]

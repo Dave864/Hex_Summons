@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://u40d4erg4smm" path="res://actions/action_stats.gd" id="1"]
 [ext_resource type="Resource" uid="uid://4a58t5adakfm" path="res://actions/range_types/common_ranges/empty_area.tres" id="1_dgvqf"]
-[ext_resource type="Resource" path="res://actions/action_nodes/Action/potency.tres" id="2"]
+[ext_resource type="Resource" uid="uid://b18prpklc1oao" path="res://actions/action_nodes/Action/potency.tres" id="2"]
 [ext_resource type="Resource" uid="uid://bm4wdsdx4k56h" path="res://actions/range_types/common_ranges/point_area.tres" id="2_dgvqf"]
 [ext_resource type="Resource" uid="uid://c28omfwxyp4ec" path="res://actions/action_nodes/Action/source_range.tres" id="3"]
 

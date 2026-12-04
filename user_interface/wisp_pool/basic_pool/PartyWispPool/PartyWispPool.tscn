@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dtb85y8tre5kg" path="res://user_interface/wisp_pool/basic_pool/PlayerWispPool/player_wisp_pool_ui.gd" id="2"]
 [ext_resource type="Script" uid="uid://u62jhqt5eq2g" path="res://utils/variable_timer.gd" id="3"]
 [ext_resource type="PackedScene" uid="uid://cu8ls0tyba6bj" path="res://user_interface/wisp_pool/animated_label/AnimatedLabel10px.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://user_interface/wisp_pool/basic_pool/PartyWispPool/PolarElementIcon.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://cbp6v7hdmgdcs" path="res://user_interface/wisp_pool/basic_pool/PartyWispPool/PolarElementIcon.tscn" id="5"]
 [ext_resource type="Texture2D" uid="uid://f5t1jiw26l2r" path="res://art/ui/PartyWispPool/Polar Gem S.png" id="6"]
 [ext_resource type="PackedScene" uid="uid://r02sjly1kfef" path="res://user_interface/wisp_pool/basic_pool/PartyWispPool/CoreElementIcon.tscn" id="6_d3m0y"]
 [ext_resource type="Texture2D" uid="uid://ss4f1b7etv3f" path="res://art/ui/PartyWispPool/Core Gem S.png" id="7"]
@@ -69,6 +69,7 @@ upper_time = 20.0
 
 [node name="LightIcon" parent="." unique_id=2059274880 instance=ExtResource("5")]
 layout_mode = 0
+anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -113,6 +114,7 @@ element = 3
 
 [node name="DarkIcon" parent="." unique_id=1203464404 instance=ExtResource("5")]
 layout_mode = 0
+anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
